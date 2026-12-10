@@ -1,0 +1,29 @@
+{
+  "name": "@destiny-core/canon-en",
+  "version": "0.1.0",
+  "description": "Zero-CJK English scholarly terminology and structured clause glossaries for global SaaS integrations.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "destiny-core": "workspace:^"
+  },
+  "devDependencies": {
+    "destiny-core": "workspace:*"
+  }
+}

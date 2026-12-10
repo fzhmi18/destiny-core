@@ -1,0 +1,32 @@
+{
+  "name": "@destiny-core/plugin-taiyi",
+  "version": "0.1.0",
+  "description": "Master-grade Taiyi Shenshu MetaphysicsSystemPlugin: Multi-school Epoch Accumulator, 16 Deities, Three Counts, and Strategic FSM.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "destiny-core": "workspace:^"
+  },
+  "devDependencies": {
+    "destiny-core": "workspace:*"
+  }
+}

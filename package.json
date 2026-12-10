@@ -1,0 +1,41 @@
+{
+  "name": "destiny-core-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.15.5",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "build:core": "corepack pnpm --filter destiny-core run build",
+    "build": "corepack pnpm --filter destiny-core run build && corepack pnpm -r --filter !destiny-core run build",
+    "typecheck": "corepack pnpm --filter destiny-core run build && corepack pnpm -r run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write \"packages/**/*.{ts,json}\" \"scripts/**/*.mjs\" \"*.{mjs,ts,json}\"",
+    "format:check": "prettier --check \"packages/**/*.{ts,json}\" \"scripts/**/*.mjs\" \"*.{mjs,ts,json}\"",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:bench": "vitest bench --run",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:zero-cjk": "node scripts/check-zero-cjk.mjs",
+    "check:zero-corpus": "node scripts/check-zero-corpus.mjs",
+    "gate": "corepack pnpm run check:licenses && corepack pnpm run check:zero-cjk && corepack pnpm run check:zero-corpus && corepack pnpm run lint && corepack pnpm run typecheck && corepack pnpm run build && corepack pnpm run test:coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@types/node": "^22.10.7",
+    "@vitest/coverage-v8": "^3.0.4",
+    "@vitest/web-worker": "^3.0.4",
+    "eslint": "^9.18.0",
+    "prettier": "^3.5.3",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.22.0",
+    "vitest": "^3.0.4"
+  }
+}

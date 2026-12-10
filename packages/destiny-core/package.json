@@ -1,0 +1,132 @@
+{
+  "name": "destiny-core",
+  "version": "0.1.0",
+  "description": "Isomorphic, deterministic DAG metaphysics computation engine for master analysis and commercial SaaS.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    },
+    "./kernel": {
+      "types": "./dist/kernel/index.d.ts",
+      "import": "./dist/kernel/index.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives/index.d.ts",
+      "import": "./dist/primitives/index.js"
+    },
+    "./graph": {
+      "types": "./dist/graph/index.d.ts",
+      "import": "./dist/graph/index.js"
+    },
+    "./graph/invariants": {
+      "types": "./dist/graph/invariants/index.d.ts",
+      "import": "./dist/graph/invariants/index.js"
+    },
+    "./plugin": {
+      "types": "./dist/plugin/index.d.ts",
+      "import": "./dist/plugin/index.js"
+    },
+    "./systems/bazi": {
+      "types": "./dist/systems/bazi/index.d.ts",
+      "import": "./dist/systems/bazi/index.js"
+    },
+    "./systems/ziwei": {
+      "types": "./dist/systems/ziwei/index.d.ts",
+      "import": "./dist/systems/ziwei/index.js"
+    },
+    "./systems/astrology": {
+      "types": "./dist/systems/astrology/index.d.ts",
+      "import": "./dist/systems/astrology/index.js"
+    },
+    "./systems/liuyao": {
+      "types": "./dist/systems/liuyao/index.d.ts",
+      "import": "./dist/systems/liuyao/index.js"
+    },
+    "./systems/qimen": {
+      "types": "./dist/systems/qimen/index.d.ts",
+      "import": "./dist/systems/qimen/index.js"
+    },
+    "./systems/meihua": {
+      "types": "./dist/systems/meihua/index.d.ts",
+      "import": "./dist/systems/meihua/index.js"
+    },
+    "./systems/cards": {
+      "types": "./dist/systems/cards/index.d.ts",
+      "import": "./dist/systems/cards/index.js"
+    },
+    "./systems/almanac": {
+      "types": "./dist/systems/almanac/index.d.ts",
+      "import": "./dist/systems/almanac/index.js"
+    },
+    "./systems/fengshui": {
+      "types": "./dist/systems/fengshui/index.d.ts",
+      "import": "./dist/systems/fengshui/index.js"
+    },
+    "./synthesis": {
+      "types": "./dist/synthesis/index.d.ts",
+      "import": "./dist/synthesis/index.js"
+    },
+    "./projectors": {
+      "types": "./dist/projectors/index.d.ts",
+      "import": "./dist/projectors/index.js"
+    },
+    "./projectors/workbench": {
+      "types": "./dist/projectors/workbench/index.d.ts",
+      "import": "./dist/projectors/workbench/index.js"
+    },
+    "./projectors/kline": {
+      "types": "./dist/projectors/kline/index.d.ts",
+      "import": "./dist/projectors/kline/index.js"
+    },
+    "./projectors/synastry": {
+      "types": "./dist/projectors/synastry/index.d.ts",
+      "import": "./dist/projectors/synastry/index.js"
+    },
+    "./projectors/naming": {
+      "types": "./dist/projectors/naming/index.d.ts",
+      "import": "./dist/projectors/naming/index.js"
+    },
+    "./verifier": {
+      "types": "./dist/verifier/index.d.ts",
+      "import": "./dist/verifier/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "tyme4ts": "^1.3.4",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "@soul-atelier/xuankong": "^1.0.0",
+    "caelus": "^1.0.0",
+    "iztro": "^2.5.1"
+  },
+  "peerDependenciesMeta": {
+    "@soul-atelier/xuankong": {
+      "optional": true
+    },
+    "caelus": {
+      "optional": true
+    },
+    "iztro": {
+      "optional": true
+    }
+  }
+}
