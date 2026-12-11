@@ -296,17 +296,7 @@ function almanacStep(
             ]
           : []),
       ],
-      limitations: election?.medicalMetadata
-        ? [
-            {
-              code: 'CESAREAN_MEDICAL_PRIORITY',
-              systemId: 'almanac',
-              affectedNodeIds: ['almanac:election'],
-              severity: 'critical_boundary',
-              clauseKey: 'almanac:medical_priority',
-            },
-          ]
-        : [],
+      limitations: election?.observabilityLimitations ?? [],
     };
   });
 }

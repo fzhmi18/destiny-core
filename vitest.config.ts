@@ -66,7 +66,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
-      include: ['packages/destiny-core/src/**/*.ts'],
+      include: ['packages/*/src/**/*.ts'],
       exclude: [
         'packages/destiny-core/src/**/index.ts',
         'packages/destiny-core/src/**/types.ts',
@@ -76,6 +76,7 @@ export default defineConfig({
       thresholds: {
         lines: 90,
         branches: 85,
+        'packages/plugin-taiyi/src/**/*.ts': { branches: 90 },
       },
     },
   },

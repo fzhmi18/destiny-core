@@ -2,6 +2,7 @@ import { required } from '../../primitives/checked.js';
 import { Taboo } from 'tyme4ts';
 import { executeDestinyDag } from '../../graph/dag-executor.js';
 import type { DestinyGraph } from '../../graph/types.js';
+import type { ObservabilityLimitation } from '../../types/index.js';
 import type { CanonicalTimeContext } from '../../kernel/index.js';
 import { getStemMeta, getBranchMeta, WUXING_ORDER, type Wuxing } from '../../primitives/index.js';
 import {
@@ -253,6 +254,7 @@ export function projectAuspicious(input: AuspiciousParams) {
   const max = requireInteger(input.maxResults ?? 10, 1, 4096);
   return {
     activity: input.activity,
+    observabilityLimitations: electionLimitations(input.activity),
     commonUseful,
     conflicts: people.length > 0 && commonUseful.length === 0 ? ['no_shared_useful_element'] : [],
     candidates,
@@ -272,4 +274,18 @@ export function projectAuspicious(input: AuspiciousParams) {
     scoringProfile: 'explicit_heuristic_v1',
     confidence: 'heuristic' as const,
   };
+}
+
+function electionLimitations(activity: ElectionActivity): readonly ObservabilityLimitation[] {
+  return activity === 'cesarean'
+    ? [
+        {
+          code: 'CESAREAN_MEDICAL_PRIORITY',
+          systemId: 'almanac',
+          affectedNodeIds: ['almanac:election'],
+          severity: 'critical_boundary',
+          clauseKey: 'almanac:medical_priority',
+        },
+      ]
+    : [];
 }

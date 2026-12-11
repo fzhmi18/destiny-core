@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
+import { resolve, relative } from 'node:path';
 const require = createRequire(import.meta.resolve('tsup'));
 const { build } = require('esbuild');
 const root = resolve(import.meta.dirname, '..');
@@ -28,6 +28,11 @@ await build({
 });
 const runs = [];
 for (const mode of ['node', 'worker']) {
+  const captureDir = resolve(root, 'tasks/audit', mode);
+  mkdirSync(captureDir, { recursive: true });
+  for (const file of readdirSync(captureDir)) {
+    if (file.endsWith('.hashes.json')) unlinkSync(resolve(captureDir, file));
+  }
   const result = spawnSync(
     process.execPath,
     [
@@ -60,16 +65,21 @@ const workerFiles = readdirSync(resolve(root, 'tasks/audit/worker'))
 const mismatches = [];
 if (JSON.stringify(files) !== JSON.stringify(workerFiles))
   mismatches.push('suite inventory differs');
-const reported = nodeReport.testResults
-  .map((r) => r.name.replaceAll('\\', '/').split('/').at(-1) + '.hashes.json')
-  .sort();
+const reportedFiles = (report) =>
+  report.testResults
+    .map((r) => encodeURIComponent(relative(root, r.name).replaceAll('\\', '/')) + '.hashes.json')
+    .sort();
+const reported = reportedFiles(nodeReport);
 if (
+  new Set(reported).size !== reported.length ||
   JSON.stringify(files) !== JSON.stringify(reported) ||
+  JSON.stringify(workerFiles) !== JSON.stringify(reportedFiles(workerReport)) ||
   nodeReport.numTotalTests !== workerReport.numTotalTests
 )
   mismatches.push('test report and captured hash inventory differ');
 let count = 0;
 for (const file of files) {
+  if (!workerFiles.includes(file)) continue;
   const a = JSON.parse(readFileSync(resolve(root, 'tasks/audit/node', file)));
   const b = JSON.parse(readFileSync(resolve(root, 'tasks/audit/worker', file)));
   count += a.length;
@@ -84,6 +94,8 @@ writeFileSync(
         'Every test suite run against compiled Node ESM and browser-platform IIFE in a fresh VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.',
       runs,
       suites: files.length,
+      reportedSuites: reported.length,
+      capturedSuites: { node: files.length, worker: workerFiles.length },
       testsPerRuntime: nodeReport.numTotalTests,
       graphComparisons: count,
       mismatches,
@@ -94,6 +106,6 @@ writeFileSync(
   ) + '\n',
 );
 console.log(
-  `Isomorphism: ${count} graph comparisons, ${mismatches.length} mismatched suites; passed=${passed}`,
+  `Isomorphism: ${files.length}/${reported.length} suites captured per runtime, ${count} graph comparisons, ${mismatches.length} mismatched suites; passed=${passed}`,
 );
 if (!passed) process.exitCode = 1;

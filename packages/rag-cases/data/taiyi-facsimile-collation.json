@@ -1,0 +1,59 @@
+{
+  "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/SSID-12326977_太乙金鏡式經_1.pdf",
+  "title": "太乙金鏡式經卷三・四庫影印",
+  "rights": "public_domain_original_numeric_facts_only",
+  "method": "Poppler 130dpi rendering and direct visual reading, 1-based PDF page numbers",
+  "pdfSha256": "80eeab12dcb53e2ed0281ccfff910e49806852ee14f0bc1ad1c4c2f4f7368892",
+  "collatedDate": "2026-12-11",
+  "findings": [
+    {
+      "dun": "yang",
+      "bureau": 39,
+      "field": "hostCount",
+      "webTranscription": 25,
+      "facsimile": 25,
+      "formula": 35,
+      "pdfPage": 111,
+      "status": "facsimile_confirmed_numerical_variant",
+      "evidenceImage": "tasks/phase5c-collation/jinjing-p111.png",
+      "crossWitness": "太乙秘書・陽遁第三十九局・主算三十五"
+    },
+    {
+      "dun": "yang",
+      "bureau": 50,
+      "field": "hostCount",
+      "webTranscription": 6,
+      "facsimile": 6,
+      "formula": 16,
+      "pdfPage": 112,
+      "status": "facsimile_confirmed_numerical_variant",
+      "evidenceImage": "tasks/phase5c-collation/jinjing-p112.png",
+      "crossWitness": "講武全書兵占卷22-23上 PDF page 27・主算十六",
+      "crossWitnessUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/NAJDA-299-0250_講武全書_兵占巻22-23上.pdf#page=27"
+    },
+    {
+      "dun": "yin",
+      "bureau": 11,
+      "field": "guestCount",
+      "webTranscription": 36,
+      "facsimile": 26,
+      "formula": 26,
+      "pdfPage": 117,
+      "status": "web_transcription_error_corrected_by_facsimile",
+      "evidenceImage": "tasks/phase5c-collation/jinjing-p117.png",
+      "crossWitness": "太乙秘書・陰遁第十一局・客算二十六"
+    },
+    {
+      "dun": "yin",
+      "bureau": 15,
+      "field": "guestCount",
+      "webTranscription": 29,
+      "facsimile": 29,
+      "formula": 25,
+      "pdfPage": 117,
+      "status": "facsimile_confirmed_numerical_variant",
+      "evidenceImage": "tasks/phase5c-collation/jinjing-p117.png",
+      "crossWitness": "太乙秘書・陰遁第十五局・客算二十五"
+    }
+  ]
+}

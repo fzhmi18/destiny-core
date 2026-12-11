@@ -1,6 +1,6 @@
 import { createContext, runInContext } from 'node:vm';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, relative } from 'node:path';
 import { TextEncoder, TextDecoder } from 'node:util';
 import { afterAll, expect } from 'vitest';
 import * as native from '../packages/destiny-core/dist/index.js';
@@ -56,7 +56,9 @@ globalThis.__destinyAuditApi = new Proxy(api, {
   },
 });
 afterAll(() => {
-  const suite = expect.getState().testPath.replaceAll('\\', '/').split('/').at(-1);
+  const suite = encodeURIComponent(
+    relative(root, expect.getState().testPath).replaceAll('\\', '/'),
+  );
   mkdirSync(resolve(root, 'tasks/audit', mode), { recursive: true });
   writeFileSync(resolve(root, 'tasks/audit', mode, suite + '.hashes.json'), JSON.stringify(hashes));
 });

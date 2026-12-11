@@ -1,0 +1,16 @@
+- [x] Strict profile / explicit accumulation / L0 boundaries
+- [x] Chart / three-count ledger / 96 printed rows and four retained disagreements
+- [x] Versioned compound predicates / evidence-bearing strategy transitions
+- [x] Independent rational natal accumulation / sixteen native spirit roles / daily Feifu
+- [x] Yangjiu / Bailiu major and minor limits / partial day-stem and branch Huayao
+- [x] Four door plates / explicit L0 hourly adaptation / count polarity
+- [x] DAG / replay / workbench / lite and unknown-hour regressions
+- [x] 43 bilingual canon keys / 97 printed RAG facts / provenance and documentation
+- [x] Workspace engineering gates, bundle reports and honest acceptance report
+- [ ] Complete classical rules and all natal/strategic functions listed in acceptance report
+- [x] Facsimile collation of all four printed disagreements, page images and hash evidence
+- [x] Determine actual dependency paths for all 21 strict license-policy violations
+- [ ] Full dignity, year-stem and Pianlu tables / all Tixie examples / seasonal rescue
+- [ ] Ancient absolute daily/hourly calendar calibration and conflicting natal examples
+- [ ] Resolve 21 existing strict license-policy violations
+- [ ] Original twelve-system 100% master-grade release acceptance

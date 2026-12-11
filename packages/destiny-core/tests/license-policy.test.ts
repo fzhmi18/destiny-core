@@ -18,3 +18,21 @@ it('requires all AND obligations and rejects copyleft even in disjunctions', () 
   ])
     expect(isLicenseAllowed(s), s).toBe(false);
 });
+
+it('separates development permissive licenses while rejecting copyleft in both scopes', () => {
+  for (const license of [
+    'BSD-2-Clause',
+    'BSD-3-Clause',
+    '0BSD',
+    'BlueOak-1.0.0',
+    'Python-2.0',
+    'CC0-1.0',
+  ]) {
+    expect(isLicenseAllowed(license)).toBe(false);
+    expect(isLicenseAllowed(license, 'development')).toBe(true);
+  }
+  for (const license of ['GPL-3.0-only', 'AGPL-3.0', 'LGPL-2.1', 'SSPL-1.0', 'MIT OR GPL-2.0']) {
+    expect(isLicenseAllowed(license)).toBe(false);
+    expect(isLicenseAllowed(license, 'development')).toBe(false);
+  }
+});

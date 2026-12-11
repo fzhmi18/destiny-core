@@ -10,7 +10,8 @@ export function compositeMidpoint(
   if (Math.abs(angularDistance(a, b) - 180) < 1e-9) return { longitude: null, ambiguous: true };
   return { longitude: mod360(a + signedAngle(b - a) / 2), ambiguous: false };
 }
-export function astrologySynastry(a: AstrologyChart, b: AstrologyChart) {
+type SynastryChart = Pick<AstrologyChart, 'bodies' | 'angles' | 'profile'>;
+export function astrologySynastry(a: SynastryChart, b: SynastryChart) {
   if (a.profile.zodiac !== b.profile.zodiac)
     throw new RangeError('Synastry requires a shared zodiac frame.');
   const contacts = Object.entries(a.bodies).flatMap(([aName, aBody]) =>

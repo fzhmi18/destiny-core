@@ -4,6 +4,12 @@
  * Guarantees identical civil-to-UTC resolution regardless of host OS timezone (`TZ`).
  */
 
+import {
+  assertValidCivilParts,
+  civilPartsToUtcMs,
+  InvalidCalendarDateError,
+} from './input-validation.js';
+
 export interface ChinaDstSeason {
   readonly label: string;
   readonly startYear: number;
@@ -191,7 +197,7 @@ export interface CivilTimeResolution {
 export function parseLocalIsoParts(localIso: string): CivilDateTimeParts {
   const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(localIso.trim());
   if (!m) {
-    throw new RangeError(
+    throw new InvalidCalendarDateError(
       `Invalid local ISO datetime "${localIso}". Expected "YYYY-MM-DDTHH:mm:ss".`,
     );
   }
@@ -202,10 +208,9 @@ export function parseLocalIsoParts(localIso: string): CivilDateTimeParts {
   const minute = Number(m[5]);
   const second = m[6] !== undefined ? Number(m[6]) : 0;
 
-  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) {
-    throw new RangeError(`Out-of-range calendar fields in "${localIso}".`);
-  }
-  return { year, month, day, hour, minute, second };
+  const parts = { year, month, day, hour, minute, second };
+  assertValidCivilParts(parts);
+  return parts;
 }
 
 /** Returns IANA offset in minutes (East positive) at a given UTC epoch ms using Intl */
@@ -390,14 +395,8 @@ export function resolveCivilTimeToUtc(params: {
 }): CivilTimeResolution {
   const { parts, ianaTimeZone } = params;
   const foldPref = params.disambiguateFold ?? 'earlier';
-  const wallAsUtcMs = Date.UTC(
-    parts.year,
-    parts.month - 1,
-    parts.day,
-    parts.hour,
-    parts.minute,
-    parts.second,
-  );
+  assertValidCivilParts(parts);
+  const wallAsUtcMs = civilPartsToUtcMs(parts);
 
   if (params.explicitUtcOffsetMinutes !== undefined) {
     return {

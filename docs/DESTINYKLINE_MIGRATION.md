@@ -2,14 +2,14 @@
 
 日期：2026-12-11。目标计算版本 `destiny-core@1.0.0`，**发布审计尚有失败项，不代表已经发布**。
 本文依据本机 `../DestinyKLine` 的实际源码，只规定适配，不修改该仓库。
-现有 `mingyu-core` 与新核心的算法不同；“无损”指原始输入、旧结果、证据、限制与版本均可追溯和回滚，
+现有 原有 AGPL 算法依赖库 与新核心的算法不同；“无损”指原始输入、旧结果、证据、限制与版本均可追溯和回滚，
 不承诺两套评分数值相等。全部声明见 [API.md](API.md)，尺寸见 [BUNDLE_SIZES.md](BUNDLE_SIZES.md)。
 
 ## 精确模块映射
 
 | DestinyKLine 当前入口 | 新子路径与实际导出 | 适配责任 |
 |---|---|---|
-| `packages/kline-engine/src/single.ts`：`generateKline`；旧 `mingyu-core/bazi` 的 `baziCalculator/getYearInfo/getLuckCycleForDate` | `destiny-core/kernel`：`resolveCanonicalTimeContext`；`destiny-core/graph`：`executeDestinyDag`；`destiny-core/systems/bazi`：`baziPlugin`；`destiny-core/projectors/kline`：`projectBaziKline/verifyKlineSeriesInvariants` | 每次请求独立 L0 上下文；按新 B6 与大运交接计算，保留旧结果供对照 |
+| `packages/kline-engine/src/single.ts`：`generateKline`；旧 原有 AGPL 算法依赖库的八字模块 的 `baziCalculator/getYearInfo/getLuckCycleForDate` | `destiny-core/kernel`：`resolveCanonicalTimeContext`；`destiny-core/graph`：`executeDestinyDag`；`destiny-core/systems/bazi`：`baziPlugin`；`destiny-core/projectors/kline`：`projectBaziKline/verifyKlineSeriesInvariants` | 每次请求独立 L0 上下文；按新 B6 与大运交接计算，保留旧结果供对照 |
 | `packages/kline-engine/src/synastry.ts` | `destiny-core/projectors/synastry`：`projectBaziSynastry`；多体系入口 `projectMultiSystemSynastry`（以 API 声明为准） | 双方各一完整图；关系类型、授权和展示字段继续由应用持有 |
 | `apps/api/src/modules/chart-sync/kline-wealth.ts`、`kline-wealth-bazi*.ts`、`kline-wealth-ziwei.ts`；契约 `packages/shared-types/src/kline-wealth.ts` | `destiny-core/systems/bazi` 的 B4/B5/B6 与静态诊断；`destiny-core/graph` 的 `executePhase2Dag`；`destiny-core/projectors/kline` 的 `annualBars[].domainScores`；`destiny-core/projectors/workbench`：`projectMasterWorkbench` | **仓库没有独立 `packages/kline-wealth` 包**；财富段位、万元区间、文案与 UI 分桶是产品策略，留在 API 层，不能冒充核心计算事实 |
 | `packages/prompt-orchestrator/src/context.ts`：`buildPromptPackage(method,facts,options)`；`messages.ts/compact.ts/runtime.ts` | `destiny-core/verifier`：`packEvidence/EvidencePacker`；`destiny-core/projectors/workbench`：`projectMasterWorkbench`；`@destiny-core/canon-en`：`createCanonEnLoader`；`@destiny-core/canon-zh`：`createCanonZhLoader` | 从图证据闭包构造 facts，不拼接整库古文；保留 question、focus、castAt、角色与提示版本 |
@@ -83,7 +83,7 @@ const graphJson = serializeDestinyGraph(graph);
 候选时辰 `birthCandidateJobSchema` 分支、`WORKER_CANDIDATE_FAILED`、`WORKER_INVALID_INPUT`、
 `WORKER_SYNASTRY_ENTITLEMENT` 与 `WORKER_CALC_FAILED` 的行为继续保留。
 合盘仍在计算前请求 `/api/v1/kline/synastry-access`，不可用新纯计算库绕过授权。
-只对已切换 feature 移除 `mingyu-core/calendar.configure`；未切换 feature 留在原隔离路径。
+只对已切换 feature 移除 原有 AGPL 算法依赖库的历法配置调用；未切换 feature 留在原隔离路径。
 
 跨线程传原始输入及 `serializeDestinyGraph` 的 JSON，图的 query 方法和时间 Symbol brand 不是 wire 协议。
 接收端不能直接把 JSON 断言成可执行图。先校验 schema/版本与 `computeDestinyGraphHash`，

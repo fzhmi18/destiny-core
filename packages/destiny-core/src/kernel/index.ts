@@ -3,6 +3,7 @@ export * from './astronomy-ephemeris.js';
 export * from './boundary-window.js';
 export * from './canonical-time.js';
 export * from './dst-china.js';
+export { InvalidCalendarDateError, InvalidCoordinateError } from './input-validation.js';
 export * from './hash-sha256.js';
 export * from './pillar-math.js';
 export * from './reverse-bazi.js';

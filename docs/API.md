@@ -176,10 +176,10 @@ export { ASPECT_ANGLES as A, PLANET_BODIES as P, type AstrologyAspect as a, type
 
 ```
 
-### destiny-core/canonical-time.types-C1Q-oqYb.d.ts
+### destiny-core/canonical-time.types-CWi1gDbO.d.ts
 
 ```typescript
-import { b as ClauseKey, c as ConfidenceLevel } from './common-DlP6r6Dy.js';
+import { b as ClauseKey, c as ConfidenceLevel } from './common-qhZs6sMt.js';
 import { Z as ZiHourSplitMode, Y as YearPillarBoundary, R as RuleProfile } from './rule-profile-Bsq0729_.js';
 import { SolarDay } from 'tyme4ts';
 
@@ -511,7 +511,7 @@ export { type HexagramCast as H, castHexagram as c, mod as m, requireInteger as 
 
 ```
 
-### destiny-core/common-DlP6r6Dy.d.ts
+### destiny-core/common-qhZs6sMt.d.ts
 
 ```typescript
 /** Three-tier honesty confidence calibration required on every computation node and edge */
@@ -526,7 +526,7 @@ type BuiltinSystemId = 'bazi' | 'ziwei' | 'astrology' | 'liuyao' | 'qimen' | 'me
 type OfficialPluginSystemId = 'liuren' | 'qizheng' | 'taiyi';
 type SystemId = BuiltinSystemId | OfficialPluginSystemId | `custom:${string}`;
 /** Mandatory inquiry domain for Paradigm B divination systems */
-type QuestionDomain = 'career_official' | 'wealth_investment' | 'marriage_romance' | 'health_safety' | 'litigation_compete' | 'travel_relocation' | 'lost_property' | 'academic_exam' | 'general_inquiry';
+type QuestionDomain = 'career_official' | 'wealth_investment' | 'marriage_romance' | 'health_safety' | 'litigation_compete' | 'travel_relocation' | 'lost_property' | 'academic_exam' | 'general_inquiry' | 'cooperation_partnership';
 declare const ALL_QUESTION_DOMAINS: readonly QuestionDomain[];
 /** Unified 8-domain ontology for L3 cross-system synthesis */
 type ThemeDomain = 'vitality_self' | 'career_authority' | 'wealth_resource' | 'relationship_union' | 'intellect_creativity' | 'social_alliance' | 'mobility_change' | 'risk_challenge';
@@ -547,19 +547,25 @@ export { ALL_QUESTION_DOMAINS as A, type BuiltinSystemId as B, CONFIDENCE_RANK a
 
 ```
 
-### destiny-core/dag-executor-DZROPwpK.d.ts
+### destiny-core/dag-executor-DLYpiFu8.d.ts
 
 ```typescript
-import { S as SystemId, T as ThemeDomain, b as ClauseKey, E as EdgeLifecycleState, R as RuleRef, c as ConfidenceLevel, Q as QuestionDomain, P as ParadigmCategory } from './common-DlP6r6Dy.js';
-import { O as ObservabilityLimitation, R as RuleOverlay } from './rule-overlay-DTRLGv3f.js';
+import { S as SystemId, T as ThemeDomain, b as ClauseKey, E as EdgeLifecycleState, R as RuleRef, c as ConfidenceLevel, Q as QuestionDomain, P as ParadigmCategory } from './common-qhZs6sMt.js';
+import { O as ObservabilityLimitation, R as RuleOverlay } from './rule-overlay-Xy2zmdKR.js';
 import { H as HemisphereMonthPolicy, S as SilingTableSchool, R as RuleProfile } from './rule-profile-Bsq0729_.js';
-import { P as PillarIndices, f as CanonicalTimeContext, g as CanonicalTimeInput } from './canonical-time.types-C1Q-oqYb.js';
-import { b as TemporalSliceInput, S as SpringLichunDiscrepancyWindow, T as TemporalAlignment } from './temporal-alignment-yx196h2N.js';
+import { P as PillarIndices, f as CanonicalTimeContext, g as CanonicalTimeInput } from './canonical-time.types-CWi1gDbO.js';
+import { b as TemporalSliceInput, S as SpringLichunDiscrepancyWindow, T as TemporalAlignment } from './temporal-alignment-B0Oc1He_.js';
 import { c as HeavenlyStemCode, a as EarthlyBranchCode, f as Wuxing } from './wuxing-ganzhi-Zzl8qXsg.js';
-import { c as ChangshengStageCode, S as ShishenCode, b as CangganQiRole, P as PositionalDistance } from './relation-state-machine-CcFbAvn0.js';
+import { c as ChangshengStageCode, S as ShishenCode, b as CangganQiRole, P as PositionalDistance } from './relation-state-machine-Cu3rMxuf.js';
 import { S as SeededRng } from './seeded-rng-g7DY6FJe.js';
 
 type LifeDomainTag = ThemeDomain;
+interface SynthesisTemporalContext {
+    /** Defaults to the year containing asOfUtcMs in ianaTimeZone when provided. */
+    readonly referenceYear?: number;
+    readonly asOfUtcMs?: number;
+    readonly ianaTimeZone?: string;
+}
 interface LifeDomainEvidence {
     readonly id: string;
     readonly systemId: SystemId;
@@ -580,11 +586,7 @@ interface SynthesisRelation {
         readonly endUtcMs: number;
     } | null;
 }
-declare function synthesizeEvidence(evidence: readonly LifeDomainEvidence[], options?: {
-    readonly referenceYear?: number;
-    readonly asOfUtcMs?: number;
-    readonly ianaTimeZone?: string;
-}): {
+declare function synthesizeEvidence(evidence: readonly LifeDomainEvidence[], options?: SynthesisTemporalContext): {
     evidence: LifeDomainEvidence[];
     relations: SynthesisRelation[];
     boundaryWarning: SpringLichunDiscrepancyWindow | null;
@@ -595,7 +597,7 @@ interface LifeDomainAdapter<T> {
     map(input: T): readonly LifeDomainEvidence[];
 }
 declare function mapTaggedNodes(nodes: readonly GraphNode[], systemId: SystemId): LifeDomainEvidence[];
-declare function buildSynthesisStep(evidence: readonly LifeDomainEvidence[], dependsOnSteps: readonly string[]): DagStepDefinition;
+declare function buildSynthesisStep(evidence: readonly LifeDomainEvidence[], dependsOnSteps: readonly string[], temporalContext?: SynthesisTemporalContext): DagStepDefinition;
 
 type SynthesisRelationType = 'CORROBORATES' | 'COMPLEMENTS' | 'CONFLICTS_WITH';
 interface CrossSystemTension {
@@ -1191,17 +1193,17 @@ interface ExecuteDestinyDagParams {
 }
 declare function executeDestinyDag(params: ExecuteDestinyDagParams): DestinyGraph;
 
-export { type ProjectMasterWorkbenchParams as $, type AllowedPluginLicenseSpdx as A, type B1NatalChartPayload as B, type ClimateVector as C, DagCycleError as D, type DestinyGraph as E, type ExecuteDestinyDagParams as F, type GraphDiff as G, type GraphEdge as H, type GraphNode as I, type GraphOwnerId as J, type GraphPredicate as K, type GraphQueryResult as L, type HourSensitivityItem as M, type InvariantCheckReport as N, type InvariantViolation as O, type LifeDomainAdapter as P, type LifeDomainEvidence as Q, type LifeDomainTag as R, type MasterWorkbenchView as S, type MetaphysicsSystemPlugin as T, type NatalPillarDetail as U, type OverlayHitRecord as V, type PatternLifecycleStatus as W, type PatternPurityGrade as X, type PillarStrengthLedgerRow as Y, type PluginRegistry as Z, type PluginSchemaValidator as _, type AnyMetaphysicsPlugin as a, type RagFeatureSignature as a0, type ShenshaHit as a1, type ShichenRectificationCandidate as a2, type SilingSegmentResolved as a3, type StaticDiagnosticFinding as a4, type SynthesisRelation as a5, type SynthesisRelationType as a6, type SystemExecutionContext as a7, type SystemExecutionOutput as a8, type ThemeSignalProjection as a9, type UsefulGodTier as aa, type VaultStateEntry as ab, type VaultStatus as ac, type XiaoyunStep as ad, type XunkongAuditEntry as ae, type XunkongResolutionState as af, type ZuogongPath as ag, buildSynthesisStep as ah, createPluginRegistry as ai, executeDestinyDag as aj, mapTaggedNodes as ak, projectMasterWorkbench as al, synthesizeEvidence as am, topologicalSortSteps as an, validatePluginDescriptor as ao, type ArbiterConflictNote as b, type AuxPalaceDetail as c, type B2ShishenSilingPayload as d, type B3RelationEdgeDetail as e, type B3RelationsZuogongPayload as f, type B4StrengthPayload as g, type B5PatternPayload as h, type B6UsefulGodPayload as i, type B7ShenshaPayload as j, type BaziAuxPalaceSlot as k, type BaziGender as l, type BaziMasterInspection as m, type BaziPatternCategory as n, type BaziPatternCode as o, type BaziPillarSlot as p, type BaziSystemInput as q, type BaziSystemOptions as r, type CrossSystemTension as s, DagDependencyError as t, type DagExecutionMode as u, type DagStepDefinition as v, type DagStepOutput as w, type DayMasterStrengthBand as x, type DayunStep as y, type DeductionLedgerStep as z };
+export { type ProjectMasterWorkbenchParams as $, type AllowedPluginLicenseSpdx as A, type B1NatalChartPayload as B, type ClimateVector as C, DagCycleError as D, type DestinyGraph as E, type ExecuteDestinyDagParams as F, type GraphDiff as G, type GraphEdge as H, type GraphNode as I, type GraphOwnerId as J, type GraphPredicate as K, type GraphQueryResult as L, type HourSensitivityItem as M, type InvariantCheckReport as N, type InvariantViolation as O, type LifeDomainAdapter as P, type LifeDomainEvidence as Q, type LifeDomainTag as R, type MasterWorkbenchView as S, type MetaphysicsSystemPlugin as T, type NatalPillarDetail as U, type OverlayHitRecord as V, type PatternLifecycleStatus as W, type PatternPurityGrade as X, type PillarStrengthLedgerRow as Y, type PluginRegistry as Z, type PluginSchemaValidator as _, type AnyMetaphysicsPlugin as a, type RagFeatureSignature as a0, type ShenshaHit as a1, type ShichenRectificationCandidate as a2, type SilingSegmentResolved as a3, type StaticDiagnosticFinding as a4, type SynthesisRelation as a5, type SynthesisRelationType as a6, type SynthesisTemporalContext as a7, type SystemExecutionContext as a8, type SystemExecutionOutput as a9, type ThemeSignalProjection as aa, type UsefulGodTier as ab, type VaultStateEntry as ac, type VaultStatus as ad, type XiaoyunStep as ae, type XunkongAuditEntry as af, type XunkongResolutionState as ag, type ZuogongPath as ah, buildSynthesisStep as ai, createPluginRegistry as aj, executeDestinyDag as ak, mapTaggedNodes as al, projectMasterWorkbench as am, synthesizeEvidence as an, topologicalSortSteps as ao, validatePluginDescriptor as ap, type ArbiterConflictNote as b, type AuxPalaceDetail as c, type B2ShishenSilingPayload as d, type B3RelationEdgeDetail as e, type B3RelationsZuogongPayload as f, type B4StrengthPayload as g, type B5PatternPayload as h, type B6UsefulGodPayload as i, type B7ShenshaPayload as j, type BaziAuxPalaceSlot as k, type BaziGender as l, type BaziMasterInspection as m, type BaziPatternCategory as n, type BaziPatternCode as o, type BaziPillarSlot as p, type BaziSystemInput as q, type BaziSystemOptions as r, type CrossSystemTension as s, DagDependencyError as t, type DagExecutionMode as u, type DagStepDefinition as v, type DagStepOutput as w, type DayMasterStrengthBand as x, type DayunStep as y, type DeductionLedgerStep as z };
 
 ```
 
-### destiny-core/dynamic-types-C2rr90gz.d.ts
+### destiny-core/dynamic-types-B9Gi-YQD.d.ts
 
 ```typescript
-import { b as ClauseKey } from './common-DlP6r6Dy.js';
-import { P as PillarIndices } from './canonical-time.types-C1Q-oqYb.js';
+import { b as ClauseKey } from './common-qhZs6sMt.js';
+import { P as PillarIndices } from './canonical-time.types-CWi1gDbO.js';
 import { c as HeavenlyStemCode, a as EarthlyBranchCode, f as Wuxing } from './wuxing-ganzhi-Zzl8qXsg.js';
-import { p as BaziPillarSlot } from './dag-executor-DZROPwpK.js';
+import { p as BaziPillarSlot } from './dag-executor-DLYpiFu8.js';
 
 type DynamicHierarchyLayer = 'NATAL_BODY' | 'DAYUN_FRAMEWORK' | 'LIUNIAN_MONARCH' | 'LIUYUE_LIURI_LIUSHI_TRIGGER';
 type DynamicEventType = 'SUIYUN_BINGLIN' | 'FUYIN' | 'FANYIN' | 'VAULT_OPENED' | 'VAULT_DAMAGED' | 'SANHE_COMPLETED' | 'PATTERN_BROKEN' | 'PATTERN_RESCUED' | 'USEFUL_GOD_BOUND';
@@ -1318,11 +1320,11 @@ export { type MeihuaCast as M, TRIGRAM_IMAGE_TAGS as T, evaluateMeihua as e };
 
 ```
 
-### destiny-core/engine-CaX0niGa.d.ts
+### destiny-core/engine-CJeXJURa.d.ts
 
 ```typescript
 import { f as Wuxing, g as WuxingInteraction } from './wuxing-ganzhi-Zzl8qXsg.js';
-import { f as CanonicalTimeContext } from './canonical-time.types-C1Q-oqYb.js';
+import { f as CanonicalTimeContext } from './canonical-time.types-CWi1gDbO.js';
 
 declare function lifeGua(solarYear: number, gender: 'male' | 'female'): {
     gua: number;
@@ -1415,11 +1417,11 @@ export { type FengshuiInput as F, XUANKONG_PAIR_MATRIX as X, type FengshuiResult
 
 ```
 
-### destiny-core/engine-J7dekPp2.d.ts
+### destiny-core/engine-bDBe6SpU.d.ts
 
 ```typescript
 import { g as WuxingInteraction } from './wuxing-ganzhi-Zzl8qXsg.js';
-import { n as SolarTermCode, f as CanonicalTimeContext } from './canonical-time.types-C1Q-oqYb.js';
+import { n as SolarTermCode, f as CanonicalTimeContext } from './canonical-time.types-CWi1gDbO.js';
 
 interface QimenRuleProfile {
     readonly bureauMethod: 'chaibu' | 'zhirun' | 'maoshan';
@@ -1553,10 +1555,10 @@ export { type CardElement as C, LENORMAND_DECK as L, TAROT_DECK as T, type CardL
 
 ```
 
-### destiny-core/evidence-CslqYx8e.d.ts
+### destiny-core/evidence-yaVZLbyL.d.ts
 
 ```typescript
-import { I as GraphNode, H as GraphEdge, E as DestinyGraph } from './dag-executor-DZROPwpK.js';
+import { I as GraphNode, H as GraphEdge, E as DestinyGraph } from './dag-executor-DLYpiFu8.js';
 
 interface EvidencePack {
     readonly schemaVersion: '1.0';
@@ -1581,27 +1583,29 @@ export { type EvidencePack as E, EvidencePacker as a, packEvidence as p };
 ### destiny-core/graph/index.d.ts
 
 ```typescript
-import { u as DagExecutionMode, a as AnyMetaphysicsPlugin, E as DestinyGraph, G as GraphDiff, F as ExecuteDestinyDagParams, v as DagStepDefinition } from '../dag-executor-DZROPwpK.js';
-export { A as AllowedPluginLicenseSpdx, D as DagCycleError, t as DagDependencyError, w as DagStepOutput, H as GraphEdge, I as GraphNode, J as GraphOwnerId, K as GraphPredicate, L as GraphQueryResult, N as InvariantCheckReport, O as InvariantViolation, T as MetaphysicsSystemPlugin, V as OverlayHitRecord, Z as PluginRegistry, _ as PluginSchemaValidator, a0 as RagFeatureSignature, a7 as SystemExecutionContext, a8 as SystemExecutionOutput, a9 as ThemeSignalProjection, ai as createPluginRegistry, aj as executeDestinyDag, an as topologicalSortSteps, ao as validatePluginDescriptor } from '../dag-executor-DZROPwpK.js';
+import { u as DagExecutionMode, a as AnyMetaphysicsPlugin, E as DestinyGraph, G as GraphDiff, F as ExecuteDestinyDagParams, v as DagStepDefinition } from '../dag-executor-DLYpiFu8.js';
+export { A as AllowedPluginLicenseSpdx, D as DagCycleError, t as DagDependencyError, w as DagStepOutput, H as GraphEdge, I as GraphNode, J as GraphOwnerId, K as GraphPredicate, L as GraphQueryResult, N as InvariantCheckReport, O as InvariantViolation, T as MetaphysicsSystemPlugin, V as OverlayHitRecord, Z as PluginRegistry, _ as PluginSchemaValidator, a0 as RagFeatureSignature, a8 as SystemExecutionContext, a9 as SystemExecutionOutput, aa as ThemeSignalProjection, aj as createPluginRegistry, ak as executeDestinyDag, ao as topologicalSortSteps, ap as validatePluginDescriptor } from '../dag-executor-DLYpiFu8.js';
 export { checkPhase3Invariants, runInvariantChecks } from './invariants/index.js';
 export { applyRuleOverlay, evaluateOverlayCondition } from '../internal/overlay.js';
-import { R as RuleOverlay } from '../rule-overlay-DTRLGv3f.js';
-import { Q as QuestionDomain } from '../common-DlP6r6Dy.js';
+import { R as RuleOverlay } from '../rule-overlay-Xy2zmdKR.js';
+import { Q as QuestionDomain } from '../common-qhZs6sMt.js';
 import { R as RuleProfile } from '../rule-profile-Bsq0729_.js';
-import { g as CanonicalTimeInput, f as CanonicalTimeContext } from '../canonical-time.types-C1Q-oqYb.js';
+import { g as CanonicalTimeInput, f as CanonicalTimeContext } from '../canonical-time.types-CWi1gDbO.js';
 export { bindGraphQuery, buildRagFeatureSignature, computeDestinyGraphHash, evaluateGraphPredicate, readPayloadPath, serializeDestinyGraph, sortEdgesCanonically, sortNodesCanonically } from '../internal/serializer.js';
 import { d as ZiweiRuleProfile } from '../profile-BgVwJ3ol.js';
 import { A as AstrologyRuleProfile } from '../profile-lljXkbdf.js';
-import { a as LiuyaoInput } from '../rules-q6Z1rLTf.js';
-import { c as QimenRuleProfile } from '../engine-J7dekPp2.js';
+import { a as LiuyaoInput } from '../rules-BWfWbI3r.js';
+import { c as QimenRuleProfile } from '../engine-bDBe6SpU.js';
 import { M as MeihuaCast } from '../engine-2sVg5SKP.js';
 import { c as CardsInput } from '../engine-vQl7u3vp.js';
-import { F as FengshuiInput } from '../engine-CaX0niGa.js';
+import { F as FengshuiInput } from '../engine-CJeXJURa.js';
 import { AuspiciousParams } from '../projectors/auspicious/index.js';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import '../seeded-rng-g7DY6FJe.js';
+import '../projectors/kline/index.js';
+import '../dynamic-types-B9Gi-YQD.js';
 import 'tyme4ts';
 import '../casting-GOOZxIuX.js';
 import '../hexagrams-topology-Dh3mwRrl.js';
@@ -1670,16 +1674,18 @@ export { AnyMetaphysicsPlugin, type CompareRuleProfilesParams, DagExecutionMode,
 ### destiny-core/graph/invariants/index.d.ts
 
 ```typescript
-import { E as DestinyGraph, O as InvariantViolation, a as AnyMetaphysicsPlugin, N as InvariantCheckReport } from '../../dag-executor-DZROPwpK.js';
-import '../../common-DlP6r6Dy.js';
-import '../../rule-overlay-DTRLGv3f.js';
+import { E as DestinyGraph, O as InvariantViolation, a as AnyMetaphysicsPlugin, N as InvariantCheckReport } from '../../dag-executor-DLYpiFu8.js';
+import { BaziKlineSeries } from '../../projectors/kline/index.js';
+import '../../common-qhZs6sMt.js';
+import '../../rule-overlay-Xy2zmdKR.js';
 import '../../rule-profile-Bsq0729_.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
+import '../../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../../temporal-alignment-yx196h2N.js';
+import '../../temporal-alignment-B0Oc1He_.js';
 import '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
+import '../../dynamic-types-B9Gi-YQD.js';
 
 /** Capability checks are independent of the producer and also audit imported/overlaid graphs. */
 declare function checkPhase3Invariants(graph: DestinyGraph): readonly InvariantViolation[];
@@ -1692,6 +1698,7 @@ declare function checkPhase3Invariants(graph: DestinyGraph): readonly InvariantV
  */
 declare function runInvariantChecks(graph: DestinyGraph, options?: {
     readonly plugins?: readonly AnyMetaphysicsPlugin[];
+    readonly klineSeries?: readonly BaziKlineSeries[];
 }): InvariantCheckReport;
 
 export { checkPhase3Invariants, runInvariantChecks };
@@ -1771,17 +1778,17 @@ export { type EightPalaceGeneration as E, type HexagramDescriptor as H, SIXTEEN_
 ### destiny-core/index.d.ts
 
 ```typescript
-export { A as AllowedPluginLicenseSpdx, a as AnyMetaphysicsPlugin, b as ArbiterConflictNote, c as AuxPalaceDetail, B as B1NatalChartPayload, d as B2ShishenSilingPayload, e as B3RelationEdgeDetail, f as B3RelationsZuogongPayload, g as B4StrengthPayload, h as B5PatternPayload, i as B6UsefulGodPayload, j as B7ShenshaPayload, k as BaziAuxPalaceSlot, l as BaziGender, m as BaziMasterInspection, n as BaziPatternCategory, o as BaziPatternCode, p as BaziPillarSlot, q as BaziSystemInput, r as BaziSystemOptions, C as ClimateVector, s as CrossSystemTension, D as DagCycleError, t as DagDependencyError, u as DagExecutionMode, v as DagStepDefinition, w as DagStepOutput, x as DayMasterStrengthBand, y as DayunStep, z as DeductionLedgerStep, E as DestinyGraph, F as ExecuteDestinyDagParams, G as GraphDiff, H as GraphEdge, I as GraphNode, J as GraphOwnerId, K as GraphPredicate, L as GraphQueryResult, M as HourSensitivityItem, N as InvariantCheckReport, O as InvariantViolation, P as LifeDomainAdapter, Q as LifeDomainEvidence, R as LifeDomainTag, S as MasterWorkbenchView, T as MetaphysicsSystemPlugin, U as NatalPillarDetail, V as OverlayHitRecord, W as PatternLifecycleStatus, X as PatternPurityGrade, Y as PillarStrengthLedgerRow, Z as PluginRegistry, _ as PluginSchemaValidator, $ as ProjectMasterWorkbenchParams, a0 as RagFeatureSignature, a1 as ShenshaHit, a2 as ShichenRectificationCandidate, a3 as SilingSegmentResolved, a4 as StaticDiagnosticFinding, a5 as SynthesisRelation, a6 as SynthesisRelationType, a7 as SystemExecutionContext, a8 as SystemExecutionOutput, a9 as ThemeSignalProjection, aa as UsefulGodTier, ab as VaultStateEntry, ac as VaultStatus, ad as XiaoyunStep, ae as XunkongAuditEntry, af as XunkongResolutionState, ag as ZuogongPath, ah as buildSynthesisStep, ai as createPluginRegistry, aj as executeDestinyDag, ak as mapTaggedNodes, al as projectMasterWorkbench, am as synthesizeEvidence, an as topologicalSortSteps, ao as validatePluginDescriptor } from './dag-executor-DZROPwpK.js';
+export { A as AllowedPluginLicenseSpdx, a as AnyMetaphysicsPlugin, b as ArbiterConflictNote, c as AuxPalaceDetail, B as B1NatalChartPayload, d as B2ShishenSilingPayload, e as B3RelationEdgeDetail, f as B3RelationsZuogongPayload, g as B4StrengthPayload, h as B5PatternPayload, i as B6UsefulGodPayload, j as B7ShenshaPayload, k as BaziAuxPalaceSlot, l as BaziGender, m as BaziMasterInspection, n as BaziPatternCategory, o as BaziPatternCode, p as BaziPillarSlot, q as BaziSystemInput, r as BaziSystemOptions, C as ClimateVector, s as CrossSystemTension, D as DagCycleError, t as DagDependencyError, u as DagExecutionMode, v as DagStepDefinition, w as DagStepOutput, x as DayMasterStrengthBand, y as DayunStep, z as DeductionLedgerStep, E as DestinyGraph, F as ExecuteDestinyDagParams, G as GraphDiff, H as GraphEdge, I as GraphNode, J as GraphOwnerId, K as GraphPredicate, L as GraphQueryResult, M as HourSensitivityItem, N as InvariantCheckReport, O as InvariantViolation, P as LifeDomainAdapter, Q as LifeDomainEvidence, R as LifeDomainTag, S as MasterWorkbenchView, T as MetaphysicsSystemPlugin, U as NatalPillarDetail, V as OverlayHitRecord, W as PatternLifecycleStatus, X as PatternPurityGrade, Y as PillarStrengthLedgerRow, Z as PluginRegistry, _ as PluginSchemaValidator, $ as ProjectMasterWorkbenchParams, a0 as RagFeatureSignature, a1 as ShenshaHit, a2 as ShichenRectificationCandidate, a3 as SilingSegmentResolved, a4 as StaticDiagnosticFinding, a5 as SynthesisRelation, a6 as SynthesisRelationType, a7 as SynthesisTemporalContext, a8 as SystemExecutionContext, a9 as SystemExecutionOutput, aa as ThemeSignalProjection, ab as UsefulGodTier, ac as VaultStateEntry, ad as VaultStatus, ae as XiaoyunStep, af as XunkongAuditEntry, ag as XunkongResolutionState, ah as ZuogongPath, ai as buildSynthesisStep, aj as createPluginRegistry, ak as executeDestinyDag, al as mapTaggedNodes, am as projectMasterWorkbench, an as synthesizeEvidence, ao as topologicalSortSteps, ap as validatePluginDescriptor } from './dag-executor-DLYpiFu8.js';
 export { checkPhase3Invariants, runInvariantChecks } from './graph/invariants/index.js';
 export { applyRuleOverlay, evaluateOverlayCondition } from './internal/overlay.js';
 export { CompareRuleProfilesParams, ExecutePhase2Params, ExecutePhase3Params, Phase3Systems, buildPhase3Steps, compareRuleProfiles, diffDestinyGraphs, executePhase2Dag, executePhase3Dag, hashRuleOverlay, parseRuleOverlay, serializeRuleOverlay } from './graph/index.js';
 export { bindGraphQuery, buildRagFeatureSignature, computeDestinyGraphHash, evaluateGraphPredicate, readPayloadPath, serializeDestinyGraph, sortEdgesCanonically, sortNodesCanonically } from './internal/serializer.js';
-export { B as BoundarySensitivityAlert, a as BoundarySensitivityKind, C as CANONICAL_TIME_BRAND, b as CHINA_DST_SEASONS_1986_1991, c as CHINA_INLAND_ROC_DST_SEASONS, d as CHINA_REPUBLICAN_DST_SEASONS, e as CandidateHourSlice, f as CanonicalTimeContext, g as CanonicalTimeInput, h as ChinaDstSeason, i as CivilDateTimeParts, j as CivilTimeResolution, D as DiurnalSolarEvents, k as DoubleTimeCorrectionError, L as LunarCalendarDate, l as LunarInputParts, P as PillarIndices, m as PolarDayNightStatus, S as SOLAR_TERMS_24, n as SolarTermCode, o as SolarTermContext, p as SolarTermDescriptor, T as TimePrecisionMode, q as TrueSolarAudit, Z as ZiHourEvaluation, r as ZiHourPolicyInput, s as buildCandidateHourSlices, t as computeEquationOfTimeSeconds, u as computeSolarEclipticLongitudeDeg, v as deriveHourStemFromDayStem, w as deriveMonthStemFromYearStem, x as deriveYuejiangBranchFromSolarLongitude, y as detectBoundaryAlerts, z as evaluateZiHourPolicy, A as findExactLichunUtcMs, E as findSolarTermInYearUtcMs, F as ganzhiFromStemBranch, G as getIanaOffsetMinutesAtUtc, H as normalizeZiHourMode, I as parseLocalIsoParts, J as pillarFromGanzhiIndex, K as resolveCivilTimeToUtc, M as resolveDiurnalSolarEvents, N as resolveSolarTermContext, O as searchExactSolarTermUtcMs } from './canonical-time.types-C1Q-oqYb.js';
-export { BaziFourPillarsQuery, ReverseBaziOptions, SolarTimeRangeMatch, guardNoSecondarySolarCorrection, isCanonicalTimeContext, resolveCanonicalTimeContext, reverseBaziToSolarRanges } from './kernel/index.js';
+export { B as BoundarySensitivityAlert, a as BoundarySensitivityKind, C as CANONICAL_TIME_BRAND, b as CHINA_DST_SEASONS_1986_1991, c as CHINA_INLAND_ROC_DST_SEASONS, d as CHINA_REPUBLICAN_DST_SEASONS, e as CandidateHourSlice, f as CanonicalTimeContext, g as CanonicalTimeInput, h as ChinaDstSeason, i as CivilDateTimeParts, j as CivilTimeResolution, D as DiurnalSolarEvents, k as DoubleTimeCorrectionError, L as LunarCalendarDate, l as LunarInputParts, P as PillarIndices, m as PolarDayNightStatus, S as SOLAR_TERMS_24, n as SolarTermCode, o as SolarTermContext, p as SolarTermDescriptor, T as TimePrecisionMode, q as TrueSolarAudit, Z as ZiHourEvaluation, r as ZiHourPolicyInput, s as buildCandidateHourSlices, t as computeEquationOfTimeSeconds, u as computeSolarEclipticLongitudeDeg, v as deriveHourStemFromDayStem, w as deriveMonthStemFromYearStem, x as deriveYuejiangBranchFromSolarLongitude, y as detectBoundaryAlerts, z as evaluateZiHourPolicy, A as findExactLichunUtcMs, E as findSolarTermInYearUtcMs, F as ganzhiFromStemBranch, G as getIanaOffsetMinutesAtUtc, H as normalizeZiHourMode, I as parseLocalIsoParts, J as pillarFromGanzhiIndex, K as resolveCivilTimeToUtc, M as resolveDiurnalSolarEvents, N as resolveSolarTermContext, O as searchExactSolarTermUtcMs } from './canonical-time.types-CWi1gDbO.js';
+export { BaziFourPillarsQuery, EPHEMERIS_BODIES, EphemerisBody, InvalidCalendarDateError, InvalidCoordinateError, ReverseBaziOptions, SolarTimeRangeMatch, computeGeocentricEclipticCoordinates, computeGeocentricEclipticPosition, guardNoSecondarySolarCorrection, isCanonicalTimeContext, resolveCanonicalTimeContext, reverseBaziToSolarRanges } from './kernel/index.js';
 export { canonicalStringify, hashCanonical, sha256Bytes, sha256Hex } from './internal/hash.js';
 export { S as SeededRng, c as createSeededRng } from './seeded-rng-g7DY6FJe.js';
-export { P as PairwiseTemporalOverlap, R as ResolvedTemporalSlice, S as SpringLichunDiscrepancyWindow, T as TemporalAlignment, a as TemporalCalendarBasis, b as TemporalSliceInput, c as alignTemporalSlices, d as computeSpringLichunDiscrepancy, r as resolveAnnualSliceBounds } from './temporal-alignment-yx196h2N.js';
-export { A as ALL_SHISHEN, C as CHANGSHENG_STAGES_12, a as CangganEntry, b as CangganQiRole, c as ChangshengStageCode, E as EvaluatedRelationEdge, P as PositionalDistance, d as PositionedPillarSlot, R as RelationKind, S as ShishenCode, e as deriveChangshengStage, f as deriveShishen, g as deriveWuxingChangshengStage, h as evaluatePillarRelations, i as findStemByShishen, j as getBranchCanggan } from './relation-state-machine-CcFbAvn0.js';
+export { P as PairwiseTemporalOverlap, R as ResolvedTemporalSlice, S as SpringLichunDiscrepancyWindow, T as TemporalAlignment, a as TemporalCalendarBasis, b as TemporalSliceInput, c as alignTemporalSlices, d as computeSpringLichunDiscrepancy, r as resolveAnnualSliceBounds } from './temporal-alignment-B0Oc1He_.js';
+export { A as ALL_SHISHEN, C as CHANGSHENG_STAGES_12, a as CangganEntry, b as CangganQiRole, c as ChangshengStageCode, E as EvaluatedRelationEdge, P as PositionalDistance, d as PositionedPillarSlot, R as RelationKind, S as ShishenCode, e as deriveChangshengStage, f as deriveShishen, g as deriveWuxingChangshengStage, h as evaluatePillarRelations, i as findStemByShishen, j as getBranchCanggan } from './relation-state-machine-Cu3rMxuf.js';
 export { E as EightPalaceGeneration, H as HexagramDescriptor, S as SIXTEEN_DEITY_RING, a as SixteenDeityNode, b as SixteenRingSlotCode, T as TRIGRAMS_BY_MASK, c as TrigramCode, d as TrigramMeta, e as TwelvePalaceTopology, f as composeHexagramMask, g as describeHexagram, h as getTrigramByEarlyHeavenNumber, i as getTrigramByMask, j as getTwelvePalaceTopology, k as invertedHexagramMask, n as nuclearHexagramMask, o as oppositeHexagramMask, l as oppositeSixteenDeityRing, s as stepSixteenDeityRing, t as transformHexagramLines } from './hexagrams-topology-Dh3mwRrl.js';
 export { AnheSubtype, AspectCode, AspectDefinition, AspectMotionPhase, BanheSubtype, CardinalPalaceGroup, DetectedAspect, FanyinSubtype, MANSIONS_27, MANSIONS_28, Mansion27Code, Mansion27Descriptor, Mansion28Code, Mansion28Descriptor, STANDARD_ASPECTS, SanxingSubtype, SevenLuminaryType, ZODIAC_SIGNS_12, ZodiacPosition, ZodiacSignCode, classifyPositionalDistance, detectBranchAnhe, detectBranchBanheOrGonghe, detectBranchLiuhe, detectBranchPairXing, detectBranchSanheTriad, detectBranchSanhuiTriad, detectBranchSanxingTriad, detectPillarFanyin, detectStemWuhe, detectZodiacAspect, eclipticToZodiacPosition, getMansion27, getMansion28, isBranchFuyin, isBranchLiuchong, isBranchLiuhai, isBranchLiupo, isPillarFuyin, isStemFuyin, isStemSichong, mansionForwardDistance, normalizeDegrees360, shortestAngularSeparationDeg, signedAngularDifferenceDeg } from './primitives/index.js';
 export { E as EARTHLY_BRANCHES, a as EarthlyBranchCode, b as EarthlyBranchMeta, H as HEAVENLY_STEMS, c as HeavenlyStemCode, d as HeavenlyStemMeta, N as NAYIN_30, e as NayinMeta, W as WUXING_ORDER, f as Wuxing, g as WuxingInteraction, Y as YinYang, h as getBranchMeta, i as getNayinForGanzhi, j as getStemMeta, k as getWuxingInteraction, l as getXunkongBranches, m as isBranchInXunkong, w as wuxingControls, n as wuxingGenerates } from './wuxing-ganzhi-Zzl8qXsg.js';
@@ -1791,8 +1798,8 @@ export { AUSPICIOUS_81_NUMBERS, BUILTIN_NAMING_CHARS, CharacterDictionaryAdapter
 export { WealthAllocationInput, WealthProjector, projectCrossSystemSynastry, projectFusedWealth } from './projectors/index.js';
 export { AuspiciousParams, ElectionActivity, ElectionParticipant, MedicalElectionWindow, projectAuspicious } from './projectors/auspicious/index.js';
 export { ActiveLuckResolution, BAZI_SYSTEM_ID, BRANCH_CLIMATE_DELTA, BaziStaticDiagnosticsBundle, CompiledNatalDynamicContext, GUCHEN_GUASU_BY_YEAR_BRANCH, GUOYIN_BY_STEM, INDUSTRY_BY_WUXING, JINYU_BY_STEM, KUIGANG_GANZHI_SET, LUSHEN_BY_STEM, MONTH_CLIMATE_BASE, PERSONALITY_COMBO_REGISTRY, QIONGTONG_120_MAP, QIONGTONG_EARTH_METAL_WATER_72, QIONGTONG_WOOD_FIRE_48, QiongtongBranchCondition, QiongtongGridEntry, SHISHEN_TEMPERAMENT_TAGS, SHI_E_DABAI_GANZHI_SET, SILING_RULE_REFS, SILING_SANMING_TABLE, SILING_YUANHAI_TABLE, STATIC_DIAGNOSTIC_RULE_REF, STEM_CLIMATE_DELTA, SilingNominalSegment, TAIJI_BY_STEM, TCM_WUXING_ORGANS, TIANDE_BY_MONTH_BRANCH, TIANYI_GUIREN_TABLES, TRIAD_SHENSHA_BY_BRANCH, TcmOrganCorrelation, TenGodComboArchetype, TiandeTarget, TiaohouUrgency, TriadShenshaRow, VAULT_BRANCH_ELEMENT, WENCHANG_BY_STEM, XUETANG_CIGUAN_BY_NAYIN_WUXING, YANGREN_BY_STEM, YINCHA_YANGCUO_GANZHI_SET, YUEDE_STEM_BY_MONTH_BRANCH, ZIPING_PATTERN_REGISTRY, ZipingPatternSpec, baziPlugin, checkBaziGraphInvariants, compileNatalDynamicContext, computeDayunTimeline, deriveAuxPalaces, deriveLiunianPillar, deriveTwelveLiuyuePillars, evaluateAcademicMobilityDiagnostic, evaluateAllBaziStaticDiagnostics, evaluateAnnualDynamicLuck, evaluateB1NatalChart, evaluateB2ShishenSiling, evaluateB3RelationsZuogong, evaluateB4StrengthLedger, evaluateB5ZipingPattern, evaluateB6QiongtongArbiter, evaluateB7Shensha, evaluateCareerWealthDiagnostic, evaluateHealthDiagnostic, evaluateMarriageDiagnostic, evaluatePersonalityDiagnostic, evaluateRelativesDiagnostic, formatGanzhiCode, makeQtEntry, makeShenshaRef, resolveActiveLuckAtAge, resolveEffectiveMonthPillar, resolveMonthSiling, runTwelveHourSensitivityScan } from './systems/bazi/index.js';
-export { A as AnnualDynamicEvaluation, D as DynamicEventEdge, a as DynamicEventType, b as DynamicHierarchyLayer, F as FourDimensionLuckScores, M as MonthlyLuckPoint, S as SpecializedEventWindow, c as SpecializedWindowDomain } from './dynamic-types-C2rr90gz.js';
-export { IztroChart, ZHONGZHOU_SIXTY_SYSTEMS, ZIWEI_PALACE_DOMAINS, ZIWEI_SYSTEM_ID, ZiweiPatternAudit, adaptIztro, auditZiweiPatterns, buildZiweiSteps, computeZiweiOverlays, detectTripleSihuaStacks, detectZiweiTransformationSignals, diagnoseZiweiLines, flyingTransformations, lookupSixtySystem, palaceId, starId, ziweiEdge, ziweiNode, ziweiPairFlying } from './systems/ziwei/index.js';
+export { A as AnnualDynamicEvaluation, D as DynamicEventEdge, a as DynamicEventType, b as DynamicHierarchyLayer, F as FourDimensionLuckScores, M as MonthlyLuckPoint, S as SpecializedEventWindow, c as SpecializedWindowDomain } from './dynamic-types-B9Gi-YQD.js';
+export { IztroChart, ZHONGZHOU_SIXTY_SYSTEMS, ZIWEI_PALACE_DOMAINS, ZIWEI_SYSTEM_ID, ZiweiPairChart, ZiweiPatternAudit, adaptIztro, auditZiweiPatterns, buildZiweiSteps, computeZiweiOverlays, detectTripleSihuaStacks, detectZiweiTransformationSignals, diagnoseZiweiLines, flyingTransformations, lookupSixtySystem, palaceId, starId, ziweiEdge, ziweiNode, ziweiPairFlying } from './systems/ziwei/index.js';
 export { ASTROLOGY_HOUSE_DOMAINS, ASTROLOGY_SYSTEM_ID, ExactTransit, LILLY_HOUSE_STRENGTH, TRADITIONAL_RULERS, annualProfection, astrologySynastry, buildAstrologySteps, compositeMidpoint, diagnoseAstrologyStatic, dispositorGraph, eclipseHouseEvents, evaluateElection, findExactTransits, lillyDignityScore, majorCycleAlerts, searchPlanetTransits, secondaryProgressions, solarArcDirections, solarReturnCharts, solarReturnTimes } from './systems/astrology/index.js';
 export { LIUYAO_SYSTEM_ID, evaluateLiuyao } from './systems/liuyao/index.js';
 export { QIMEN_SYSTEM_ID } from './systems/qimen/index.js';
@@ -1800,24 +1807,24 @@ export { MEIHUA_SYSTEM_ID } from './systems/meihua/index.js';
 export { CARDS_SYSTEM_ID } from './systems/cards/index.js';
 export { ALMANAC_SYSTEM_ID, evaluateAlmanac } from './systems/almanac/index.js';
 export { FENGSHUI_SYSTEM_ID } from './systems/fengshui/index.js';
-export { A as ALL_QUESTION_DOMAINS, a as ALL_THEME_DOMAINS, B as BuiltinSystemId, C as CONFIDENCE_RANK, b as ClauseKey, c as ConfidenceLevel, E as EdgeLifecycleState, O as OfficialPluginSystemId, P as ParadigmCategory, Q as QuestionDomain, R as RuleRef, S as SystemId, T as ThemeDomain, m as minConfidence } from './common-DlP6r6Dy.js';
-export { O as ObservabilityLimitation, a as ObservabilityLimitationCode, b as OverlayActionAst, c as OverlayConditionAst, d as OverlayRuleDefinition, R as RuleOverlay } from './rule-overlay-DTRLGv3f.js';
+export { A as ALL_QUESTION_DOMAINS, a as ALL_THEME_DOMAINS, B as BuiltinSystemId, C as CONFIDENCE_RANK, b as ClauseKey, c as ConfidenceLevel, E as EdgeLifecycleState, O as OfficialPluginSystemId, P as ParadigmCategory, Q as QuestionDomain, R as RuleRef, S as SystemId, T as ThemeDomain, m as minConfidence } from './common-qhZs6sMt.js';
+export { O as ObservabilityLimitation, a as ObservabilityLimitationCode, b as OverlayActionAst, c as OverlayConditionAst, d as OverlayRuleDefinition, R as RuleOverlay } from './rule-overlay-Xy2zmdKR.js';
 export { C as CangganTableSchool, a as ChangshengYinRule, b as CoPalaceRule, D as DEFAULT_ORTHODOX_PROFILE, G as GuirenTableSchool, H as HemisphereMonthPolicy, R as RuleProfile, S as SilingTableSchool, Y as YearPillarBoundary, Z as ZiHourSplitMode } from './rule-profile-Bsq0729_.js';
 export { D as DEFAULT_ZIWEI_PROFILE, Q as QINTIAN_SIHUA, a as QUANSHU_SIHUA, S as SihuaTable, b as SihuaTuple, Z as ZHONGZHOU_SIHUA, c as ZIWEI_STEMS, d as ZiweiRuleProfile, e as ZiweiStem, v as validateZiweiProfile } from './profile-BgVwJ3ol.js';
 export { A as AstrologyRuleProfile, D as DEFAULT_ASTROLOGY_PROFILE, a as angularDistance, m as mod360, s as signedAngle } from './profile-lljXkbdf.js';
 export { ClaimVerificationReport, StructuredAiClaim, verifyAiClaims } from './verifier/index.js';
-export { E as EvidencePack, a as EvidencePacker, p as packEvidence } from './evidence-CslqYx8e.js';
-export { A as ADVANCE, D as DOMAIN, G as GRAVE, L as LiuyaoEffect, a as LiuyaoInput, S as SixRelative, b as branchesClash, c as branchesCombine, l as liuyaoNajia, s as seasonalStrength, d as sixRelative } from './rules-q6Z1rLTf.js';
+export { E as EvidencePack, a as EvidencePacker, p as packEvidence } from './evidence-yaVZLbyL.js';
+export { A as ADVANCE, D as DOMAIN, G as GRAVE, L as LiuyaoEffect, a as LiuyaoInput, S as SixRelative, b as branchesClash, c as branchesCombine, l as liuyaoNajia, s as seasonalStrength, d as sixRelative } from './rules-BWfWbI3r.js';
 export { A as ASPECT_ANGLES, a as AstrologyAspect, b as AstrologyBody, c as AstrologyChart, P as PLANET_BODIES, d as compareAspectBodies, e as computeAspects, f as computeAstrologyChart, g as computeFortune, h as detectAspectPatterns, i as houseOf, p as planetLongitude, u as utcToJd, z as zodiacShift } from './aspects-CvEcFQko.js';
 export { C as CardElement, a as CardLink, b as CardSpread, c as CardsInput, L as LENORMAND_DECK, T as TAROT_DECK, d as drawCards } from './engine-vQl7u3vp.js';
-export { D as DEFAULT_QIMEN_PROFILE, Q as QIMEN_BUREAUS, a as QIMEN_STEM_MATRIX, b as QimenPalace, c as QimenRuleProfile, e as evaluateQimen } from './engine-J7dekPp2.js';
-export { F as FengshuiInput, a as FengshuiResult, X as XUANKONG_PAIR_MATRIX, e as evaluateFengshui, l as lifeGua, s as solarYearAtLichun, b as starTimeliness } from './engine-CaX0niGa.js';
+export { D as DEFAULT_QIMEN_PROFILE, Q as QIMEN_BUREAUS, a as QIMEN_STEM_MATRIX, b as QimenPalace, c as QimenRuleProfile, e as evaluateQimen } from './engine-bDBe6SpU.js';
+export { F as FengshuiInput, a as FengshuiResult, X as XUANKONG_PAIR_MATRIX, e as evaluateFengshui, l as lifeGua, s as solarYearAtLichun, b as starTimeliness } from './engine-CJeXJURa.js';
 export { H as HexagramCast, c as castHexagram, m as mod, r as requireInteger } from './casting-GOOZxIuX.js';
 export { M as MeihuaCast, T as TRIGRAM_IMAGE_TAGS, e as evaluateMeihua } from './engine-2sVg5SKP.js';
 import 'tyme4ts';
-import 'iztro/lib/i18n/index.js';
-import 'iztro/lib/astro/FunctionalAstrolabe.js';
 import 'astronomy-engine';
+import 'iztro/lib/astro/FunctionalAstrolabe.js';
+import 'iztro/lib/i18n/index.js';
 
 ```
 
@@ -1844,15 +1851,15 @@ export { canonicalStringify, hashCanonical, sha256Bytes, sha256Hex };
 ### destiny-core/internal/overlay.d.ts
 
 ```typescript
-import { R as RuleOverlay, c as OverlayConditionAst } from '../rule-overlay-DTRLGv3f.js';
-import { E as DestinyGraph, I as GraphNode, H as GraphEdge } from '../dag-executor-DZROPwpK.js';
-import '../common-DlP6r6Dy.js';
+import { R as RuleOverlay, c as OverlayConditionAst } from '../rule-overlay-Xy2zmdKR.js';
+import { E as DestinyGraph, I as GraphNode, H as GraphEdge } from '../dag-executor-DLYpiFu8.js';
+import '../common-qhZs6sMt.js';
 import '../rule-profile-Bsq0729_.js';
-import '../canonical-time.types-C1Q-oqYb.js';
+import '../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import '../seeded-rng-g7DY6FJe.js';
 
 /** Safe, eval-free recursive evaluator for private lineage OverlayConditionAst */
@@ -1870,15 +1877,15 @@ export { applyRuleOverlay, evaluateOverlayCondition };
 ### destiny-core/internal/serializer.d.ts
 
 ```typescript
-import { T as ThemeDomain } from '../common-DlP6r6Dy.js';
-import { E as DestinyGraph, a0 as RagFeatureSignature, K as GraphPredicate, L as GraphQueryResult, H as GraphEdge, I as GraphNode } from '../dag-executor-DZROPwpK.js';
-import '../rule-overlay-DTRLGv3f.js';
+import { T as ThemeDomain } from '../common-qhZs6sMt.js';
+import { E as DestinyGraph, a0 as RagFeatureSignature, K as GraphPredicate, L as GraphQueryResult, H as GraphEdge, I as GraphNode } from '../dag-executor-DLYpiFu8.js';
+import '../rule-overlay-Xy2zmdKR.js';
 import '../rule-profile-Bsq0729_.js';
-import '../canonical-time.types-C1Q-oqYb.js';
+import '../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import '../seeded-rng-g7DY6FJe.js';
 
 declare function sortNodesCanonically(nodes: readonly GraphNode[]): readonly GraphNode[];
@@ -1909,19 +1916,58 @@ export { bindGraphQuery, buildRagFeatureSignature, computeDestinyGraphHash, eval
 ### destiny-core/kernel/index.d.ts
 
 ```typescript
-import { f as CanonicalTimeContext, g as CanonicalTimeInput, r as ZiHourPolicyInput } from '../canonical-time.types-C1Q-oqYb.js';
-export { B as BoundarySensitivityAlert, a as BoundarySensitivityKind, C as CANONICAL_TIME_BRAND, b as CHINA_DST_SEASONS_1986_1991, c as CHINA_INLAND_ROC_DST_SEASONS, d as CHINA_REPUBLICAN_DST_SEASONS, e as CandidateHourSlice, h as ChinaDstSeason, i as CivilDateTimeParts, j as CivilTimeResolution, D as DiurnalSolarEvents, k as DoubleTimeCorrectionError, L as LunarCalendarDate, l as LunarInputParts, P as PillarIndices, m as PolarDayNightStatus, S as SOLAR_TERMS_24, n as SolarTermCode, o as SolarTermContext, p as SolarTermDescriptor, T as TimePrecisionMode, q as TrueSolarAudit, Z as ZiHourEvaluation, s as buildCandidateHourSlices, t as computeEquationOfTimeSeconds, u as computeSolarEclipticLongitudeDeg, v as deriveHourStemFromDayStem, w as deriveMonthStemFromYearStem, x as deriveYuejiangBranchFromSolarLongitude, y as detectBoundaryAlerts, z as evaluateZiHourPolicy, A as findExactLichunUtcMs, E as findSolarTermInYearUtcMs, F as ganzhiFromStemBranch, G as getIanaOffsetMinutesAtUtc, H as normalizeZiHourMode, I as parseLocalIsoParts, J as pillarFromGanzhiIndex, K as resolveCivilTimeToUtc, M as resolveDiurnalSolarEvents, N as resolveSolarTermContext, O as searchExactSolarTermUtcMs } from '../canonical-time.types-C1Q-oqYb.js';
+import { f as CanonicalTimeContext, g as CanonicalTimeInput, r as ZiHourPolicyInput } from '../canonical-time.types-CWi1gDbO.js';
+export { B as BoundarySensitivityAlert, a as BoundarySensitivityKind, C as CANONICAL_TIME_BRAND, b as CHINA_DST_SEASONS_1986_1991, c as CHINA_INLAND_ROC_DST_SEASONS, d as CHINA_REPUBLICAN_DST_SEASONS, e as CandidateHourSlice, h as ChinaDstSeason, i as CivilDateTimeParts, j as CivilTimeResolution, D as DiurnalSolarEvents, k as DoubleTimeCorrectionError, L as LunarCalendarDate, l as LunarInputParts, P as PillarIndices, m as PolarDayNightStatus, S as SOLAR_TERMS_24, n as SolarTermCode, o as SolarTermContext, p as SolarTermDescriptor, T as TimePrecisionMode, q as TrueSolarAudit, Z as ZiHourEvaluation, s as buildCandidateHourSlices, t as computeEquationOfTimeSeconds, u as computeSolarEclipticLongitudeDeg, v as deriveHourStemFromDayStem, w as deriveMonthStemFromYearStem, x as deriveYuejiangBranchFromSolarLongitude, y as detectBoundaryAlerts, z as evaluateZiHourPolicy, A as findExactLichunUtcMs, E as findSolarTermInYearUtcMs, F as ganzhiFromStemBranch, G as getIanaOffsetMinutesAtUtc, H as normalizeZiHourMode, I as parseLocalIsoParts, J as pillarFromGanzhiIndex, K as resolveCivilTimeToUtc, M as resolveDiurnalSolarEvents, N as resolveSolarTermContext, O as searchExactSolarTermUtcMs } from '../canonical-time.types-CWi1gDbO.js';
+import { Body } from 'astronomy-engine';
 export { canonicalStringify, hashCanonical, sha256Bytes, sha256Hex } from '../internal/hash.js';
 export { S as SeededRng, c as createSeededRng } from '../seeded-rng-g7DY6FJe.js';
-export { P as PairwiseTemporalOverlap, R as ResolvedTemporalSlice, S as SpringLichunDiscrepancyWindow, T as TemporalAlignment, a as TemporalCalendarBasis, b as TemporalSliceInput, c as alignTemporalSlices, d as computeSpringLichunDiscrepancy, r as resolveAnnualSliceBounds } from '../temporal-alignment-yx196h2N.js';
-import '../common-DlP6r6Dy.js';
+export { P as PairwiseTemporalOverlap, R as ResolvedTemporalSlice, S as SpringLichunDiscrepancyWindow, T as TemporalAlignment, a as TemporalCalendarBasis, b as TemporalSliceInput, c as alignTemporalSlices, d as computeSpringLichunDiscrepancy, r as resolveAnnualSliceBounds } from '../temporal-alignment-B0Oc1He_.js';
+import '../common-qhZs6sMt.js';
 import '../rule-profile-Bsq0729_.js';
 import 'tyme4ts';
+
+/** Apparent geocentric ecliptic-of-date positions, including aberration/light time. */
+declare const EPHEMERIS_BODIES: {
+    readonly sun: Body.Sun;
+    readonly moon: Body.Moon;
+    readonly mercury: Body.Mercury;
+    readonly venus: Body.Venus;
+    readonly mars: Body.Mars;
+    readonly jupiter: Body.Jupiter;
+    readonly saturn: Body.Saturn;
+    readonly uranus: Body.Uranus;
+    readonly neptune: Body.Neptune;
+    readonly pluto: Body.Pluto;
+};
+type EphemerisBody = keyof typeof EPHEMERIS_BODIES;
+declare function computeGeocentricEclipticCoordinates(body: EphemerisBody, utcMs: number): {
+    longitudeDeg: number;
+    latitudeDeg: number;
+    distanceAu: number;
+};
+declare function computeGeocentricEclipticPosition(body: EphemerisBody, utcMs: number): {
+    speedDegPerDay: number;
+    speedMethod: "centered_0.1_day";
+    frame: "apparent_geocentric_ecliptic_of_date";
+    engine: "astronomy-engine";
+    longitudeDeg: number;
+    latitudeDeg: number;
+    distanceAu: number;
+};
 
 declare function isCanonicalTimeContext(value: unknown): value is CanonicalTimeContext;
 /** Guards downstream engines against re-applying true solar time on an immutable context */
 declare function guardNoSecondarySolarCorrection(ctx: CanonicalTimeContext): CanonicalTimeContext;
 declare function resolveCanonicalTimeContext(input: CanonicalTimeInput): CanonicalTimeContext;
+
+declare class InvalidCalendarDateError extends RangeError {
+    readonly code: "ERR_INVALID_CALENDAR_DATE";
+    constructor(message?: string);
+}
+declare class InvalidCoordinateError extends RangeError {
+    readonly code: "ERR_INVALID_COORDINATE";
+    constructor(message: string);
+}
 
 interface BaziFourPillarsQuery {
     readonly yearGanzhiIndex: number;
@@ -1950,22 +1996,22 @@ interface SolarTimeRangeMatch {
  */
 declare function reverseBaziToSolarRanges(query: BaziFourPillarsQuery, options: ReverseBaziOptions): readonly SolarTimeRangeMatch[];
 
-export { type BaziFourPillarsQuery, CanonicalTimeContext, CanonicalTimeInput, type ReverseBaziOptions, type SolarTimeRangeMatch, ZiHourPolicyInput, guardNoSecondarySolarCorrection, isCanonicalTimeContext, resolveCanonicalTimeContext, reverseBaziToSolarRanges };
+export { type BaziFourPillarsQuery, CanonicalTimeContext, CanonicalTimeInput, EPHEMERIS_BODIES, type EphemerisBody, InvalidCalendarDateError, InvalidCoordinateError, type ReverseBaziOptions, type SolarTimeRangeMatch, ZiHourPolicyInput, computeGeocentricEclipticCoordinates, computeGeocentricEclipticPosition, guardNoSecondarySolarCorrection, isCanonicalTimeContext, resolveCanonicalTimeContext, reverseBaziToSolarRanges };
 
 ```
 
 ### destiny-core/plugin/index.d.ts
 
 ```typescript
-export { A as AllowedPluginLicenseSpdx, a as AnyMetaphysicsPlugin, T as MetaphysicsSystemPlugin, Z as PluginRegistry, _ as PluginSchemaValidator, a7 as SystemExecutionContext, a8 as SystemExecutionOutput, a9 as ThemeSignalProjection, ai as createPluginRegistry, ao as validatePluginDescriptor } from '../dag-executor-DZROPwpK.js';
-import '../common-DlP6r6Dy.js';
-import '../rule-overlay-DTRLGv3f.js';
+export { A as AllowedPluginLicenseSpdx, a as AnyMetaphysicsPlugin, T as MetaphysicsSystemPlugin, Z as PluginRegistry, _ as PluginSchemaValidator, a8 as SystemExecutionContext, a9 as SystemExecutionOutput, aa as ThemeSignalProjection, aj as createPluginRegistry, ap as validatePluginDescriptor } from '../dag-executor-DLYpiFu8.js';
+import '../common-qhZs6sMt.js';
+import '../rule-overlay-Xy2zmdKR.js';
 import '../rule-profile-Bsq0729_.js';
-import '../canonical-time.types-C1Q-oqYb.js';
+import '../canonical-time.types-CWi1gDbO.js';
 import '../seeded-rng-g7DY6FJe.js';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import 'tyme4ts';
 
 ```
@@ -1973,13 +2019,13 @@ import 'tyme4ts';
 ### destiny-core/primitives/index.d.ts
 
 ```typescript
-import { P as PositionalDistance } from '../relation-state-machine-CcFbAvn0.js';
-export { A as ALL_SHISHEN, C as CHANGSHENG_STAGES_12, a as CangganEntry, b as CangganQiRole, c as ChangshengStageCode, E as EvaluatedRelationEdge, d as PositionedPillarSlot, R as RelationKind, S as ShishenCode, e as deriveChangshengStage, f as deriveShishen, g as deriveWuxingChangshengStage, h as evaluatePillarRelations, i as findStemByShishen, j as getBranchCanggan } from '../relation-state-machine-CcFbAvn0.js';
+import { P as PositionalDistance } from '../relation-state-machine-Cu3rMxuf.js';
+export { A as ALL_SHISHEN, C as CHANGSHENG_STAGES_12, a as CangganEntry, b as CangganQiRole, c as ChangshengStageCode, E as EvaluatedRelationEdge, d as PositionedPillarSlot, R as RelationKind, S as ShishenCode, e as deriveChangshengStage, f as deriveShishen, g as deriveWuxingChangshengStage, h as evaluatePillarRelations, i as findStemByShishen, j as getBranchCanggan } from '../relation-state-machine-Cu3rMxuf.js';
 export { E as EightPalaceGeneration, H as HexagramDescriptor, S as SIXTEEN_DEITY_RING, a as SixteenDeityNode, b as SixteenRingSlotCode, T as TRIGRAMS_BY_MASK, c as TrigramCode, d as TrigramMeta, e as TwelvePalaceTopology, f as composeHexagramMask, g as describeHexagram, h as getTrigramByEarlyHeavenNumber, i as getTrigramByMask, j as getTwelvePalaceTopology, k as invertedHexagramMask, n as nuclearHexagramMask, o as oppositeHexagramMask, l as oppositeSixteenDeityRing, s as stepSixteenDeityRing, t as transformHexagramLines } from '../hexagrams-topology-Dh3mwRrl.js';
 import { f as Wuxing } from '../wuxing-ganzhi-Zzl8qXsg.js';
 export { E as EARTHLY_BRANCHES, a as EarthlyBranchCode, b as EarthlyBranchMeta, H as HEAVENLY_STEMS, c as HeavenlyStemCode, d as HeavenlyStemMeta, N as NAYIN_30, e as NayinMeta, W as WUXING_ORDER, g as WuxingInteraction, Y as YinYang, h as getBranchMeta, i as getNayinForGanzhi, j as getStemMeta, k as getWuxingInteraction, l as getXunkongBranches, m as isBranchInXunkong, w as wuxingControls, n as wuxingGenerates } from '../wuxing-ganzhi-Zzl8qXsg.js';
 import '../rule-profile-Bsq0729_.js';
-import '../common-DlP6r6Dy.js';
+import '../common-qhZs6sMt.js';
 
 type CardinalPalaceGroup = 'east_azure' | 'north_tortoise' | 'west_tiger' | 'south_bird';
 type SevenLuminaryType = 'wood' | 'metal' | 'earth' | 'sun' | 'moon' | 'fire' | 'water';
@@ -2156,14 +2202,14 @@ export { type AstrologyRuleProfile as A, DEFAULT_ASTROLOGY_PROFILE as D, angular
 
 ```typescript
 import { f as Wuxing, c as HeavenlyStemCode, a as EarthlyBranchCode } from '../../wuxing-ganzhi-Zzl8qXsg.js';
-import { f as CanonicalTimeContext, P as PillarIndices } from '../../canonical-time.types-C1Q-oqYb.js';
-import { E as DestinyGraph, U as NatalPillarDetail } from '../../dag-executor-DZROPwpK.js';
+import { f as CanonicalTimeContext, P as PillarIndices } from '../../canonical-time.types-CWi1gDbO.js';
+import { E as DestinyGraph, U as NatalPillarDetail } from '../../dag-executor-DLYpiFu8.js';
 import * as tyme4ts from 'tyme4ts';
-import '../../common-DlP6r6Dy.js';
+import { O as ObservabilityLimitation } from '../../rule-overlay-Xy2zmdKR.js';
+import '../../common-qhZs6sMt.js';
 import '../../rule-profile-Bsq0729_.js';
-import '../../rule-overlay-DTRLGv3f.js';
-import '../../temporal-alignment-yx196h2N.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../temporal-alignment-B0Oc1He_.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 
 type ElectionActivity = 'marriage' | 'opening' | 'earthwork' | 'moving' | 'contract' | 'travel' | 'cesarean';
@@ -2192,6 +2238,7 @@ interface LedgerItem {
 }
 declare function projectAuspicious(input: AuspiciousParams): {
     activity: ElectionActivity;
+    observabilityLimitations: readonly ObservabilityLimitation[];
     commonUseful: Wuxing[];
     conflicts: string[];
     candidates: {
@@ -2459,24 +2506,23 @@ export { type AuspiciousParams, type ElectionActivity, type ElectionParticipant,
 ### destiny-core/projectors/index.d.ts
 
 ```typescript
-import { E as DestinyGraph, ab as VaultStateEntry, a5 as SynthesisRelation } from '../dag-executor-DZROPwpK.js';
-export { m as BaziMasterInspection, z as DeductionLedgerStep, S as MasterWorkbenchView, $ as ProjectMasterWorkbenchParams, a2 as ShichenRectificationCandidate, al as projectMasterWorkbench } from '../dag-executor-DZROPwpK.js';
+import { E as DestinyGraph, ac as VaultStateEntry, a5 as SynthesisRelation } from '../dag-executor-DLYpiFu8.js';
+export { m as BaziMasterInspection, z as DeductionLedgerStep, S as MasterWorkbenchView, $ as ProjectMasterWorkbenchParams, a2 as ShichenRectificationCandidate, am as projectMasterWorkbench } from '../dag-executor-DLYpiFu8.js';
 export { BaziKlineSeries, DayunKlineBar, KlineCandleBar, KlineProvenance, ProjectBaziKlineOptions, projectBaziKline, verifyKlineSeriesInvariants } from './kline/index.js';
 export { BaziSynastryReport, FutureSynastryYearPoint, SynastryDimensionBreakdown, SynastryModelMode, SynastryProjector, projectBaziSynastry, projectMultiSystemSynastry } from './synastry/index.js';
 export { AUSPICIOUS_81_NUMBERS, BUILTIN_NAMING_CHARS, CharacterDictionaryAdapter, CharacterLookupRecord, NaiveMissingTrapAlert, NameEvaluationReport, NamingProfileRecommendation, RADICAL_WUXING_MAP, SancaiWugeAssessment, computeSancaiWuge, evaluateBrandName, evaluatePersonalName, recommendNamingProfile, resolveCharacterMeta, wugeDigitToWuxing } from './naming/index.js';
-import { S as SystemId } from '../common-DlP6r6Dy.js';
-import { E as EvidencePack } from '../evidence-CslqYx8e.js';
+import { S as SystemId } from '../common-qhZs6sMt.js';
+import { E as EvidencePack } from '../evidence-yaVZLbyL.js';
 export { AuspiciousParams, ElectionActivity, ElectionParticipant, MedicalElectionWindow, projectAuspicious } from './auspicious/index.js';
-import '../rule-overlay-DTRLGv3f.js';
+import '../rule-overlay-Xy2zmdKR.js';
 import '../rule-profile-Bsq0729_.js';
-import '../canonical-time.types-C1Q-oqYb.js';
+import '../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import '../seeded-rng-g7DY6FJe.js';
-import '../dynamic-types-C2rr90gz.js';
-import 'iztro/lib/i18n/index.js';
+import '../dynamic-types-B9Gi-YQD.js';
 import '../aspects-CvEcFQko.js';
 import 'astronomy-engine';
 import '../profile-lljXkbdf.js';
@@ -2529,22 +2575,26 @@ export { type WealthAllocationInput, WealthProjector, projectCrossSystemSynastry
 ### destiny-core/projectors/kline/index.d.ts
 
 ```typescript
-import { u as DagExecutionMode, E as DestinyGraph, O as InvariantViolation } from '../../dag-executor-DZROPwpK.js';
-import { T as ThemeDomain, b as ClauseKey } from '../../common-DlP6r6Dy.js';
+import { u as DagExecutionMode, E as DestinyGraph, O as InvariantViolation } from '../../dag-executor-DLYpiFu8.js';
+import { T as ThemeDomain, b as ClauseKey } from '../../common-qhZs6sMt.js';
 import { C as CangganTableSchool } from '../../rule-profile-Bsq0729_.js';
 import { f as Wuxing } from '../../wuxing-ganzhi-Zzl8qXsg.js';
-import { F as FourDimensionLuckScores, M as MonthlyLuckPoint, S as SpecializedEventWindow } from '../../dynamic-types-C2rr90gz.js';
-import '../../rule-overlay-DTRLGv3f.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
+import { F as FourDimensionLuckScores, M as MonthlyLuckPoint, S as SpecializedEventWindow } from '../../dynamic-types-B9Gi-YQD.js';
+import '../../rule-overlay-Xy2zmdKR.js';
+import '../../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../../temporal-alignment-yx196h2N.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../temporal-alignment-B0Oc1He_.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 
 interface KlineProvenance {
     readonly dominantTheme: ThemeDomain;
     readonly traceNodeIds: readonly string[];
     readonly traceEdgeIds: readonly string[];
+    /** Annual events are projection-local IDs, never DestinyGraph edge references. */
+    readonly dynamicEventIds: readonly string[];
+    readonly bullishEventIds: readonly string[];
+    readonly bearishEventIds: readonly string[];
     readonly bullishEdgeIds: readonly string[];
     readonly bearishEdgeIds: readonly string[];
     readonly clauseKeys: readonly ClauseKey[];
@@ -2596,7 +2646,7 @@ interface ProjectBaziKlineOptions {
     readonly transitionWindowYears?: number;
 }
 declare function projectBaziKline(graph: DestinyGraph, options?: ProjectBaziKlineOptions): BaziKlineSeries;
-declare function verifyKlineSeriesInvariants(series: BaziKlineSeries, expectedB6Primary?: Wuxing): readonly InvariantViolation[];
+declare function verifyKlineSeriesInvariants(series: BaziKlineSeries, expectedB6Primary?: Wuxing, graph?: DestinyGraph): readonly InvariantViolation[];
 
 export { type BaziKlineSeries, type DayunKlineBar, type KlineCandleBar, type KlineProvenance, type ProjectBaziKlineOptions, projectBaziKline, verifyKlineSeriesInvariants };
 
@@ -2605,15 +2655,15 @@ export { type BaziKlineSeries, type DayunKlineBar, type KlineCandleBar, type Kli
 ### destiny-core/projectors/naming/index.d.ts
 
 ```typescript
-import { E as DestinyGraph } from '../../dag-executor-DZROPwpK.js';
-import { b as ClauseKey } from '../../common-DlP6r6Dy.js';
+import { E as DestinyGraph } from '../../dag-executor-DLYpiFu8.js';
+import { b as ClauseKey } from '../../common-qhZs6sMt.js';
 import { f as Wuxing } from '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../rule-overlay-DTRLGv3f.js';
+import '../../rule-overlay-Xy2zmdKR.js';
 import '../../rule-profile-Bsq0729_.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
+import '../../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../../temporal-alignment-yx196h2N.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../temporal-alignment-B0Oc1He_.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 
 interface BuiltinCharacterMeta {
@@ -2704,17 +2754,16 @@ export { AUSPICIOUS_81_NUMBERS, BUILTIN_NAMING_CHARS, type CharacterDictionaryAd
 ### destiny-core/projectors/synastry/index.d.ts
 
 ```typescript
-import { E as DestinyGraph } from '../../dag-executor-DZROPwpK.js';
-import { b as ClauseKey } from '../../common-DlP6r6Dy.js';
+import { E as DestinyGraph } from '../../dag-executor-DLYpiFu8.js';
+import { b as ClauseKey } from '../../common-qhZs6sMt.js';
 import { f as Wuxing } from '../../wuxing-ganzhi-Zzl8qXsg.js';
-import * as iztro_lib_i18n_index_js from 'iztro/lib/i18n/index.js';
 import { a as AstrologyAspect } from '../../aspects-CvEcFQko.js';
-import '../../rule-overlay-DTRLGv3f.js';
+import '../../rule-overlay-Xy2zmdKR.js';
 import '../../rule-profile-Bsq0729_.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
+import '../../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../../temporal-alignment-yx196h2N.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../temporal-alignment-B0Oc1He_.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 import 'astronomy-engine';
 import '../../profile-lljXkbdf.js';
@@ -2729,7 +2778,7 @@ declare function projectMultiSystemSynastry(a: DestinyGraph, b: DestinyGraph, mo
         contacts: {
             direction: "a_to_b" | "b_to_a";
             sourcePalace: number;
-            sourceName: iztro_lib_i18n_index_js.PalaceName;
+            sourceName: string;
             targetPalace: number | null;
             star: string;
             transformation: string;
@@ -2808,25 +2857,25 @@ export { type BaziSynastryReport, type FutureSynastryYearPoint, type SynastryDim
 ### destiny-core/projectors/workbench/index.d.ts
 
 ```typescript
-export { m as BaziMasterInspection, z as DeductionLedgerStep, S as MasterWorkbenchView, $ as ProjectMasterWorkbenchParams, a2 as ShichenRectificationCandidate, al as projectMasterWorkbench } from '../../dag-executor-DZROPwpK.js';
-import '../../common-DlP6r6Dy.js';
-import '../../rule-overlay-DTRLGv3f.js';
+export { m as BaziMasterInspection, z as DeductionLedgerStep, S as MasterWorkbenchView, $ as ProjectMasterWorkbenchParams, a2 as ShichenRectificationCandidate, am as projectMasterWorkbench } from '../../dag-executor-DLYpiFu8.js';
+import '../../common-qhZs6sMt.js';
+import '../../rule-overlay-Xy2zmdKR.js';
 import '../../rule-profile-Bsq0729_.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
-import '../../temporal-alignment-yx196h2N.js';
+import '../../canonical-time.types-CWi1gDbO.js';
+import '../../temporal-alignment-B0Oc1He_.js';
 import '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 import 'tyme4ts';
 
 ```
 
-### destiny-core/relation-state-machine-CcFbAvn0.d.ts
+### destiny-core/relation-state-machine-Cu3rMxuf.d.ts
 
 ```typescript
 import { a as ChangshengYinRule, b as CoPalaceRule, C as CangganTableSchool } from './rule-profile-Bsq0729_.js';
 import { f as Wuxing } from './wuxing-ganzhi-Zzl8qXsg.js';
-import { E as EdgeLifecycleState } from './common-DlP6r6Dy.js';
+import { E as EdgeLifecycleState } from './common-qhZs6sMt.js';
 
 type CangganQiRole = 'primary' | 'middle' | 'residual';
 interface CangganEntry {
@@ -2891,12 +2940,12 @@ export { ALL_SHISHEN as A, CHANGSHENG_STAGES_12 as C, type EvaluatedRelationEdge
 
 ```
 
-### destiny-core/rule-overlay-DTRLGv3f.d.ts
+### destiny-core/rule-overlay-Xy2zmdKR.d.ts
 
 ```typescript
-import { S as SystemId, b as ClauseKey, E as EdgeLifecycleState, T as ThemeDomain } from './common-DlP6r6Dy.js';
+import { S as SystemId, b as ClauseKey, E as EdgeLifecycleState, T as ThemeDomain } from './common-qhZs6sMt.js';
 
-type ObservabilityLimitationCode = 'PRINTED_FACTS_NO_HISTORICAL_INSTANT' | 'UNOBSERVABLE_EXTERNAL_LUANTOU' | 'UNOBSERVABLE_MEIHUA_OMEN' | 'MEDICAL_DIAGNOSIS_PROHIBITED' | 'CESAREAN_MEDICAL_PRIORITY' | 'TAIYI_MODERN_EMPIRICAL_BOUNDARY' | 'BIRTH_TIME_BOUNDARY_SENSITIVE' | 'SOUTHERN_HEMISPHERE_CONTROVERSY' | 'UNKNOWN_BIRTH_HOUR_THREE_PILLAR';
+type ObservabilityLimitationCode = 'QIZHENG_PENDING_COLLATION' | 'PRINTED_FACTS_NO_HISTORICAL_INSTANT' | 'LIUREN_INTERPRETIVE_BOUNDARY' | 'LIUREN_MISSING_PARTICIPANT' | 'UNOBSERVABLE_EXTERNAL_LUANTOU' | 'UNOBSERVABLE_MEIHUA_OMEN' | 'MEDICAL_DIAGNOSIS_PROHIBITED' | 'CESAREAN_MEDICAL_PRIORITY' | 'TAIYI_MODERN_EMPIRICAL_BOUNDARY' | 'TAIYI_PENDING_CLASSICAL_COLLATION' | 'TAIYI_CLASSICAL_TABLE_DISAGREEMENTS' | 'TAIYI_DAY_ANCHOR_PENDING_COLLATION' | 'TAIYI_REQUESTED_EPOCH_VARIANT' | 'TAIYI_REVERSED_COUNT_VARIANT' | 'TAIYI_CENTRAL_PALACE_VARIANT' | 'taiyi_life_chart_classical_heuristic' | 'BIRTH_TIME_BOUNDARY_SENSITIVE' | 'SPRING_LICHUN_STAGGER' | 'SOUTHERN_HEMISPHERE_CONTROVERSY' | 'UNKNOWN_BIRTH_HOUR_THREE_PILLAR';
 interface ObservabilityLimitation {
     readonly code: ObservabilityLimitationCode;
     readonly systemId: SystemId | 'kernel';
@@ -3043,17 +3092,17 @@ export { type CangganTableSchool as C, DEFAULT_ORTHODOX_PROFILE as D, type Guire
 
 ```
 
-### destiny-core/rules-q6Z1rLTf.d.ts
+### destiny-core/rules-BWfWbI3r.d.ts
 
 ```typescript
-import { Q as QuestionDomain } from './common-DlP6r6Dy.js';
+import { Q as QuestionDomain } from './common-qhZs6sMt.js';
 import { f as Wuxing } from './wuxing-ganzhi-Zzl8qXsg.js';
 import { H as HexagramCast } from './casting-GOOZxIuX.js';
 
 declare function liuyaoNajia(mask: number): {
     line: number;
-    stem: 0 | 1 | 2 | 3 | 8 | 4 | 5 | 6 | 7 | 9;
-    branch: 0 | 1 | 2 | 3 | 8 | 10 | 4 | 5 | 6 | 7 | 9 | 11;
+    stem: 0 | 6 | 2 | 1 | 3 | 8 | 4 | 5 | 7 | 9;
+    branch: 0 | 6 | 2 | 1 | 3 | 8 | 10 | 4 | 5 | 7 | 9 | 11;
     element: Wuxing;
 }[];
 type SixRelative = 'siblings' | 'children' | 'wealth' | 'official' | 'parents';
@@ -3109,15 +3158,15 @@ export { type SeededRng as S, createSeededRng as c };
 ### destiny-core/synthesis/index.d.ts
 
 ```typescript
-import '../common-DlP6r6Dy.js';
-export { s as CrossSystemTension, P as LifeDomainAdapter, Q as LifeDomainEvidence, R as LifeDomainTag, a5 as SynthesisRelation, a6 as SynthesisRelationType, ah as buildSynthesisStep, ak as mapTaggedNodes, am as synthesizeEvidence } from '../dag-executor-DZROPwpK.js';
-import '../rule-overlay-DTRLGv3f.js';
+import '../common-qhZs6sMt.js';
+export { s as CrossSystemTension, P as LifeDomainAdapter, Q as LifeDomainEvidence, R as LifeDomainTag, a5 as SynthesisRelation, a6 as SynthesisRelationType, a7 as SynthesisTemporalContext, ai as buildSynthesisStep, al as mapTaggedNodes, an as synthesizeEvidence } from '../dag-executor-DLYpiFu8.js';
+import '../rule-overlay-Xy2zmdKR.js';
 import '../rule-profile-Bsq0729_.js';
-import '../canonical-time.types-C1Q-oqYb.js';
+import '../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import '../seeded-rng-g7DY6FJe.js';
 
 ```
@@ -3126,8 +3175,8 @@ import '../seeded-rng-g7DY6FJe.js';
 
 ```typescript
 import * as tyme4ts from 'tyme4ts';
-import { f as CanonicalTimeContext } from '../../canonical-time.types-C1Q-oqYb.js';
-import '../../common-DlP6r6Dy.js';
+import { f as CanonicalTimeContext } from '../../canonical-time.types-CWi1gDbO.js';
+import '../../common-qhZs6sMt.js';
 import '../../rule-profile-Bsq0729_.js';
 
 /** Tyme is an adapter, not an assertion that every modern taboo has been collated to Xieji. */
@@ -3187,16 +3236,16 @@ import { A as AstrologyRuleProfile } from '../../profile-lljXkbdf.js';
 export { D as DEFAULT_ASTROLOGY_PROFILE, a as angularDistance, m as mod360, s as signedAngle } from '../../profile-lljXkbdf.js';
 import { c as AstrologyChart, P as PLANET_BODIES, a as AstrologyAspect, b as AstrologyBody } from '../../aspects-CvEcFQko.js';
 export { A as ASPECT_ANGLES, d as compareAspectBodies, e as computeAspects, f as computeAstrologyChart, g as computeFortune, h as detectAspectPatterns, i as houseOf, p as planetLongitude, u as utcToJd, z as zodiacShift } from '../../aspects-CvEcFQko.js';
-import { f as CanonicalTimeContext } from '../../canonical-time.types-C1Q-oqYb.js';
-import { v as DagStepDefinition } from '../../dag-executor-DZROPwpK.js';
-import { T as ThemeDomain } from '../../common-DlP6r6Dy.js';
+import { f as CanonicalTimeContext } from '../../canonical-time.types-CWi1gDbO.js';
+import { v as DagStepDefinition } from '../../dag-executor-DLYpiFu8.js';
+import { T as ThemeDomain } from '../../common-qhZs6sMt.js';
 import 'astronomy-engine';
 import '../../rule-profile-Bsq0729_.js';
 import 'tyme4ts';
-import '../../rule-overlay-DTRLGv3f.js';
-import '../../temporal-alignment-yx196h2N.js';
+import '../../rule-overlay-Xy2zmdKR.js';
+import '../../temporal-alignment-B0Oc1He_.js';
 import '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 
 interface ExactTransit {
@@ -3274,7 +3323,8 @@ declare function compositeMidpoint(a: number, b: number): {
     longitude: number | null;
     ambiguous: boolean;
 };
-declare function astrologySynastry(a: AstrologyChart, b: AstrologyChart): {
+type SynastryChart = Pick<AstrologyChart, 'bodies' | 'angles' | 'profile'>;
+declare function astrologySynastry(a: SynastryChart, b: SynastryChart): {
     contacts: AstrologyAspect[];
     composite: {
         [k: string]: {
@@ -3408,17 +3458,17 @@ export { ASTROLOGY_HOUSE_DOMAINS, ASTROLOGY_SYSTEM_ID, AstrologyAspect, Astrolog
 ### destiny-core/systems/bazi/index.d.ts
 
 ```typescript
-import { T as MetaphysicsSystemPlugin, q as BaziSystemInput, r as BaziSystemOptions, l as BaziGender, M as HourSensitivityItem, E as DestinyGraph, O as InvariantViolation, B as B1NatalChartPayload, d as B2ShishenSilingPayload, f as B3RelationsZuogongPayload, g as B4StrengthPayload, h as B5PatternPayload, i as B6UsefulGodPayload, j as B7ShenshaPayload, a4 as StaticDiagnosticFinding, y as DayunStep, p as BaziPillarSlot, o as BaziPatternCode, n as BaziPatternCategory } from '../../dag-executor-DZROPwpK.js';
-export { b as ArbiterConflictNote, c as AuxPalaceDetail, e as B3RelationEdgeDetail, k as BaziAuxPalaceSlot, C as ClimateVector, x as DayMasterStrengthBand, U as NatalPillarDetail, W as PatternLifecycleStatus, X as PatternPurityGrade, Y as PillarStrengthLedgerRow, a1 as ShenshaHit, a3 as SilingSegmentResolved, aa as UsefulGodTier, ab as VaultStateEntry, ac as VaultStatus, ad as XiaoyunStep, ae as XunkongAuditEntry, af as XunkongResolutionState, ag as ZuogongPath } from '../../dag-executor-DZROPwpK.js';
+import { T as MetaphysicsSystemPlugin, q as BaziSystemInput, r as BaziSystemOptions, l as BaziGender, M as HourSensitivityItem, E as DestinyGraph, O as InvariantViolation, B as B1NatalChartPayload, d as B2ShishenSilingPayload, f as B3RelationsZuogongPayload, g as B4StrengthPayload, h as B5PatternPayload, i as B6UsefulGodPayload, j as B7ShenshaPayload, a4 as StaticDiagnosticFinding, y as DayunStep, p as BaziPillarSlot, o as BaziPatternCode, n as BaziPatternCategory } from '../../dag-executor-DLYpiFu8.js';
+export { b as ArbiterConflictNote, c as AuxPalaceDetail, e as B3RelationEdgeDetail, k as BaziAuxPalaceSlot, C as ClimateVector, x as DayMasterStrengthBand, U as NatalPillarDetail, W as PatternLifecycleStatus, X as PatternPurityGrade, Y as PillarStrengthLedgerRow, a1 as ShenshaHit, a3 as SilingSegmentResolved, ab as UsefulGodTier, ac as VaultStateEntry, ad as VaultStatus, ae as XiaoyunStep, af as XunkongAuditEntry, ag as XunkongResolutionState, ah as ZuogongPath } from '../../dag-executor-DLYpiFu8.js';
 import { R as RuleProfile, S as SilingTableSchool, C as CangganTableSchool, G as GuirenTableSchool } from '../../rule-profile-Bsq0729_.js';
-import { f as CanonicalTimeContext, P as PillarIndices } from '../../canonical-time.types-C1Q-oqYb.js';
-import { O as ObservabilityLimitation } from '../../rule-overlay-DTRLGv3f.js';
-import { A as AnnualDynamicEvaluation } from '../../dynamic-types-C2rr90gz.js';
-export { D as DynamicEventEdge, a as DynamicEventType, b as DynamicHierarchyLayer, F as FourDimensionLuckScores, M as MonthlyLuckPoint, S as SpecializedEventWindow, c as SpecializedWindowDomain } from '../../dynamic-types-C2rr90gz.js';
+import { f as CanonicalTimeContext, P as PillarIndices } from '../../canonical-time.types-CWi1gDbO.js';
+import { O as ObservabilityLimitation } from '../../rule-overlay-Xy2zmdKR.js';
+import { A as AnnualDynamicEvaluation } from '../../dynamic-types-B9Gi-YQD.js';
+export { D as DynamicEventEdge, a as DynamicEventType, b as DynamicHierarchyLayer, F as FourDimensionLuckScores, M as MonthlyLuckPoint, S as SpecializedEventWindow, c as SpecializedWindowDomain } from '../../dynamic-types-B9Gi-YQD.js';
 import { c as HeavenlyStemCode, a as EarthlyBranchCode, f as Wuxing } from '../../wuxing-ganzhi-Zzl8qXsg.js';
-import { S as ShishenCode } from '../../relation-state-machine-CcFbAvn0.js';
-import { R as RuleRef, b as ClauseKey } from '../../common-DlP6r6Dy.js';
-import '../../temporal-alignment-yx196h2N.js';
+import { S as ShishenCode } from '../../relation-state-machine-Cu3rMxuf.js';
+import { R as RuleRef, b as ClauseKey } from '../../common-qhZs6sMt.js';
+import '../../temporal-alignment-B0Oc1He_.js';
 import '../../seeded-rng-g7DY6FJe.js';
 import 'tyme4ts';
 
@@ -3769,10 +3819,10 @@ export { CARDS_SYSTEM_ID };
 ### destiny-core/systems/fengshui/index.d.ts
 
 ```typescript
-export { F as FengshuiInput, a as FengshuiResult, X as XUANKONG_PAIR_MATRIX, e as evaluateFengshui, l as lifeGua, s as solarYearAtLichun, b as starTimeliness } from '../../engine-CaX0niGa.js';
+export { F as FengshuiInput, a as FengshuiResult, X as XUANKONG_PAIR_MATRIX, e as evaluateFengshui, l as lifeGua, s as solarYearAtLichun, b as starTimeliness } from '../../engine-CJeXJURa.js';
 import '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
-import '../../common-DlP6r6Dy.js';
+import '../../canonical-time.types-CWi1gDbO.js';
+import '../../common-qhZs6sMt.js';
 import '../../rule-profile-Bsq0729_.js';
 import 'tyme4ts';
 
@@ -3786,12 +3836,12 @@ export { FENGSHUI_SYSTEM_ID };
 
 ```typescript
 import { f as Wuxing } from '../../wuxing-ganzhi-Zzl8qXsg.js';
-import { a as LiuyaoInput, S as SixRelative, L as LiuyaoEffect } from '../../rules-q6Z1rLTf.js';
-export { A as ADVANCE, D as DOMAIN, G as GRAVE, b as branchesClash, c as branchesCombine, l as liuyaoNajia, s as seasonalStrength, d as sixRelative } from '../../rules-q6Z1rLTf.js';
+import { a as LiuyaoInput, S as SixRelative, L as LiuyaoEffect } from '../../rules-BWfWbI3r.js';
+export { A as ADVANCE, D as DOMAIN, G as GRAVE, b as branchesClash, c as branchesCombine, l as liuyaoNajia, s as seasonalStrength, d as sixRelative } from '../../rules-BWfWbI3r.js';
 import { H as HexagramDescriptor } from '../../hexagrams-topology-Dh3mwRrl.js';
 import { S as SeededRng } from '../../seeded-rng-g7DY6FJe.js';
 export { H as HexagramCast, c as castHexagram, m as mod, r as requireInteger } from '../../casting-GOOZxIuX.js';
-import '../../common-DlP6r6Dy.js';
+import '../../common-qhZs6sMt.js';
 
 declare function evaluateLiuyao(input: LiuyaoInput, rng?: SeededRng): {
     cast: {
@@ -3838,13 +3888,13 @@ declare function evaluateLiuyao(input: LiuyaoInput, rng?: SeededRng): {
                 readonly state: "ACTIVE" | "BLOCKED" | "CONDITIONAL";
             };
             line: number;
-            stem: 0 | 1 | 2 | 3 | 8 | 4 | 5 | 6 | 7 | 9;
-            branch: 0 | 1 | 2 | 3 | 8 | 10 | 4 | 5 | 6 | 7 | 9 | 11;
+            stem: 0 | 6 | 2 | 1 | 3 | 8 | 4 | 5 | 7 | 9;
+            branch: 0 | 6 | 2 | 1 | 3 | 8 | 10 | 4 | 5 | 7 | 9 | 11;
             element: Wuxing;
         } | null;
         line: number;
-        stem: 0 | 1 | 2 | 3 | 8 | 4 | 5 | 6 | 7 | 9;
-        branch: 0 | 1 | 2 | 3 | 8 | 10 | 4 | 5 | 6 | 7 | 9 | 11;
+        stem: 0 | 6 | 2 | 1 | 3 | 8 | 4 | 5 | 7 | 9;
+        branch: 0 | 6 | 2 | 1 | 3 | 8 | 10 | 4 | 5 | 7 | 9 | 11;
         element: Wuxing;
     }[];
     effects: LiuyaoEffect[];
@@ -3874,8 +3924,8 @@ declare function evaluateLiuyao(input: LiuyaoInput, rng?: SeededRng): {
         revealConditions: string[];
         revealed: boolean;
         line: number;
-        stem: 0 | 1 | 2 | 3 | 8 | 4 | 5 | 6 | 7 | 9;
-        branch: 0 | 1 | 2 | 3 | 8 | 10 | 4 | 5 | 6 | 7 | 9 | 11;
+        stem: 0 | 6 | 2 | 1 | 3 | 8 | 4 | 5 | 7 | 9;
+        branch: 0 | 6 | 2 | 1 | 3 | 8 | 10 | 4 | 5 | 7 | 9 | 11;
         element: Wuxing;
     }[];
     trines: {
@@ -3886,7 +3936,7 @@ declare function evaluateLiuyao(input: LiuyaoInput, rng?: SeededRng): {
     fuyin: boolean;
     fanyin: boolean;
     guashenBranch: number;
-    shiBranch: 0 | 1 | 2 | 3 | 8 | 10 | 4 | 5 | 6 | 7 | 9 | 11;
+    shiBranch: 0 | 6 | 2 | 1 | 3 | 8 | 10 | 4 | 5 | 7 | 9 | 11;
     responseWindows: {
         startUtcMs: number;
         endUtcMs: number;
@@ -3922,10 +3972,10 @@ export { MEIHUA_SYSTEM_ID };
 ### destiny-core/systems/qimen/index.d.ts
 
 ```typescript
-export { D as DEFAULT_QIMEN_PROFILE, Q as QIMEN_BUREAUS, a as QIMEN_STEM_MATRIX, b as QimenPalace, c as QimenRuleProfile, e as evaluateQimen } from '../../engine-J7dekPp2.js';
+export { D as DEFAULT_QIMEN_PROFILE, Q as QIMEN_BUREAUS, a as QIMEN_STEM_MATRIX, b as QimenPalace, c as QimenRuleProfile, e as evaluateQimen } from '../../engine-bDBe6SpU.js';
 import '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../canonical-time.types-C1Q-oqYb.js';
-import '../../common-DlP6r6Dy.js';
+import '../../canonical-time.types-CWi1gDbO.js';
+import '../../common-qhZs6sMt.js';
 import '../../rule-profile-Bsq0729_.js';
 import 'tyme4ts';
 
@@ -3941,16 +3991,16 @@ export { QIMEN_SYSTEM_ID };
 import { d as ZiweiRuleProfile } from '../../profile-BgVwJ3ol.js';
 export { D as DEFAULT_ZIWEI_PROFILE, Q as QINTIAN_SIHUA, a as QUANSHU_SIHUA, S as SihuaTable, b as SihuaTuple, Z as ZHONGZHOU_SIHUA, c as ZIWEI_STEMS, e as ZiweiStem, v as validateZiweiProfile } from '../../profile-BgVwJ3ol.js';
 import * as iztro_lib_astro_FunctionalAstrolabe_js from 'iztro/lib/astro/FunctionalAstrolabe.js';
-import { f as CanonicalTimeContext } from '../../canonical-time.types-C1Q-oqYb.js';
-import { v as DagStepDefinition, H as GraphEdge, I as GraphNode } from '../../dag-executor-DZROPwpK.js';
-import { T as ThemeDomain } from '../../common-DlP6r6Dy.js';
+import { f as CanonicalTimeContext } from '../../canonical-time.types-CWi1gDbO.js';
+import { v as DagStepDefinition, H as GraphEdge, I as GraphNode } from '../../dag-executor-DLYpiFu8.js';
+import { T as ThemeDomain } from '../../common-qhZs6sMt.js';
 import * as iztro_lib_i18n_index_js from 'iztro/lib/i18n/index.js';
 import '../../rule-profile-Bsq0729_.js';
 import 'tyme4ts';
-import '../../rule-overlay-DTRLGv3f.js';
-import '../../temporal-alignment-yx196h2N.js';
+import '../../rule-overlay-Xy2zmdKR.js';
+import '../../temporal-alignment-B0Oc1He_.js';
 import '../../wuxing-ganzhi-Zzl8qXsg.js';
-import '../../relation-state-machine-CcFbAvn0.js';
+import '../../relation-state-machine-Cu3rMxuf.js';
 import '../../seeded-rng-g7DY6FJe.js';
 
 declare function adaptIztro(time: CanonicalTimeContext, gender: 'male' | 'female', profile?: ZiweiRuleProfile): iztro_lib_astro_FunctionalAstrolabe_js.default & {
@@ -4064,12 +4114,25 @@ declare function detectTripleSihuaStacks(layers: readonly {
     scopes: string[];
     opposingJiScopes: string[];
 }[];
-declare function ziweiPairFlying(a: IztroChart, b: IztroChart, profile?: ZiweiRuleProfile, mode?: 'romance' | 'partnership', otherProfile?: ZiweiRuleProfile): {
+interface ZiweiPairChart {
+    readonly palaces: readonly {
+        readonly index: number;
+        readonly name: string;
+        readonly heavenlyStem: string;
+        readonly majorStars: readonly {
+            readonly name: string;
+        }[];
+        readonly minorStars: readonly {
+            readonly name: string;
+        }[];
+    }[];
+}
+declare function ziweiPairFlying(a: ZiweiPairChart, b: ZiweiPairChart, profile?: ZiweiRuleProfile, mode?: 'romance' | 'partnership', otherProfile?: ZiweiRuleProfile): {
     mode: "romance" | "partnership";
     contacts: {
         direction: "a_to_b" | "b_to_a";
         sourcePalace: number;
-        sourceName: iztro_lib_i18n_index_js.PalaceName;
+        sourceName: string;
         targetPalace: number | null;
         star: string;
         transformation: string;
@@ -4113,14 +4176,14 @@ declare function detectZiweiTransformationSignals(chart: IztroChart, fly: readon
 
 declare const ZIWEI_SYSTEM_ID: "ziwei";
 
-export { type IztroChart, ZHONGZHOU_SIXTY_SYSTEMS, ZIWEI_PALACE_DOMAINS, ZIWEI_SYSTEM_ID, type ZiweiPatternAudit, ZiweiRuleProfile, adaptIztro, auditZiweiPatterns, buildZiweiSteps, computeZiweiOverlays, detectTripleSihuaStacks, detectZiweiTransformationSignals, diagnoseZiweiLines, flyingTransformations, lookupSixtySystem, palaceId, starId, ziweiEdge, ziweiNode, ziweiPairFlying };
+export { type IztroChart, ZHONGZHOU_SIXTY_SYSTEMS, ZIWEI_PALACE_DOMAINS, ZIWEI_SYSTEM_ID, type ZiweiPairChart, type ZiweiPatternAudit, ZiweiRuleProfile, adaptIztro, auditZiweiPatterns, buildZiweiSteps, computeZiweiOverlays, detectTripleSihuaStacks, detectZiweiTransformationSignals, diagnoseZiweiLines, flyingTransformations, lookupSixtySystem, palaceId, starId, ziweiEdge, ziweiNode, ziweiPairFlying };
 
 ```
 
-### destiny-core/temporal-alignment-yx196h2N.d.ts
+### destiny-core/temporal-alignment-B0Oc1He_.d.ts
 
 ```typescript
-import { S as SystemId, b as ClauseKey } from './common-DlP6r6Dy.js';
+import { S as SystemId, b as ClauseKey } from './common-qhZs6sMt.js';
 
 type TemporalCalendarBasis = 'jieqi' | 'lunar_new_year' | 'gregorian';
 interface TemporalSliceInput {
@@ -4197,8 +4260,8 @@ export { type PairwiseTemporalOverlap as P, type ResolvedTemporalSlice as R, typ
 ### destiny-core/types/index.d.ts
 
 ```typescript
-export { A as ALL_QUESTION_DOMAINS, a as ALL_THEME_DOMAINS, B as BuiltinSystemId, C as CONFIDENCE_RANK, b as ClauseKey, c as ConfidenceLevel, E as EdgeLifecycleState, O as OfficialPluginSystemId, P as ParadigmCategory, Q as QuestionDomain, R as RuleRef, S as SystemId, T as ThemeDomain, m as minConfidence } from '../common-DlP6r6Dy.js';
-export { O as ObservabilityLimitation, a as ObservabilityLimitationCode, b as OverlayActionAst, c as OverlayConditionAst, d as OverlayRuleDefinition, R as RuleOverlay } from '../rule-overlay-DTRLGv3f.js';
+export { A as ALL_QUESTION_DOMAINS, a as ALL_THEME_DOMAINS, B as BuiltinSystemId, C as CONFIDENCE_RANK, b as ClauseKey, c as ConfidenceLevel, E as EdgeLifecycleState, O as OfficialPluginSystemId, P as ParadigmCategory, Q as QuestionDomain, R as RuleRef, S as SystemId, T as ThemeDomain, m as minConfidence } from '../common-qhZs6sMt.js';
+export { O as ObservabilityLimitation, a as ObservabilityLimitationCode, b as OverlayActionAst, c as OverlayConditionAst, d as OverlayRuleDefinition, R as RuleOverlay } from '../rule-overlay-Xy2zmdKR.js';
 export { C as CangganTableSchool, a as ChangshengYinRule, b as CoPalaceRule, D as DEFAULT_ORTHODOX_PROFILE, G as GuirenTableSchool, H as HemisphereMonthPolicy, R as RuleProfile, S as SilingTableSchool, Y as YearPillarBoundary, Z as ZiHourSplitMode } from '../rule-profile-Bsq0729_.js';
 export { d as ZiweiRuleProfile } from '../profile-BgVwJ3ol.js';
 export { A as AstrologyRuleProfile } from '../profile-lljXkbdf.js';
@@ -4208,16 +4271,16 @@ export { A as AstrologyRuleProfile } from '../profile-lljXkbdf.js';
 ### destiny-core/verifier/index.d.ts
 
 ```typescript
-import { L as GraphQueryResult, K as GraphPredicate, E as DestinyGraph } from '../dag-executor-DZROPwpK.js';
-import { b as ClauseKey } from '../common-DlP6r6Dy.js';
-export { E as EvidencePack, a as EvidencePacker, p as packEvidence } from '../evidence-CslqYx8e.js';
-import '../rule-overlay-DTRLGv3f.js';
+import { L as GraphQueryResult, K as GraphPredicate, E as DestinyGraph } from '../dag-executor-DLYpiFu8.js';
+import { b as ClauseKey } from '../common-qhZs6sMt.js';
+export { E as EvidencePack, a as EvidencePacker, p as packEvidence } from '../evidence-yaVZLbyL.js';
+import '../rule-overlay-Xy2zmdKR.js';
 import '../rule-profile-Bsq0729_.js';
-import '../canonical-time.types-C1Q-oqYb.js';
+import '../canonical-time.types-CWi1gDbO.js';
 import 'tyme4ts';
-import '../temporal-alignment-yx196h2N.js';
+import '../temporal-alignment-B0Oc1He_.js';
 import '../wuxing-ganzhi-Zzl8qXsg.js';
-import '../relation-state-machine-CcFbAvn0.js';
+import '../relation-state-machine-Cu3rMxuf.js';
 import '../seeded-rng-g7DY6FJe.js';
 
 interface StructuredAiClaim {
@@ -4288,7 +4351,7 @@ declare function isBranchInXunkong(referenceGanzhiIndex: number, targetBranchInd
 export { EARTHLY_BRANCHES as E, HEAVENLY_STEMS as H, NAYIN_30 as N, WUXING_ORDER as W, type YinYang as Y, type EarthlyBranchCode as a, type EarthlyBranchMeta as b, type HeavenlyStemCode as c, type HeavenlyStemMeta as d, type NayinMeta as e, type Wuxing as f, type WuxingInteraction as g, getBranchMeta as h, getNayinForGanzhi as i, getStemMeta as j, getWuxingInteraction as k, getXunkongBranches as l, isBranchInXunkong as m, wuxingGenerates as n, wuxingControls as w };
 
 ```
-## @destiny-core/plugin-liuren @ 0.1.0
+## @destiny-core/plugin-liuren @ 0.2.0
 
 | Import | Declaration entry |
 |---|---|
@@ -4298,41 +4361,591 @@ export { EARTHLY_BRANCHES as E, HEAVENLY_STEMS as H, NAYIN_30 as N, WUXING_ORDER
 
 ```typescript
 import { z } from 'zod';
-import { MetaphysicsSystemPlugin } from 'destiny-core/plugin';
 import { QuestionDomain } from 'destiny-core/types';
+import * as destiny_core_primitives from 'destiny-core/primitives';
+import { Wuxing } from 'destiny-core/primitives';
+import * as destiny_core_kernel from 'destiny-core/kernel';
+import { CanonicalTimeContext, CanonicalTimeInput } from 'destiny-core/kernel';
+import { SystemExecutionContext, MetaphysicsSystemPlugin } from 'destiny-core/plugin';
+import { DestinyGraph, InvariantViolation } from 'destiny-core/graph';
+import * as destiny_core from 'destiny-core';
+import { verifyAiClaims } from 'destiny-core';
 
-declare const LiurenInputSchema: z.ZodObject<{
-    questionDomain: z.ZodType<QuestionDomain, z.ZodTypeDef, QuestionDomain>;
-    birthYearGanzhiIndex: z.ZodOptional<z.ZodNumber>;
-    gender: z.ZodOptional<z.ZodEnum<["male", "female"]>>;
-}, "strip", z.ZodTypeAny, {
-    questionDomain: QuestionDomain;
-    birthYearGanzhiIndex?: number | undefined;
-    gender?: "male" | "female" | undefined;
+declare const LiurenRuleProfileSchema: z.ZodObject<{
+    monthGeneralPolicy: z.ZodDefault<z.ZodEnum<["zhongqi_solar_term", "true_sun_longitude"]>>;
+    shehaiPolicy: z.ZodDefault<z.ZodEnum<["depth_then_mengzhongji", "mengzhongji_direct"]>>;
+    noblemanSong: z.ZodDefault<z.ZodEnum<["jia_wu_geng_niu_yang", "jia_yang_wu_geng_niu"]>>;
+    dayNightBoundary: z.ZodDefault<z.ZodEnum<["mao_you_fixed", "local_sunrise_sunset"]>>;
+}, "strict", z.ZodTypeAny, {
+    monthGeneralPolicy: "zhongqi_solar_term" | "true_sun_longitude";
+    shehaiPolicy: "depth_then_mengzhongji" | "mengzhongji_direct";
+    noblemanSong: "jia_wu_geng_niu_yang" | "jia_yang_wu_geng_niu";
+    dayNightBoundary: "mao_you_fixed" | "local_sunrise_sunset";
 }, {
-    questionDomain: QuestionDomain;
-    birthYearGanzhiIndex?: number | undefined;
-    gender?: "male" | "female" | undefined;
+    monthGeneralPolicy?: "zhongqi_solar_term" | "true_sun_longitude" | undefined;
+    shehaiPolicy?: "depth_then_mengzhongji" | "mengzhongji_direct" | undefined;
+    noblemanSong?: "jia_wu_geng_niu_yang" | "jia_yang_wu_geng_niu" | undefined;
+    dayNightBoundary?: "mao_you_fixed" | "local_sunrise_sunset" | undefined;
 }>;
-declare const LiurenOptionsSchema: z.ZodObject<{
-    shehaiDepthRule: z.ZodDefault<z.ZodEnum<["meng_zhong_ji", "direct_count"]>>;
-    guirenDayNightBoundary: z.ZodDefault<z.ZodEnum<["sunrise_sunset", "mao_you_fixed"]>>;
-}, "strip", z.ZodTypeAny, {
-    shehaiDepthRule: "meng_zhong_ji" | "direct_count";
-    guirenDayNightBoundary: "sunrise_sunset" | "mao_you_fixed";
+type LiurenRuleProfile = z.infer<typeof LiurenRuleProfileSchema>;
+declare const DEFAULT_LIUREN_PROFILE: Readonly<LiurenRuleProfile>;
+declare const LiurenCastingSchema: z.ZodDiscriminatedUnion<"kind", [z.ZodObject<{
+    kind: z.ZodLiteral<"clock">;
+}, "strict", z.ZodTypeAny, {
+    kind: "clock";
 }, {
-    shehaiDepthRule?: "meng_zhong_ji" | "direct_count" | undefined;
-    guirenDayNightBoundary?: "sunrise_sunset" | "mao_you_fixed" | undefined;
+    kind: "clock";
+}>, z.ZodObject<{
+    kind: z.ZodLiteral<"living_hour">;
+    hourBranchIndex: z.ZodNumber;
+}, "strict", z.ZodTypeAny, {
+    kind: "living_hour";
+    hourBranchIndex: number;
+}, {
+    kind: "living_hour";
+    hourBranchIndex: number;
+}>, z.ZodObject<{
+    kind: z.ZodLiteral<"reported_number">;
+    number: z.ZodNumber;
+}, "strict", z.ZodTypeAny, {
+    number: number;
+    kind: "reported_number";
+}, {
+    number: number;
+    kind: "reported_number";
+}>, z.ZodObject<{
+    kind: z.ZodLiteral<"lot">;
+}, "strict", z.ZodTypeAny, {
+    kind: "lot";
+}, {
+    kind: "lot";
+}>]>;
+declare const LiurenInputSchema: z.ZodObject<{
+    questionDomain: z.ZodOptional<z.ZodEnum<[QuestionDomain, ...QuestionDomain[]]>>;
+    casting: z.ZodDefault<z.ZodDiscriminatedUnion<"kind", [z.ZodObject<{
+        kind: z.ZodLiteral<"clock">;
+    }, "strict", z.ZodTypeAny, {
+        kind: "clock";
+    }, {
+        kind: "clock";
+    }>, z.ZodObject<{
+        kind: z.ZodLiteral<"living_hour">;
+        hourBranchIndex: z.ZodNumber;
+    }, "strict", z.ZodTypeAny, {
+        kind: "living_hour";
+        hourBranchIndex: number;
+    }, {
+        kind: "living_hour";
+        hourBranchIndex: number;
+    }>, z.ZodObject<{
+        kind: z.ZodLiteral<"reported_number">;
+        number: z.ZodNumber;
+    }, "strict", z.ZodTypeAny, {
+        number: number;
+        kind: "reported_number";
+    }, {
+        number: number;
+        kind: "reported_number";
+    }>, z.ZodObject<{
+        kind: z.ZodLiteral<"lot">;
+    }, "strict", z.ZodTypeAny, {
+        kind: "lot";
+    }, {
+        kind: "lot";
+    }>]>>;
+    participant: z.ZodOptional<z.ZodObject<{
+        birthYearGanzhiIndex: z.ZodNumber;
+        gender: z.ZodEnum<["male", "female"]>;
+        nominalAge: z.ZodNumber;
+    }, "strict", z.ZodTypeAny, {
+        birthYearGanzhiIndex: number;
+        gender: "male" | "female";
+        nominalAge: number;
+    }, {
+        birthYearGanzhiIndex: number;
+        gender: "male" | "female";
+        nominalAge: number;
+    }>>;
+    timingHorizonDays: z.ZodDefault<z.ZodNumber>;
+}, "strict", z.ZodTypeAny, {
+    casting: {
+        kind: "clock";
+    } | {
+        kind: "living_hour";
+        hourBranchIndex: number;
+    } | {
+        number: number;
+        kind: "reported_number";
+    } | {
+        kind: "lot";
+    };
+    timingHorizonDays: number;
+    questionDomain?: QuestionDomain | undefined;
+    participant?: {
+        birthYearGanzhiIndex: number;
+        gender: "male" | "female";
+        nominalAge: number;
+    } | undefined;
+}, {
+    questionDomain?: QuestionDomain | undefined;
+    casting?: {
+        kind: "clock";
+    } | {
+        kind: "living_hour";
+        hourBranchIndex: number;
+    } | {
+        number: number;
+        kind: "reported_number";
+    } | {
+        kind: "lot";
+    } | undefined;
+    participant?: {
+        birthYearGanzhiIndex: number;
+        gender: "male" | "female";
+        nominalAge: number;
+    } | undefined;
+    timingHorizonDays?: number | undefined;
 }>;
 type LiurenInput = z.infer<typeof LiurenInputSchema>;
-type LiurenOptions = z.infer<typeof LiurenOptionsSchema>;
-/** Phase 5A plugin descriptor stub conforming to MetaphysicsSystemPlugin protocol */
-declare const liurenPluginStub: MetaphysicsSystemPlugin<LiurenInput, LiurenOptions>;
+type LiurenOptions = LiurenRuleProfile;
+declare const LiurenOptionsSchema: z.ZodObject<{
+    monthGeneralPolicy: z.ZodDefault<z.ZodEnum<["zhongqi_solar_term", "true_sun_longitude"]>>;
+    shehaiPolicy: z.ZodDefault<z.ZodEnum<["depth_then_mengzhongji", "mengzhongji_direct"]>>;
+    noblemanSong: z.ZodDefault<z.ZodEnum<["jia_wu_geng_niu_yang", "jia_yang_wu_geng_niu"]>>;
+    dayNightBoundary: z.ZodDefault<z.ZodEnum<["mao_you_fixed", "local_sunrise_sunset"]>>;
+}, "strict", z.ZodTypeAny, {
+    monthGeneralPolicy: "zhongqi_solar_term" | "true_sun_longitude";
+    shehaiPolicy: "depth_then_mengzhongji" | "mengzhongji_direct";
+    noblemanSong: "jia_wu_geng_niu_yang" | "jia_yang_wu_geng_niu";
+    dayNightBoundary: "mao_you_fixed" | "local_sunrise_sunset";
+}, {
+    monthGeneralPolicy?: "zhongqi_solar_term" | "true_sun_longitude" | undefined;
+    shehaiPolicy?: "depth_then_mengzhongji" | "mengzhongji_direct" | undefined;
+    noblemanSong?: "jia_wu_geng_niu_yang" | "jia_yang_wu_geng_niu" | undefined;
+    dayNightBoundary?: "mao_you_fixed" | "local_sunrise_sunset" | undefined;
+}>;
 
-export { type LiurenInput, LiurenInputSchema, type LiurenOptions, LiurenOptionsSchema, liurenPluginStub };
+type Triple = readonly [number, number, number];
+type LiurenMethod = 'zeike' | 'biyong' | 'shehai' | 'yaoke' | 'maoxing' | 'bieze' | 'bazhuan' | 'fuyin' | 'fanyin';
+interface Lesson {
+    readonly index: number;
+    readonly lower: number;
+    readonly lowerKind: 'stem' | 'branch';
+    readonly lowerPalace: number;
+    readonly upper: number;
+    readonly lowerElement: Wuxing;
+    readonly direction: 'lower_controls_upper' | 'upper_controls_lower' | 'none';
+}
+interface ShehaiStep {
+    readonly palace: number;
+    readonly branchHarm: boolean;
+    readonly lodgedStemHarms: readonly number[];
+    readonly harmCount: number;
+}
+interface ShehaiCandidate {
+    readonly upper: number;
+    readonly fromPalace: number;
+    readonly direction: Lesson['direction'];
+    readonly steps: readonly ShehaiStep[];
+    readonly stepCount: number;
+    readonly depth: number;
+    readonly seasonRank: number;
+}
+interface Transmission {
+    readonly method: LiurenMethod;
+    readonly subtype: string;
+    readonly branches: Triple;
+    readonly candidates: readonly number[];
+    readonly shehai: readonly ShehaiCandidate[];
+    readonly decision: readonly string[];
+}
+interface LiurenChart {
+    readonly dayGanzhiIndex: number;
+    readonly dayStem: number;
+    readonly dayBranch: number;
+    readonly offset: number;
+    readonly profile: LiurenRuleProfile;
+    /** Indexed by earth branch, value is the heaven branch. */
+    readonly heaven: readonly number[];
+    /** Indexed by heaven branch, value is the earth branch. */
+    readonly earth: readonly number[];
+    readonly stemPalace: number;
+    readonly lessons: readonly Lesson[];
+    readonly transmission: Transmission;
+    readonly voidBranches: readonly [number, number];
+}
+
+/** Time-independent standard chart. No invented historical date or hour. */
+declare function buildLiurenChart(dayGanzhiIndex: number, offset: number, rawProfile: LiurenRuleProfile): LiurenChart;
+
+declare function resolveCasting(ctx: SystemExecutionContext, input: LiurenInput, profile: LiurenRuleProfile): {
+    chart: LiurenChart;
+    casting: {
+        kind: "clock" | "living_hour" | "reported_number" | "lot";
+        hourBranch: number;
+        clockHour: number | null;
+        monthGeneral: number;
+        isDaytime: boolean;
+        seedFingerprint: string | null;
+        solarLongitudeDeg: number;
+        polarStatus: destiny_core_kernel.PolarDayNightStatus;
+    };
+    generals: {
+        nobleman: number;
+        noblemanEarth: number;
+        direction: number;
+        byHeaven: ("nobleman" | "snake" | "sparrow" | "six_harmony" | "hook" | "dragon" | "sky" | "tiger" | "constant" | "warrior" | "moon" | "empress")[];
+        dayNobleman: number;
+        nightNobleman: number;
+    };
+    branches: {
+        branch: number;
+        earth: number;
+        general: "nobleman" | "snake" | "sparrow" | "six_harmony" | "hook" | "dragon" | "sky" | "tiger" | "constant" | "warrior" | "moon" | "empress" | undefined;
+        hiddenStem: number | null;
+        relative: "sibling" | "child" | "parent" | "wealth" | "official";
+        xunkong: boolean;
+        luokong: boolean;
+        xiankong: boolean;
+    }[];
+    life: {
+        natalBranch: number;
+        natalUpper: number;
+        annualGanzhiIndex: number;
+        annualBranch: number;
+        annualUpper: number;
+        birthYearGanzhiIndex: number;
+        gender: "male" | "female";
+        nominalAge: number;
+    } | null;
+    spirits: {
+        tianma: number;
+        yima: number;
+        dingma: number;
+        monthHorse: number;
+        dayDe: number;
+        dayLu: number;
+        tiande: {
+            readonly kind: "stem";
+            readonly index: 3;
+        } | {
+            readonly kind: "branch";
+            readonly index: 8;
+        } | {
+            readonly kind: "stem";
+            readonly index: 8;
+        } | {
+            readonly kind: "stem";
+            readonly index: 7;
+        } | {
+            readonly kind: "branch";
+            readonly index: 11;
+        } | {
+            readonly kind: "stem";
+            readonly index: 0;
+        } | {
+            readonly kind: "stem";
+            readonly index: 9;
+        } | {
+            readonly kind: "branch";
+            readonly index: 2;
+        } | {
+            readonly kind: "stem";
+            readonly index: 2;
+        } | {
+            readonly kind: "stem";
+            readonly index: 1;
+        } | {
+            readonly kind: "branch";
+            readonly index: 5;
+        } | {
+            readonly kind: "stem";
+            readonly index: 6;
+        };
+        tiandePalace: 2 | 1 | 11 | 4 | 5 | 7 | 8 | 10;
+        yuedePalace: 2 | 1 | 11 | 4 | 5 | 7 | 8 | 10 | undefined;
+        yuedeStem: number;
+        taisui: number;
+        yuejian: number;
+        huangshu: number;
+        tianxi: number;
+        jiesha: number;
+        wangshen: number;
+        sangmen: number;
+        diaoke: number;
+        bingfu: number;
+        suipo: number;
+    };
+};
+type LiurenFoundation = ReturnType<typeof resolveCasting>;
+
+declare function relativeToDay(c: LiurenChart, branch: number): "sibling" | "child" | "parent" | "wealth" | "official";
+declare function hiddenStem(c: LiurenChart, branch: number): number | null;
+declare function arrangeGenerals(c: LiurenChart, isDaytime: boolean): {
+    nobleman: number;
+    noblemanEarth: number;
+    direction: number;
+    byHeaven: ("nobleman" | "snake" | "sparrow" | "six_harmony" | "hook" | "dragon" | "sky" | "tiger" | "constant" | "warrior" | "moon" | "empress")[];
+    dayNobleman: number;
+    nightNobleman: number;
+};
+declare function decorateBranches(c: LiurenChart, generals: ReturnType<typeof arrangeGenerals>): {
+    branch: number;
+    earth: number;
+    general: "nobleman" | "snake" | "sparrow" | "six_harmony" | "hook" | "dragon" | "sky" | "tiger" | "constant" | "warrior" | "moon" | "empress" | undefined;
+    hiddenStem: number | null;
+    relative: "sibling" | "child" | "parent" | "wealth" | "official";
+    xunkong: boolean;
+    /** Heavenly branch falls onto a void earth palace; kept separate from intrinsic void. */
+    luokong: boolean;
+    /** Xiankong and luokong name the same empty footing in this edition. */
+    xiankong: boolean;
+}[];
+declare function annualLife(c: LiurenChart, participant: LiurenInput['participant']): {
+    natalBranch: number;
+    natalUpper: number;
+    annualGanzhiIndex: number;
+    annualBranch: number;
+    annualUpper: number;
+    birthYearGanzhiIndex: number;
+    gender: "male" | "female";
+    nominalAge: number;
+} | null;
+
+declare function calculateSpirits(c: LiurenChart, monthBranch: number, yearBranch: number): {
+    tianma: number;
+    yima: number;
+    dingma: number;
+    monthHorse: number;
+    dayDe: number;
+    dayLu: number;
+    tiande: {
+        readonly kind: "stem";
+        readonly index: 3;
+    } | {
+        readonly kind: "branch";
+        readonly index: 8;
+    } | {
+        readonly kind: "stem";
+        readonly index: 8;
+    } | {
+        readonly kind: "stem";
+        readonly index: 7;
+    } | {
+        readonly kind: "branch";
+        readonly index: 11;
+    } | {
+        readonly kind: "stem";
+        readonly index: 0;
+    } | {
+        readonly kind: "stem";
+        readonly index: 9;
+    } | {
+        readonly kind: "branch";
+        readonly index: 2;
+    } | {
+        readonly kind: "stem";
+        readonly index: 2;
+    } | {
+        readonly kind: "stem";
+        readonly index: 1;
+    } | {
+        readonly kind: "branch";
+        readonly index: 5;
+    } | {
+        readonly kind: "stem";
+        readonly index: 6;
+    };
+    tiandePalace: 2 | 1 | 11 | 4 | 5 | 7 | 8 | 10;
+    yuedePalace: 2 | 1 | 11 | 4 | 5 | 7 | 8 | 10 | undefined;
+    yuedeStem: number;
+    taisui: number;
+    yuejian: number;
+    huangshu: number;
+    tianxi: number;
+    jiesha: number;
+    wangshen: number;
+    sangmen: number;
+    diaoke: number;
+    bingfu: number;
+    suipo: number;
+};
+
+type FactValue = string | number | boolean | null | readonly (string | number)[];
+type LiurenFacts = Readonly<Record<string, FactValue>>;
+type Operand = {
+    readonly field: string;
+} | {
+    readonly value: FactValue;
+};
+type Predicate = {
+    readonly op: 'eq' | 'contains' | 'set_equals';
+    readonly left: Operand;
+    readonly right: Operand;
+} | {
+    readonly op: 'all' | 'any';
+    readonly items: readonly Predicate[];
+} | {
+    readonly op: 'not';
+    readonly item: Predicate;
+} | {
+    readonly op: 'context_required';
+    readonly reason: string;
+};
+type PredicateResult = {
+    readonly status: 'matched' | 'not_matched' | 'context_required';
+    readonly fields: readonly string[];
+};
+declare function evaluatePredicate(p: Predicate, facts: LiurenFacts): PredicateResult;
+declare const field: (name: string) => Operand;
+declare const value: (v: FactValue) => Operand;
+declare const eq: (name: string, v: FactValue) => Predicate;
+declare const same: (a: string, b: string) => Predicate;
+declare const has: (name: string, v: FactValue) => Predicate;
+declare const hasField: (name: string, other: string) => Predicate;
+declare const setIs: (name: string, v: readonly (number | string)[]) => Predicate;
+declare const all: (...items: Predicate[]) => Predicate;
+declare const any: (...items: Predicate[]) => Predicate;
+
+interface LiurenRuleHit {
+    readonly ruleId: string;
+    readonly clauseKey: `liuren:${string}`;
+    readonly sourceSection: string;
+    readonly evidence: LiurenFacts;
+}
+declare function evaluateLiurenRules(foundation: LiurenFoundation): {
+    method: LiurenMethod;
+    patterns: string[];
+    hits: LiurenRuleHit[];
+    bifaAudit: {
+        ruleId: string;
+        status: "context_required" | "matched" | "not_matched";
+    }[];
+    patternAudit: {
+        ruleId: string;
+        status: "context_required" | "matched" | "not_matched";
+    }[];
+    facts: Readonly<Record<string, FactValue>>;
+};
+type LiurenRuleEvaluation = ReturnType<typeof evaluateLiurenRules>;
+
+declare function evaluateRelationships(f: LiurenFoundation, domain: QuestionDomain): {
+    domain: QuestionDomain;
+    roles: {
+        role: string;
+        branch: number;
+        element: destiny_core_primitives.Wuxing;
+    }[];
+    relations: {
+        source: string;
+        target: string;
+        interaction: destiny_core_primitives.WuxingInteraction;
+    }[];
+    anchors: {
+        branch: number;
+        reasons: string[];
+        inTransmission: boolean;
+        isVoid: boolean;
+        fallsVoid: boolean;
+    }[];
+    primaryAnchor: {
+        branch: number;
+        reasons: string[];
+        inTransmission: boolean;
+        isVoid: boolean;
+        fallsVoid: boolean;
+    } | null;
+    anchorPriority: number[];
+    rescuers: number[];
+    taboos: number[];
+    lifeAvailable: boolean;
+};
+
+interface TimingCandidate {
+    readonly ganzhiIndex: number;
+    readonly branch: number;
+    readonly calendarDate: string;
+    readonly window: {
+        readonly startDate: string;
+        readonly endDateExclusive: string;
+        readonly timezone: string;
+    };
+    readonly reasons: readonly string[];
+    readonly confidence: 'heuristic';
+}
+declare function evaluateTiming(f: LiurenFoundation, rules: LiurenRuleEvaluation, time: CanonicalTimeContext, horizon: number): readonly TimingCandidate[];
+
+declare function checkLiurenInvariants(graph: DestinyGraph): readonly InvariantViolation[];
+
+declare const liurenPlugin: MetaphysicsSystemPlugin<LiurenInput, LiurenRuleProfile>;
+/** @deprecated Phase 0 descriptor name retained as an alias of the real plugin. */
+declare const liurenPluginStub: MetaphysicsSystemPlugin<{
+    casting: {
+        kind: "clock";
+    } | {
+        kind: "living_hour";
+        hourBranchIndex: number;
+    } | {
+        number: number;
+        kind: "reported_number";
+    } | {
+        kind: "lot";
+    };
+    timingHorizonDays: number;
+    questionDomain?: QuestionDomain | undefined;
+    participant?: {
+        birthYearGanzhiIndex: number;
+        gender: "male" | "female";
+        nominalAge: number;
+    } | undefined;
+}, {
+    monthGeneralPolicy: "zhongqi_solar_term" | "true_sun_longitude";
+    shehaiPolicy: "depth_then_mengzhongji" | "mengzhongji_direct";
+    noblemanSong: "jia_wu_geng_niu_yang" | "jia_yang_wu_geng_niu";
+    dayNightBoundary: "mao_you_fixed" | "local_sunrise_sunset";
+}>;
+
+declare function createLiurenWorkbench(graph: DestinyGraph): {
+    foundation: Readonly<Record<string, unknown>> | undefined;
+    rules: Readonly<Record<string, unknown>> | undefined;
+    relationships: Readonly<Record<string, unknown>> | undefined;
+    evidence: destiny_core.EvidencePack;
+    signature: destiny_core.RagFeatureSignature;
+    verify: (claims: Parameters<typeof verifyAiClaims>[1]) => readonly destiny_core.ClaimVerificationReport[];
+};
+declare function compareLiurenProfiles(params: {
+    readonly time: CanonicalTimeInput;
+    readonly questionDomain: QuestionDomain;
+    readonly input?: unknown;
+    readonly left: LiurenRuleProfile;
+    readonly right: LiurenRuleProfile;
+    readonly seed?: string;
+}): {
+    leftGraph: DestinyGraph;
+    rightGraph: DestinyGraph;
+    diff: destiny_core.GraphDiff;
+};
+
+interface BifaRule {
+    readonly number: number;
+    readonly ruleId: string;
+    readonly clauseKey: `liuren:bifa.${string}`;
+    readonly sourceSection: string;
+    readonly when: Predicate;
+}
+declare const BIFA_REGISTRY: readonly BifaRule[];
+
+interface LiurenPatternRule {
+    readonly code: string;
+    readonly when: Predicate;
+    readonly section: string;
+}
+declare const LIUREN_PATTERN_REGISTRY: readonly LiurenPatternRule[];
+
+export { BIFA_REGISTRY, DEFAULT_LIUREN_PROFILE, type FactValue, LIUREN_PATTERN_REGISTRY, type Lesson, LiurenCastingSchema, type LiurenChart, type LiurenFacts, type LiurenFoundation, type LiurenInput, LiurenInputSchema, type LiurenMethod, type LiurenOptions, LiurenOptionsSchema, type LiurenRuleEvaluation, type LiurenRuleHit, type LiurenRuleProfile, LiurenRuleProfileSchema, type Operand, type Predicate, type PredicateResult, type ShehaiCandidate, type ShehaiStep, type TimingCandidate, type Transmission, type Triple, all, annualLife, any, arrangeGenerals, buildLiurenChart, calculateSpirits, checkLiurenInvariants, compareLiurenProfiles, createLiurenWorkbench, decorateBranches, eq, evaluateLiurenRules, evaluatePredicate, evaluateRelationships, evaluateTiming, field, has, hasField, hiddenStem, liurenPlugin, liurenPluginStub, relativeToDay, resolveCasting, same, setIs, value };
 
 ```
-## @destiny-core/plugin-qizheng @ 0.1.0
+## @destiny-core/plugin-qizheng @ 0.2.0
 
 | Import | Declaration entry |
 |---|---|
@@ -4342,37 +4955,2251 @@ export { type LiurenInput, LiurenInputSchema, type LiurenOptions, LiurenOptionsS
 
 ```typescript
 import { z } from 'zod';
+import * as destiny_core_primitives from 'destiny-core/primitives';
+import { Wuxing } from 'destiny-core/primitives';
+import { CanonicalTimeContext, CanonicalTimeInput } from 'destiny-core/kernel';
+import * as destiny_core from 'destiny-core';
+import { verifyAiClaims, LifeDomainEvidence } from 'destiny-core';
+import { ThemeDomain } from 'destiny-core/types';
 import { MetaphysicsSystemPlugin } from 'destiny-core/plugin';
+import { DestinyGraph, InvariantViolation } from 'destiny-core/graph';
 
+declare const MansionBoundarySchema: z.ZodObject<{
+    code: z.ZodString;
+    startArcseconds: z.ZodNumber;
+}, "strict", z.ZodTypeAny, {
+    code: string;
+    startArcseconds: number;
+}, {
+    code: string;
+    startArcseconds: number;
+}>;
+declare const MansionRegistrySchema: z.ZodEffects<z.ZodObject<{
+    registryId: z.ZodString;
+    source: z.ZodString;
+    calibrationStatus: z.ZodEnum<["source_verified", "custom", "pending_collation"]>;
+    coordinateFrame: z.ZodEnum<["tropical_ecliptic_of_date", "fixed_sidereal"]>;
+    boundaries: z.ZodArray<z.ZodObject<{
+        code: z.ZodString;
+        startArcseconds: z.ZodNumber;
+    }, "strict", z.ZodTypeAny, {
+        code: string;
+        startArcseconds: number;
+    }, {
+        code: string;
+        startArcseconds: number;
+    }>, "many">;
+}, "strict", z.ZodTypeAny, {
+    registryId: string;
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+    boundaries: {
+        code: string;
+        startArcseconds: number;
+    }[];
+}, {
+    registryId: string;
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+    boundaries: {
+        code: string;
+        startArcseconds: number;
+    }[];
+}>, {
+    registryId: string;
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+    boundaries: {
+        code: string;
+        startArcseconds: number;
+    }[];
+}, {
+    registryId: string;
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+    boundaries: {
+        code: string;
+        startArcseconds: number;
+    }[];
+}>;
+type MansionRegistry = z.infer<typeof MansionRegistrySchema>;
+declare const ZiqiEpochSchema: z.ZodObject<{
+    anchorUtcIso: z.ZodString;
+    anchorLongitudeDeg: z.ZodNumber;
+    periodDays: z.ZodNumber;
+    source: z.ZodString;
+    calibrationStatus: z.ZodEnum<["source_verified", "custom", "pending_collation"]>;
+}, "strict", z.ZodTypeAny, {
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    anchorUtcIso: string;
+    anchorLongitudeDeg: number;
+    periodDays: number;
+}, {
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    anchorUtcIso: string;
+    anchorLongitudeDeg: number;
+    periodDays: number;
+}>;
+declare const QizhengDignityRuleSchema: z.ZodEffects<z.ZodObject<{
+    ruleId: z.ZodString;
+    star: z.ZodEnum<["sun", "moon", "jupiter", "mars", "saturn", "venus", "mercury", "rahu", "ketu", "yuebei", "ziqi"]>;
+    state: z.ZodEnum<["shengdian", "rumiao", "wang", "xi", "le", "xian"]>;
+    signIndex: z.ZodNullable<z.ZodNumber>;
+    mansionCode: z.ZodNullable<z.ZodString>;
+    fromDegree: z.ZodNumber;
+    untilDegree: z.ZodNumber;
+    source: z.ZodString;
+    calibrationStatus: z.ZodEnum<["source_verified", "custom", "pending_collation"]>;
+}, "strict", z.ZodTypeAny, {
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    ruleId: string;
+    star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+    signIndex: number | null;
+    mansionCode: string | null;
+    fromDegree: number;
+    untilDegree: number;
+}, {
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    ruleId: string;
+    star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+    signIndex: number | null;
+    mansionCode: string | null;
+    fromDegree: number;
+    untilDegree: number;
+}>, {
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    ruleId: string;
+    star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+    signIndex: number | null;
+    mansionCode: string | null;
+    fromDegree: number;
+    untilDegree: number;
+}, {
+    source: string;
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    ruleId: string;
+    star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+    signIndex: number | null;
+    mansionCode: string | null;
+    fromDegree: number;
+    untilDegree: number;
+}>;
+declare const QizhengRuleProfileSchema: z.ZodEffects<z.ZodObject<{
+    profileId: z.ZodString;
+    zodiacAndMansionBasis: z.ZodEnum<["tropical_yixiang_mansion", "sidereal_true_mansion", "ancient_fixed_mansion"]>;
+    mansionRegistry: z.ZodNullable<z.ZodEffects<z.ZodObject<{
+        registryId: z.ZodString;
+        source: z.ZodString;
+        calibrationStatus: z.ZodEnum<["source_verified", "custom", "pending_collation"]>;
+        coordinateFrame: z.ZodEnum<["tropical_ecliptic_of_date", "fixed_sidereal"]>;
+        boundaries: z.ZodArray<z.ZodObject<{
+            code: z.ZodString;
+            startArcseconds: z.ZodNumber;
+        }, "strict", z.ZodTypeAny, {
+            code: string;
+            startArcseconds: number;
+        }, {
+            code: string;
+            startArcseconds: number;
+        }>, "many">;
+    }, "strict", z.ZodTypeAny, {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    }, {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    }>, {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    }, {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    }>>;
+    siderealOffsetDeg: z.ZodNumber;
+    siderealOffsetSource: z.ZodString;
+    nodePolicy: z.ZodEnum<["true_node", "mean_node"]>;
+    lilithPolicy: z.ZodEnum<["true_apogee", "mean_apogee"]>;
+    ziqiEpochPolicy: z.ZodEnum<["guolao_standard_28y", "custom_epoch"]>;
+    ziqiEpoch: z.ZodNullable<z.ZodObject<{
+        anchorUtcIso: z.ZodString;
+        anchorLongitudeDeg: z.ZodNumber;
+        periodDays: z.ZodNumber;
+        source: z.ZodString;
+        calibrationStatus: z.ZodEnum<["source_verified", "custom", "pending_collation"]>;
+    }, "strict", z.ZodTypeAny, {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    }, {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    }>>;
+    huayaoTable: z.ZodArray<z.ZodArray<z.ZodEnum<["sun", "moon", "jupiter", "mars", "saturn", "venus", "mercury", "rahu", "ketu", "yuebei", "ziqi"]>, "many">, "many">;
+    huayaoSource: z.ZodString;
+    dignityRules: z.ZodArray<z.ZodEffects<z.ZodObject<{
+        ruleId: z.ZodString;
+        star: z.ZodEnum<["sun", "moon", "jupiter", "mars", "saturn", "venus", "mercury", "rahu", "ketu", "yuebei", "ziqi"]>;
+        state: z.ZodEnum<["shengdian", "rumiao", "wang", "xi", "le", "xian"]>;
+        signIndex: z.ZodNullable<z.ZodNumber>;
+        mansionCode: z.ZodNullable<z.ZodString>;
+        fromDegree: z.ZodNumber;
+        untilDegree: z.ZodNumber;
+        source: z.ZodString;
+        calibrationStatus: z.ZodEnum<["source_verified", "custom", "pending_collation"]>;
+    }, "strict", z.ZodTypeAny, {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }, {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }>, {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }, {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }>, "many">;
+    limitSystem: z.ZodEnum<["dongwei", "zhuluo", "both"]>;
+    limits: z.ZodObject<{
+        dongweiYears: z.ZodArray<z.ZodNumber, "many">;
+        entryAgeYears: z.ZodNullable<z.ZodNumber>;
+        entryAgeModel: z.ZodNullable<z.ZodObject<{
+            referenceDegree: z.ZodNumber;
+            yearsAtReference: z.ZodNumber;
+            yearsPerDegree: z.ZodNumber;
+        }, "strict", z.ZodTypeAny, {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        }, {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        }>>;
+        startRule: z.ZodEnum<["pending_collation", "explicit_entry_age"]>;
+        yearDays: z.ZodNumber;
+        annualTableHorizonYears: z.ZodNumber;
+        zhuluoRatesDegPerYear: z.ZodNullable<z.ZodArray<z.ZodNumber, "many">>;
+        zhuluoStartsDeg: z.ZodNullable<z.ZodArray<z.ZodNumber, "many">>;
+        source: z.ZodString;
+    }, "strict", z.ZodTypeAny, {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    }, {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    }>;
+    motion: z.ZodObject<{
+        stationaryDegPerDay: z.ZodNumber;
+        solarProximityDeg: z.ZodNumber;
+        fastRatio: z.ZodNumber;
+        nominalDegPerDay: z.ZodArray<z.ZodNumber, "many">;
+    }, "strict", z.ZodTypeAny, {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    }, {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    }>;
+    geometry: z.ZodObject<{
+        conjunctionOrbDeg: z.ZodNumber;
+        oppositionOrbDeg: z.ZodNumber;
+        trineOrbDeg: z.ZodNumber;
+        sameDegreeOrbDeg: z.ZodNumber;
+    }, "strict", z.ZodTypeAny, {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    }, {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    }>;
+    dayAltitudeThresholdDeg: z.ZodNumber;
+    transitSearch: z.ZodObject<{
+        stepDays: z.ZodNumber;
+        toleranceSeconds: z.ZodNumber;
+    }, "strict", z.ZodTypeAny, {
+        stepDays: number;
+        toleranceSeconds: number;
+    }, {
+        stepDays: number;
+        toleranceSeconds: number;
+    }>;
+}, "strict", z.ZodTypeAny, {
+    profileId: string;
+    zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+    mansionRegistry: {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    } | null;
+    siderealOffsetDeg: number;
+    siderealOffsetSource: string;
+    nodePolicy: "true_node" | "mean_node";
+    lilithPolicy: "true_apogee" | "mean_apogee";
+    ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+    ziqiEpoch: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    } | null;
+    huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+    huayaoSource: string;
+    dignityRules: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }[];
+    limitSystem: "dongwei" | "zhuluo" | "both";
+    limits: {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    };
+    motion: {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    };
+    geometry: {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    };
+    dayAltitudeThresholdDeg: number;
+    transitSearch: {
+        stepDays: number;
+        toleranceSeconds: number;
+    };
+}, {
+    profileId: string;
+    zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+    mansionRegistry: {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    } | null;
+    siderealOffsetDeg: number;
+    siderealOffsetSource: string;
+    nodePolicy: "true_node" | "mean_node";
+    lilithPolicy: "true_apogee" | "mean_apogee";
+    ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+    ziqiEpoch: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    } | null;
+    huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+    huayaoSource: string;
+    dignityRules: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }[];
+    limitSystem: "dongwei" | "zhuluo" | "both";
+    limits: {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    };
+    motion: {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    };
+    geometry: {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    };
+    dayAltitudeThresholdDeg: number;
+    transitSearch: {
+        stepDays: number;
+        toleranceSeconds: number;
+    };
+}>, {
+    profileId: string;
+    zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+    mansionRegistry: {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    } | null;
+    siderealOffsetDeg: number;
+    siderealOffsetSource: string;
+    nodePolicy: "true_node" | "mean_node";
+    lilithPolicy: "true_apogee" | "mean_apogee";
+    ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+    ziqiEpoch: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    } | null;
+    huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+    huayaoSource: string;
+    dignityRules: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }[];
+    limitSystem: "dongwei" | "zhuluo" | "both";
+    limits: {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    };
+    motion: {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    };
+    geometry: {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    };
+    dayAltitudeThresholdDeg: number;
+    transitSearch: {
+        stepDays: number;
+        toleranceSeconds: number;
+    };
+}, {
+    profileId: string;
+    zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+    mansionRegistry: {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    } | null;
+    siderealOffsetDeg: number;
+    siderealOffsetSource: string;
+    nodePolicy: "true_node" | "mean_node";
+    lilithPolicy: "true_apogee" | "mean_apogee";
+    ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+    ziqiEpoch: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    } | null;
+    huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+    huayaoSource: string;
+    dignityRules: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }[];
+    limitSystem: "dongwei" | "zhuluo" | "both";
+    limits: {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    };
+    motion: {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    };
+    geometry: {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    };
+    dayAltitudeThresholdDeg: number;
+    transitSearch: {
+        stepDays: number;
+        toleranceSeconds: number;
+    };
+}>;
+type QizhengRuleProfile = z.infer<typeof QizhengRuleProfileSchema>;
+declare const DEFAULT_QIZHENG_PROFILE: QizhengRuleProfile;
 declare const QizhengInputSchema: z.ZodObject<{
     gender: z.ZodEnum<["male", "female"]>;
     targetTransitYear: z.ZodOptional<z.ZodNumber>;
-}, "strip", z.ZodTypeAny, {
+    transitSamplesPerYear: z.ZodDefault<z.ZodNumber>;
+}, "strict", z.ZodTypeAny, {
     gender: "male" | "female";
+    transitSamplesPerYear: number;
     targetTransitYear?: number | undefined;
 }, {
     gender: "male" | "female";
     targetTransitYear?: number | undefined;
-}>;
-declare const QizhengOptionsSchema: z.ZodObject<{
-    mansionCoordinateSystem: z.ZodDefault<z.ZodEnum<["ecliptic_ancient", "equatorial_ancient"]>>;
-    ziqiEpochSchool: z.ZodDefault<z.ZodEnum<["guolao_standard", "xingxue_dacheng"]>>;
-}, "strip", z.ZodTypeAny, {
-    mansionCoordinateSystem: "ecliptic_ancient" | "equatorial_ancient";
-    ziqiEpochSchool: "guolao_standard" | "xingxue_dacheng";
-}, {
-    mansionCoordinateSystem?: "ecliptic_ancient" | "equatorial_ancient" | undefined;
-    ziqiEpochSchool?: "guolao_standard" | "xingxue_dacheng" | undefined;
+    transitSamplesPerYear?: number | undefined;
 }>;
 type QizhengInput = z.infer<typeof QizhengInputSchema>;
-type QizhengOptions = z.infer<typeof QizhengOptionsSchema>;
-/** Phase 5B plugin descriptor stub conforming to MetaphysicsSystemPlugin protocol */
-declare const qizhengPluginStub: MetaphysicsSystemPlugin<QizhengInput, QizhengOptions>;
 
-export { type QizhengInput, QizhengInputSchema, type QizhengOptions, QizhengOptionsSchema, qizhengPluginStub };
+declare const QIZHENG_STARS: readonly ["sun", "moon", "jupiter", "mars", "saturn", "venus", "mercury", "rahu", "ketu", "yuebei", "ziqi"];
+type QizhengStar = (typeof QIZHENG_STARS)[number];
+declare const HUAYAO_ROLES: readonly ["tianlu", "tianan", "tianfu", "tianhao", "tianyin", "tiangui", "tianxing", "tianyin_seal", "tianqiu", "tianquan"];
+type HuayaoRole = (typeof HUAYAO_ROLES)[number];
+declare const HUAYAO_LU_SEQUENCE: readonly QizhengStar[];
+/** Rows = stems Jia..Gui; columns = Lu, An, Fu, Hao, Yin, Gui, Xing, Yin(seal), Qiu, Quan. */
+declare const GUOLAO_HUAYAO_TABLE: readonly [readonly ["mars", "yuebei", "jupiter", "venus", "saturn", "moon", "mercury", "ziqi", "ketu", "rahu"], readonly ["yuebei", "jupiter", "venus", "saturn", "moon", "mercury", "ziqi", "ketu", "rahu", "mars"], readonly ["jupiter", "venus", "saturn", "moon", "mercury", "ziqi", "ketu", "rahu", "mars", "yuebei"], readonly ["venus", "saturn", "moon", "mercury", "ziqi", "ketu", "rahu", "mars", "yuebei", "jupiter"], readonly ["saturn", "moon", "mercury", "ziqi", "ketu", "rahu", "mars", "yuebei", "jupiter", "venus"], readonly ["moon", "mercury", "ziqi", "ketu", "rahu", "mars", "yuebei", "jupiter", "venus", "saturn"], readonly ["mercury", "ziqi", "ketu", "rahu", "mars", "yuebei", "jupiter", "venus", "saturn", "moon"], readonly ["ziqi", "ketu", "rahu", "mars", "yuebei", "jupiter", "venus", "saturn", "moon", "mercury"], readonly ["ketu", "rahu", "mars", "yuebei", "jupiter", "venus", "saturn", "moon", "mercury", "ziqi"], readonly ["rahu", "mars", "yuebei", "jupiter", "venus", "saturn", "moon", "mercury", "ziqi", "ketu"]];
+declare const PALACES: readonly ["life", "wealth", "siblings", "property", "children", "servants", "spouse", "illness", "travel", "career", "fortune", "appearance"];
+/** Zodiac sign Aries..Pisces = Xu, You, Shen, Wei, Wu, Si, Chen, Mao, Yin, Chou, Zi, Hai. */
+declare const PALACE_RULERS: readonly QizhengStar[];
+/** Order of travel: life -> appearance -> fortune -> career -> ... -> wealth. */
+declare const DONGWEI_YEARS: readonly [15, 10, 11, 15, 8, 7, 11, 4.5, 4.5, 4.5, 5, 5];
+declare const DONGWEI_PALACE_ORDER: readonly [0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+declare const STAR_ELEMENTS: {
+    readonly sun: "fire";
+    readonly moon: "water";
+    readonly jupiter: "wood";
+    readonly mars: "fire";
+    readonly saturn: "earth";
+    readonly venus: "metal";
+    readonly mercury: "water";
+    readonly rahu: "fire";
+    readonly ketu: "earth";
+    readonly yuebei: "water";
+    readonly ziqi: "wood";
+};
+declare const REMAINDER_MASTERS: readonly [readonly ["jupiter", "ziqi"], readonly ["mars", "rahu"], readonly ["saturn", "ketu"], readonly ["mercury", "yuebei"]];
+
+/** Instantaneous osculating orbit, not an interpolated future apsis event. */
+declare function lunarOsculatingPoints(utcMs: number): {
+    nodeDeg: number;
+    apogeeDeg: number;
+    eccentricity: number;
+    muAu3PerDay2: number;
+    method: "instantaneous_osculating_geocentric";
+};
+/** Secular lunar angles in TT centuries; mean ecliptic longitude + engine nutation. */
+declare function lunarMeanPoints(utcMs: number): {
+    nodeDeg: number;
+    apogeeDeg: number;
+    method: "secular_lunar_mean_polynomial_TT_plus_nutation";
+};
+declare function computeZiqiLongitude(utcMs: number, epoch: NonNullable<QizhengRuleProfile['ziqiEpoch']>): number;
+declare function qizhengLongitude(star: QizhengStar, utcMs: number, p: QizhengRuleProfile): number | null;
+declare function qizhengPosition(star: QizhengStar, utcMs: number, p: QizhengRuleProfile): {
+    longitudeDeg: number;
+    available: true;
+    speedDegPerDay: number;
+    speedMethod: "centered_0.1_day";
+    frame: "apparent_geocentric_ecliptic_of_date";
+    engine: "astronomy-engine";
+    latitudeDeg: number;
+    distanceAu: number;
+    method?: never;
+} | {
+    available: false;
+    longitudeDeg: null;
+    speedDegPerDay: null;
+    latitudeDeg: null;
+    frame?: never;
+    speedMethod?: never;
+    method?: never;
+} | {
+    available: true;
+    longitudeDeg: number;
+    latitudeDeg: number | null;
+    speedDegPerDay: number;
+    frame: string;
+    speedMethod: string;
+    method: string;
+};
+
+/** DMS display uses truncation: rounding must never move a body across a boundary. */
+declare function degreesToDms(degrees: number): {
+    degrees: number;
+    minutes: number;
+    seconds: number;
+};
+declare function locateMansion(longitudeDeg: number, raw: MansionRegistry): {
+    code: string;
+    index: number;
+    lord: destiny_core_primitives.SevenLuminaryType;
+    offsetDeg: number;
+    widthDeg: number;
+    dms: {
+        degrees: number;
+        minutes: number;
+        seconds: number;
+    };
+    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+    registryId: string;
+};
+interface DistanceStarJ2000 {
+    readonly mansionCode: string;
+    readonly raHours: number;
+    readonly decDeg: number;
+}
+/** Caller supplies an audited catalog. No private catalog or guessed distance-star identities. */
+declare function mansionRegistryFromJ2000(params: {
+    readonly catalog: readonly DistanceStarJ2000[];
+    readonly utcMs: number;
+    readonly siderealOffsetDeg: number;
+    readonly source: string;
+    readonly registryId: string;
+    readonly coordinateFrame: MansionRegistry['coordinateFrame'];
+}): MansionRegistry;
+
+declare function arrangeHuayao(stemIndex: number, p: QizhengRuleProfile): {
+    role: "tianlu" | "tianan" | "tianfu" | "tianhao" | "tianyin" | "tiangui" | "tianxing" | "tianyin_seal" | "tianqiu" | "tianquan";
+    star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    stemIndex: number;
+    ruleRef: {
+        ruleId: string;
+        canonSourceId: string;
+        sectionCode: string;
+        schoolTag: string;
+    };
+}[];
+declare function classifyMotion(speed: number, solarSeparationDeg: number, nominal: number, p: QizhengRuleProfile): {
+    stationary: boolean;
+    hiddenBySun: boolean;
+    retrograde: boolean;
+    fast: boolean;
+    slow: boolean;
+    interpretation: string;
+};
+declare function buildFoundationChart(time: CanonicalTimeContext, raw: QizhengRuleProfile): {
+    utcMs: number;
+    profile: {
+        profileId: string;
+        zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+        mansionRegistry: {
+            registryId: string;
+            source: string;
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+            boundaries: {
+                code: string;
+                startArcseconds: number;
+            }[];
+        } | null;
+        siderealOffsetDeg: number;
+        siderealOffsetSource: string;
+        nodePolicy: "true_node" | "mean_node";
+        lilithPolicy: "true_apogee" | "mean_apogee";
+        ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+        ziqiEpoch: {
+            source: string;
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            anchorUtcIso: string;
+            anchorLongitudeDeg: number;
+            periodDays: number;
+        } | null;
+        huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+        huayaoSource: string;
+        dignityRules: {
+            source: string;
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            ruleId: string;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+            signIndex: number | null;
+            mansionCode: string | null;
+            fromDegree: number;
+            untilDegree: number;
+        }[];
+        limitSystem: "dongwei" | "zhuluo" | "both";
+        limits: {
+            source: string;
+            dongweiYears: number[];
+            entryAgeYears: number | null;
+            entryAgeModel: {
+                referenceDegree: number;
+                yearsAtReference: number;
+                yearsPerDegree: number;
+            } | null;
+            startRule: "pending_collation" | "explicit_entry_age";
+            yearDays: number;
+            annualTableHorizonYears: number;
+            zhuluoRatesDegPerYear: number[] | null;
+            zhuluoStartsDeg: number[] | null;
+        };
+        motion: {
+            stationaryDegPerDay: number;
+            solarProximityDeg: number;
+            fastRatio: number;
+            nominalDegPerDay: number[];
+        };
+        geometry: {
+            conjunctionOrbDeg: number;
+            oppositionOrbDeg: number;
+            trineOrbDeg: number;
+            sameDegreeOrbDeg: number;
+        };
+        dayAltitudeThresholdDeg: number;
+        transitSearch: {
+            stepDays: number;
+            toleranceSeconds: number;
+        };
+    };
+    stars: ({
+        calibrationStatus: "pending_collation" | "computed";
+        signIndex: number | null;
+        palaceIndex: number | null;
+        branchIndex: number | null;
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        degreeInSignDms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        } | null;
+        motion: {
+            stationary: boolean;
+            hiddenBySun: boolean;
+            retrograde: boolean;
+            fast: boolean;
+            slow: boolean;
+            interpretation: string;
+        } | null;
+        longitudeDeg: number;
+        available: true;
+        speedDegPerDay: number;
+        speedMethod: "centered_0.1_day";
+        frame: "apparent_geocentric_ecliptic_of_date";
+        engine: "astronomy-engine";
+        latitudeDeg: number;
+        distanceAu: number;
+        method?: never;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        element: "fire" | "water" | "wood" | "earth" | "metal";
+    } | {
+        calibrationStatus: "pending_collation" | "computed";
+        signIndex: number | null;
+        palaceIndex: number | null;
+        branchIndex: number | null;
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        degreeInSignDms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        } | null;
+        motion: {
+            stationary: boolean;
+            hiddenBySun: boolean;
+            retrograde: boolean;
+            fast: boolean;
+            slow: boolean;
+            interpretation: string;
+        } | null;
+        available: false;
+        longitudeDeg: null;
+        speedDegPerDay: null;
+        latitudeDeg: null;
+        frame?: never;
+        speedMethod?: never;
+        method?: never;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        element: "fire" | "water" | "wood" | "earth" | "metal";
+    } | {
+        calibrationStatus: "pending_collation" | "computed";
+        signIndex: number | null;
+        palaceIndex: number | null;
+        branchIndex: number | null;
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        degreeInSignDms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        } | null;
+        motion: {
+            stationary: boolean;
+            hiddenBySun: boolean;
+            retrograde: boolean;
+            fast: boolean;
+            slow: boolean;
+            interpretation: string;
+        } | null;
+        available: true;
+        longitudeDeg: number;
+        latitudeDeg: number | null;
+        speedDegPerDay: number;
+        frame: string;
+        speedMethod: string;
+        method: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        element: "fire" | "water" | "wood" | "earth" | "metal";
+    })[];
+    palaces: {
+        code: "life" | "wealth" | "siblings" | "property" | "children" | "servants" | "spouse" | "illness" | "travel" | "career" | "fortune" | "appearance";
+        index: number;
+        signIndex: number;
+        branchIndex: number;
+        ruler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        degreeLord: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+        degreeLongitude: number;
+        occupants: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[];
+    }[];
+    lifeBranch: number;
+    lifeSign: number;
+    lifeLongitudeDeg: number;
+    lifeMansion: {
+        code: string;
+        index: number;
+        lord: destiny_core_primitives.SevenLuminaryType;
+        offsetDeg: number;
+        widthDeg: number;
+        dms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        };
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        registryId: string;
+    } | null;
+    lifeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    degreeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+    bodyPalaceIndex: number | null;
+    bodyBranchIndex: number | null;
+    dayBirth: boolean;
+    sunAltitudeDeg: number;
+    dayAltitudeThresholdDeg: number;
+    huayao: {
+        role: "tianlu" | "tianan" | "tianfu" | "tianhao" | "tianyin" | "tiangui" | "tianxing" | "tianyin_seal" | "tianqiu" | "tianquan";
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        stemIndex: number;
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: string;
+            sectionCode: string;
+            schoolTag: string;
+        };
+    }[];
+    lifeDegreeMethod: string;
+    pendingCollation: string[];
+};
+type QizhengFoundation = ReturnType<typeof buildFoundationChart>;
+declare function buildQizhengChart(time: CanonicalTimeContext, raw: QizhengRuleProfile): {
+    spirits: {
+        branchSpirits: {
+            palaceIndex: number;
+            occupantStars: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[];
+            ruleRef: {
+                ruleId: string;
+                canonSourceId: "guolao_xingzong";
+                sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+                schoolTag: string;
+            };
+            code: string;
+            branchIndex: number;
+        }[];
+        starSpirits: {
+            ruleRef: {
+                ruleId: string;
+                canonSourceId: "guolao_xingzong";
+                sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+                schoolTag: string;
+            };
+            code: string;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        }[];
+        pendingCollation: string[];
+        source: {
+            readonly canonSourceId: "guolao_xingzong";
+            readonly sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+            readonly sourceUrl: "https://www.qiwentop.com/yizang/shu-shu/zhang-guo-xing-zong/1/";
+        };
+        calibrationStatus: string;
+    };
+    utcMs: number;
+    profile: {
+        profileId: string;
+        zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+        mansionRegistry: {
+            registryId: string;
+            source: string;
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+            boundaries: {
+                code: string;
+                startArcseconds: number;
+            }[];
+        } | null;
+        siderealOffsetDeg: number;
+        siderealOffsetSource: string;
+        nodePolicy: "true_node" | "mean_node";
+        lilithPolicy: "true_apogee" | "mean_apogee";
+        ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+        ziqiEpoch: {
+            source: string;
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            anchorUtcIso: string;
+            anchorLongitudeDeg: number;
+            periodDays: number;
+        } | null;
+        huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+        huayaoSource: string;
+        dignityRules: {
+            source: string;
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            ruleId: string;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+            signIndex: number | null;
+            mansionCode: string | null;
+            fromDegree: number;
+            untilDegree: number;
+        }[];
+        limitSystem: "dongwei" | "zhuluo" | "both";
+        limits: {
+            source: string;
+            dongweiYears: number[];
+            entryAgeYears: number | null;
+            entryAgeModel: {
+                referenceDegree: number;
+                yearsAtReference: number;
+                yearsPerDegree: number;
+            } | null;
+            startRule: "pending_collation" | "explicit_entry_age";
+            yearDays: number;
+            annualTableHorizonYears: number;
+            zhuluoRatesDegPerYear: number[] | null;
+            zhuluoStartsDeg: number[] | null;
+        };
+        motion: {
+            stationaryDegPerDay: number;
+            solarProximityDeg: number;
+            fastRatio: number;
+            nominalDegPerDay: number[];
+        };
+        geometry: {
+            conjunctionOrbDeg: number;
+            oppositionOrbDeg: number;
+            trineOrbDeg: number;
+            sameDegreeOrbDeg: number;
+        };
+        dayAltitudeThresholdDeg: number;
+        transitSearch: {
+            stepDays: number;
+            toleranceSeconds: number;
+        };
+    };
+    stars: ({
+        calibrationStatus: "pending_collation" | "computed";
+        signIndex: number | null;
+        palaceIndex: number | null;
+        branchIndex: number | null;
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        degreeInSignDms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        } | null;
+        motion: {
+            stationary: boolean;
+            hiddenBySun: boolean;
+            retrograde: boolean;
+            fast: boolean;
+            slow: boolean;
+            interpretation: string;
+        } | null;
+        longitudeDeg: number;
+        available: true;
+        speedDegPerDay: number;
+        speedMethod: "centered_0.1_day";
+        frame: "apparent_geocentric_ecliptic_of_date";
+        engine: "astronomy-engine";
+        latitudeDeg: number;
+        distanceAu: number;
+        method?: never;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        element: "fire" | "water" | "wood" | "earth" | "metal";
+    } | {
+        calibrationStatus: "pending_collation" | "computed";
+        signIndex: number | null;
+        palaceIndex: number | null;
+        branchIndex: number | null;
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        degreeInSignDms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        } | null;
+        motion: {
+            stationary: boolean;
+            hiddenBySun: boolean;
+            retrograde: boolean;
+            fast: boolean;
+            slow: boolean;
+            interpretation: string;
+        } | null;
+        available: false;
+        longitudeDeg: null;
+        speedDegPerDay: null;
+        latitudeDeg: null;
+        frame?: never;
+        speedMethod?: never;
+        method?: never;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        element: "fire" | "water" | "wood" | "earth" | "metal";
+    } | {
+        calibrationStatus: "pending_collation" | "computed";
+        signIndex: number | null;
+        palaceIndex: number | null;
+        branchIndex: number | null;
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        degreeInSignDms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        } | null;
+        motion: {
+            stationary: boolean;
+            hiddenBySun: boolean;
+            retrograde: boolean;
+            fast: boolean;
+            slow: boolean;
+            interpretation: string;
+        } | null;
+        available: true;
+        longitudeDeg: number;
+        latitudeDeg: number | null;
+        speedDegPerDay: number;
+        frame: string;
+        speedMethod: string;
+        method: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        element: "fire" | "water" | "wood" | "earth" | "metal";
+    })[];
+    palaces: {
+        code: "life" | "wealth" | "siblings" | "property" | "children" | "servants" | "spouse" | "illness" | "travel" | "career" | "fortune" | "appearance";
+        index: number;
+        signIndex: number;
+        branchIndex: number;
+        ruler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        degreeLord: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+        degreeLongitude: number;
+        occupants: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[];
+    }[];
+    lifeBranch: number;
+    lifeSign: number;
+    lifeLongitudeDeg: number;
+    lifeMansion: {
+        code: string;
+        index: number;
+        lord: destiny_core_primitives.SevenLuminaryType;
+        offsetDeg: number;
+        widthDeg: number;
+        dms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        };
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        registryId: string;
+    } | null;
+    lifeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    degreeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+    bodyPalaceIndex: number | null;
+    bodyBranchIndex: number | null;
+    dayBirth: boolean;
+    sunAltitudeDeg: number;
+    dayAltitudeThresholdDeg: number;
+    huayao: {
+        role: "tianlu" | "tianan" | "tianfu" | "tianhao" | "tianyin" | "tiangui" | "tianxing" | "tianyin_seal" | "tianqiu" | "tianquan";
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        stemIndex: number;
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: string;
+            sectionCode: string;
+            schoolTag: string;
+        };
+    }[];
+    lifeDegreeMethod: string;
+    pendingCollation: string[];
+};
+type QizhengChart = ReturnType<typeof buildQizhengChart>;
+
+/** Labels are non-exclusive: a useful wealth star can also harm the benefactor. */
+declare function classifyQizhengRelation(source: Wuxing, core: Wuxing): {
+    labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+    interaction: destiny_core_primitives.WuxingInteraction;
+    benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+};
+declare function evaluateQizhengRelationships(chart: QizhengChart): {
+    matrix: {
+        labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+        interaction: destiny_core_primitives.WuxingInteraction;
+        benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+        source: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        target: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        anchor: string;
+    }[];
+    geometry: {
+        source: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        target: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        relation: string;
+        separationDeg: number;
+    }[];
+    dignity: {
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        ownPalace: boolean;
+        temple: null;
+        exaltedMansion: boolean | null;
+        sect: boolean | null;
+        additionalStates: "pending_collation";
+        configured: {
+            audit: {
+                ruleId: string;
+                state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+                source: string;
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                matched: boolean | null;
+            }[];
+            states: {
+                state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+                matched: boolean | null;
+            }[];
+        };
+    }[];
+    remainderEncounters: {
+        master: "jupiter" | "mars" | "saturn" | "mercury";
+        remainder: "rahu" | "ketu" | "yuebei" | "ziqi";
+        conjunct: boolean;
+        status: "structural_only";
+        imbalanceVerdict: "pending_collation";
+    }[];
+    pendingCollation: string[];
+};
+type QizhengRelationships = ReturnType<typeof evaluateQizhengRelationships>;
+
+type QizhengPredicate = {
+    readonly kind: 'all';
+    readonly items: readonly QizhengPredicate[];
+} | {
+    readonly kind: 'star_sign';
+    readonly star: QizhengStar;
+    readonly sign: number;
+} | {
+    readonly kind: 'life_sign_in';
+    readonly signs: readonly number[];
+} | {
+    readonly kind: 'flank_life';
+    readonly stars: readonly [QizhengStar, QizhengStar];
+} | {
+    readonly kind: 'same_palace';
+    readonly stars: readonly [QizhengStar, QizhengStar];
+};
+interface QizhengPatternRule {
+    readonly id: string;
+    readonly sourceSection: string;
+    readonly calibrationStatus: 'source_verified' | 'structural_only' | 'pending_collation';
+    readonly predicate: QizhengPredicate | null;
+}
+/** Declarative structural candidates; an absent predicate must never be treated as a match. */
+declare const QIZHENG_PATTERN_REGISTRY: readonly QizhengPatternRule[];
+
+declare function evaluateQizhengPredicate(p: QizhengPredicate, c: QizhengChart): boolean;
+declare function evaluateQizhengPatterns(chart: QizhengChart, registry?: readonly QizhengPatternRule[]): {
+    audit: {
+        ruleId: string;
+        calibrationStatus: "source_verified" | "pending_collation" | "structural_only";
+        matched: boolean | null;
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: string;
+            sectionCode: string;
+            schoolTag: string;
+        };
+        clauseKey: `qizheng:pattern.${string}`;
+    }[];
+    hits: {
+        ruleId: string;
+        calibrationStatus: "source_verified" | "pending_collation" | "structural_only";
+        matched: boolean | null;
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: string;
+            sectionCode: string;
+            schoolTag: string;
+        };
+        clauseKey: `qizheng:pattern.${string}`;
+    }[];
+    boundary: string;
+};
+
+declare function diagnoseQizheng(chart: QizhengChart, relations: QizhengRelationships): {
+    confidence: "heuristic";
+    factors: {
+        palaceRulerPosition: {
+            calibrationStatus: "pending_collation" | "computed";
+            signIndex: number | null;
+            palaceIndex: number | null;
+            branchIndex: number | null;
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            degreeInSignDms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            } | null;
+            motion: {
+                stationary: boolean;
+                hiddenBySun: boolean;
+                retrograde: boolean;
+                fast: boolean;
+                slow: boolean;
+                interpretation: string;
+            } | null;
+            longitudeDeg: number;
+            available: true;
+            speedDegPerDay: number;
+            speedMethod: "centered_0.1_day";
+            frame: "apparent_geocentric_ecliptic_of_date";
+            engine: "astronomy-engine";
+            latitudeDeg: number;
+            distanceAu: number;
+            method?: never;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            element: "fire" | "water" | "wood" | "earth" | "metal";
+        } | {
+            calibrationStatus: "pending_collation" | "computed";
+            signIndex: number | null;
+            palaceIndex: number | null;
+            branchIndex: number | null;
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            degreeInSignDms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            } | null;
+            motion: {
+                stationary: boolean;
+                hiddenBySun: boolean;
+                retrograde: boolean;
+                fast: boolean;
+                slow: boolean;
+                interpretation: string;
+            } | null;
+            available: false;
+            longitudeDeg: null;
+            speedDegPerDay: null;
+            latitudeDeg: null;
+            frame?: never;
+            speedMethod?: never;
+            method?: never;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            element: "fire" | "water" | "wood" | "earth" | "metal";
+        } | {
+            calibrationStatus: "pending_collation" | "computed";
+            signIndex: number | null;
+            palaceIndex: number | null;
+            branchIndex: number | null;
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            degreeInSignDms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            } | null;
+            motion: {
+                stationary: boolean;
+                hiddenBySun: boolean;
+                retrograde: boolean;
+                fast: boolean;
+                slow: boolean;
+                interpretation: string;
+            } | null;
+            available: true;
+            longitudeDeg: number;
+            latitudeDeg: number | null;
+            speedDegPerDay: number;
+            frame: string;
+            speedMethod: string;
+            method: string;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            element: "fire" | "water" | "wood" | "earth" | "metal";
+        };
+        degreeRulerPosition: {
+            calibrationStatus: "pending_collation" | "computed";
+            signIndex: number | null;
+            palaceIndex: number | null;
+            branchIndex: number | null;
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            degreeInSignDms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            } | null;
+            motion: {
+                stationary: boolean;
+                hiddenBySun: boolean;
+                retrograde: boolean;
+                fast: boolean;
+                slow: boolean;
+                interpretation: string;
+            } | null;
+            longitudeDeg: number;
+            available: true;
+            speedDegPerDay: number;
+            speedMethod: "centered_0.1_day";
+            frame: "apparent_geocentric_ecliptic_of_date";
+            engine: "astronomy-engine";
+            latitudeDeg: number;
+            distanceAu: number;
+            method?: never;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            element: "fire" | "water" | "wood" | "earth" | "metal";
+        } | {
+            calibrationStatus: "pending_collation" | "computed";
+            signIndex: number | null;
+            palaceIndex: number | null;
+            branchIndex: number | null;
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            degreeInSignDms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            } | null;
+            motion: {
+                stationary: boolean;
+                hiddenBySun: boolean;
+                retrograde: boolean;
+                fast: boolean;
+                slow: boolean;
+                interpretation: string;
+            } | null;
+            available: false;
+            longitudeDeg: null;
+            speedDegPerDay: null;
+            latitudeDeg: null;
+            frame?: never;
+            speedMethod?: never;
+            method?: never;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            element: "fire" | "water" | "wood" | "earth" | "metal";
+        } | {
+            calibrationStatus: "pending_collation" | "computed";
+            signIndex: number | null;
+            palaceIndex: number | null;
+            branchIndex: number | null;
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            degreeInSignDms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            } | null;
+            motion: {
+                stationary: boolean;
+                hiddenBySun: boolean;
+                retrograde: boolean;
+                fast: boolean;
+                slow: boolean;
+                interpretation: string;
+            } | null;
+            available: true;
+            longitudeDeg: number;
+            latitudeDeg: number | null;
+            speedDegPerDay: number;
+            frame: string;
+            speedMethod: string;
+            method: string;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            element: "fire" | "water" | "wood" | "earth" | "metal";
+        } | null;
+        occupantRelations: {
+            labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+            interaction: destiny_core.WuxingInteraction;
+            benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+            source: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            target: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            anchor: string;
+        }[];
+        dignity: {
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            ownPalace: boolean;
+            temple: null;
+            exaltedMansion: boolean | null;
+            sect: boolean | null;
+            additionalStates: "pending_collation";
+            configured: {
+                audit: {
+                    ruleId: string;
+                    state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+                    source: string;
+                    calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                    matched: boolean | null;
+                }[];
+                states: {
+                    state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+                    matched: boolean | null;
+                }[];
+            };
+        }[];
+        code: "life" | "wealth" | "siblings" | "property" | "children" | "servants" | "spouse" | "illness" | "travel" | "career" | "fortune" | "appearance";
+        index: number;
+        signIndex: number;
+        branchIndex: number;
+        ruler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        degreeLord: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+        degreeLongitude: number;
+        occupants: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[];
+    }[];
+    medicalDisclaimer: string | null;
+    calibrationStatus: "pending_collation" | "structural_only";
+    id: string;
+    palaces: readonly number[];
+    theme: ThemeDomain;
+}[];
+
+interface LimitPeriod {
+    readonly palaceIndex: number;
+    readonly startAge: number;
+    readonly endAge: number;
+    readonly startLongitudeDeg: number;
+    readonly arcDeg: number;
+    readonly startUtcMs: number;
+    readonly endUtcMs: number;
+}
+declare function buildDongweiLimits(chart: QizhengChart): {
+    calibrationStatus: "pending_collation";
+    baseTotalYears: number;
+    configuredYears: number[];
+    entryAgeYears: null;
+    periods: LimitPeriod[];
+    mansionCrossings: ReturnType<typeof crossingTable>;
+} | {
+    calibrationStatus: "custom";
+    baseTotalYears: number;
+    configuredYears: number[];
+    entryAgeYears: number;
+    periods: {
+        palaceIndex: 0 | 11 | 10 | 8 | 7 | 5 | 9 | 6 | 4 | 3 | 2 | 1;
+        startAge: number;
+        endAge: number;
+        startLongitudeDeg: number;
+        arcDeg: number;
+        startUtcMs: number;
+        endUtcMs: number;
+    }[];
+    mansionCrossings: {
+        palaceIndex: number;
+        enterMansion: string;
+        ageYears: number;
+        utcMs: number;
+        gregorianYear: number;
+        calibrationStatus: "custom";
+    }[];
+    ageCalendar: string;
+    totalYears: number;
+    annualPassages: {
+        mansion: {
+            code: string;
+            index: number;
+            lord: destiny_core_primitives.SevenLuminaryType;
+            offsetDeg: number;
+            widthDeg: number;
+            dms: {
+                degrees: number;
+                minutes: number;
+                seconds: number;
+            };
+            calibrationStatus: "source_verified" | "custom" | "pending_collation";
+            registryId: string;
+        } | null;
+        calibrationStatus: "custom";
+        palaceIndex: number;
+        longitudeDeg: number;
+        ageYears: number;
+        utcMs: number;
+        gregorianYear: number;
+    }[];
+};
+declare function crossingTable(chart: QizhengChart, periods: readonly LimitPeriod[]): {
+    palaceIndex: number;
+    enterMansion: string;
+    ageYears: number;
+    utcMs: number;
+    gregorianYear: number;
+    calibrationStatus: "custom";
+}[];
+declare function dongweiPositionAtAge(periods: readonly LimitPeriod[], age: number): {
+    palaceIndex: number;
+    longitudeDeg: number;
+} | null;
+declare function buildQizhengLimits(chart: QizhengChart): {
+    limitSystem: "dongwei" | "zhuluo" | "both";
+    dongwei: {
+        calibrationStatus: "pending_collation";
+        baseTotalYears: number;
+        configuredYears: number[];
+        entryAgeYears: null;
+        periods: LimitPeriod[];
+        mansionCrossings: ReturnType<typeof crossingTable>;
+    } | {
+        calibrationStatus: "custom";
+        baseTotalYears: number;
+        configuredYears: number[];
+        entryAgeYears: number;
+        periods: {
+            palaceIndex: 0 | 11 | 10 | 8 | 7 | 5 | 9 | 6 | 4 | 3 | 2 | 1;
+            startAge: number;
+            endAge: number;
+            startLongitudeDeg: number;
+            arcDeg: number;
+            startUtcMs: number;
+            endUtcMs: number;
+        }[];
+        mansionCrossings: {
+            palaceIndex: number;
+            enterMansion: string;
+            ageYears: number;
+            utcMs: number;
+            gregorianYear: number;
+            calibrationStatus: "custom";
+        }[];
+        ageCalendar: string;
+        totalYears: number;
+        annualPassages: {
+            mansion: {
+                code: string;
+                index: number;
+                lord: destiny_core_primitives.SevenLuminaryType;
+                offsetDeg: number;
+                widthDeg: number;
+                dms: {
+                    degrees: number;
+                    minutes: number;
+                    seconds: number;
+                };
+                calibrationStatus: "source_verified" | "custom" | "pending_collation";
+                registryId: string;
+            } | null;
+            calibrationStatus: "custom";
+            palaceIndex: number;
+            longitudeDeg: number;
+            ageYears: number;
+            utcMs: number;
+            gregorianYear: number;
+        }[];
+    } | null;
+    zhuluo: {
+        calibrationStatus: string;
+        startsDeg: number[] | null;
+        ratesDegPerYear: number[] | null;
+        historicalAttribution: string;
+    } | null;
+};
+declare function zhuluoPositionsAtAge(chart: QizhengChart, age: number): {
+    pathIndex: number;
+    longitudeDeg: number;
+    mansion: {
+        code: string;
+        index: number;
+        lord: destiny_core_primitives.SevenLuminaryType;
+        offsetDeg: number;
+        widthDeg: number;
+        dms: {
+            degrees: number;
+            minutes: number;
+            seconds: number;
+        };
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        registryId: string;
+    } | null;
+    calibrationStatus: "custom";
+}[] | null;
+
+/** Sampling is inspectable and never presented as an exhaustive exact event search. */
+declare function sampleQizhengTransits(chart: QizhengChart, input: QizhengInput, ianaTimeZone: string): {
+    year: number;
+    basis: "jieqi";
+    bounds: {
+        readonly startUtcMs: number;
+        readonly endUtcMs: number;
+    };
+    yearStem: number;
+    taisuiBranch: number;
+    huayao: {
+        role: "tianlu" | "tianan" | "tianfu" | "tianhao" | "tianyin" | "tiangui" | "tianxing" | "tianyin_seal" | "tianqiu" | "tianquan";
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        stemIndex: number;
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: string;
+            sectionCode: string;
+            schoolTag: string;
+        };
+    }[];
+    samples: {
+        utcMs: number;
+        ageYears: number;
+        limit: {
+            palaceIndex: number;
+            longitudeDeg: number;
+        } | null;
+        positions: ({
+            longitudeDeg: number;
+            available: true;
+            speedDegPerDay: number;
+            speedMethod: "centered_0.1_day";
+            frame: "apparent_geocentric_ecliptic_of_date";
+            engine: "astronomy-engine";
+            latitudeDeg: number;
+            distanceAu: number;
+            method?: never;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        } | {
+            available: false;
+            longitudeDeg: null;
+            speedDegPerDay: null;
+            latitudeDeg: null;
+            frame?: never;
+            speedMethod?: never;
+            method?: never;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        } | {
+            available: true;
+            longitudeDeg: number;
+            latitudeDeg: number | null;
+            speedDegPerDay: number;
+            frame: string;
+            speedMethod: string;
+            method: string;
+            star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        })[];
+        contacts: {
+            star: string;
+            kind: string;
+            separationDeg: number;
+            target: string;
+        }[];
+    }[];
+    events: {
+        utcMs: number;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        kind: "natal_degree_contact" | "limit_conjunction" | "limit_opposition";
+        longitudeDeg: number | null;
+        calibrationStatus: string;
+        relation: {
+            labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+            interaction: destiny_core_primitives.WuxingInteraction;
+            benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+            core: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+            degreeRulerAvailable: boolean;
+            source: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        };
+        rootToleranceSeconds: number;
+        searchBoundary: string;
+    }[];
+    searchMethod: string;
+    maximumUnsampledGapDays: number;
+    xiaoxian: {
+        calibrationStatus: "pending_collation";
+    };
+    siderealFramePolicy: string;
+} | null;
+
+declare const qizhengPlugin: MetaphysicsSystemPlugin<QizhengInput, QizhengRuleProfile>;
+/** @deprecated Legacy descriptor name now mounts the real QZ1-QZ4 plugin. */
+declare const qizhengPluginStub: MetaphysicsSystemPlugin<{
+    gender: "male" | "female";
+    transitSamplesPerYear: number;
+    targetTransitYear?: number | undefined;
+}, {
+    profileId: string;
+    zodiacAndMansionBasis: "tropical_yixiang_mansion" | "sidereal_true_mansion" | "ancient_fixed_mansion";
+    mansionRegistry: {
+        registryId: string;
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        coordinateFrame: "tropical_ecliptic_of_date" | "fixed_sidereal";
+        boundaries: {
+            code: string;
+            startArcseconds: number;
+        }[];
+    } | null;
+    siderealOffsetDeg: number;
+    siderealOffsetSource: string;
+    nodePolicy: "true_node" | "mean_node";
+    lilithPolicy: "true_apogee" | "mean_apogee";
+    ziqiEpochPolicy: "guolao_standard_28y" | "custom_epoch";
+    ziqiEpoch: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        anchorUtcIso: string;
+        anchorLongitudeDeg: number;
+        periodDays: number;
+    } | null;
+    huayaoTable: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[][];
+    huayaoSource: string;
+    dignityRules: {
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        ruleId: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        signIndex: number | null;
+        mansionCode: string | null;
+        fromDegree: number;
+        untilDegree: number;
+    }[];
+    limitSystem: "dongwei" | "zhuluo" | "both";
+    limits: {
+        source: string;
+        dongweiYears: number[];
+        entryAgeYears: number | null;
+        entryAgeModel: {
+            referenceDegree: number;
+            yearsAtReference: number;
+            yearsPerDegree: number;
+        } | null;
+        startRule: "pending_collation" | "explicit_entry_age";
+        yearDays: number;
+        annualTableHorizonYears: number;
+        zhuluoRatesDegPerYear: number[] | null;
+        zhuluoStartsDeg: number[] | null;
+    };
+    motion: {
+        stationaryDegPerDay: number;
+        solarProximityDeg: number;
+        fastRatio: number;
+        nominalDegPerDay: number[];
+    };
+    geometry: {
+        conjunctionOrbDeg: number;
+        oppositionOrbDeg: number;
+        trineOrbDeg: number;
+        sameDegreeOrbDeg: number;
+    };
+    dayAltitudeThresholdDeg: number;
+    transitSearch: {
+        stepDays: number;
+        toleranceSeconds: number;
+    };
+}>;
+
+declare function checkQizhengInvariants(graph: DestinyGraph): readonly InvariantViolation[];
+
+declare function createQizhengWorkbench(graph: DestinyGraph): {
+    foundation: Readonly<Record<string, unknown>>;
+    relations: Readonly<Record<string, unknown>>;
+    diagnosisLimits: Readonly<Record<string, unknown>>;
+    evidence: destiny_core.EvidencePack;
+    signature: destiny_core.RagFeatureSignature;
+    verify: (claims: Parameters<typeof verifyAiClaims>[1]) => readonly destiny_core.ClaimVerificationReport[];
+};
+declare function compareQizhengProfiles(params: {
+    readonly time: CanonicalTimeInput;
+    readonly gender: 'male' | 'female';
+    readonly left: QizhengRuleProfile;
+    readonly right: QizhengRuleProfile;
+}): {
+    leftGraph: DestinyGraph;
+    rightGraph: DestinyGraph;
+    diff: destiny_core.GraphDiff;
+};
+declare function synthesizeQizhengEvidence(qizheng: readonly LifeDomainEvidence[], other: readonly LifeDomainEvidence[]): {
+    evidence: LifeDomainEvidence[];
+    relations: destiny_core.SynthesisRelation[];
+    boundaryWarning: destiny_core.SpringLichunDiscrepancyWindow | null;
+};
+declare function qizhengNeutralEvidence(graph: DestinyGraph): LifeDomainEvidence[];
+declare function compareQizhengCharts(left: QizhengChart, right: QizhengChart): {
+    leftLifeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    rightLifeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    leftDegreeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+    rightDegreeRuler: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi" | null;
+    rulerRelations: {
+        labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+        interaction: destiny_core.WuxingInteraction;
+        benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+        direction: string;
+    }[];
+    degreeRulerRelations: {
+        labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+        interaction: destiny_core.WuxingInteraction;
+        benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+        source: string;
+        target: string;
+    }[];
+    interactionPolicy: string;
+    contacts: {
+        left: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        right: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        separationDeg: number;
+        kind: string;
+        leftMansion: string | null;
+        rightMansion: string | null;
+    }[];
+};
+
+/** Guolao Xingzong, book 2: year-stem lookup tables (Jia..Gui). */
+declare const STEM_STAR_SPIRITS: Readonly<Record<string, readonly QizhengStar[]>>;
+declare const STEM_BRANCH_SPIRITS: Readonly<Record<string, readonly number[]>>;
+/** Offsets counted in increasing earthly-branch order from annual Tai Sui. */
+declare const JIAQIAN_OFFSETS: Readonly<Record<string, number>>;
+declare const YEAR_BRANCH_SPIRITS: Readonly<Record<string, readonly number[]>>;
+declare const SPIRIT_RULE_SOURCE: {
+    readonly canonSourceId: "guolao_xingzong";
+    readonly sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+    readonly sourceUrl: "https://www.qiwentop.com/yizang/shu-shu/zhang-guo-xing-zong/1/";
+};
+
+/** Intentionally no guessed boundary degrees or standard Ziqi anchor. */
+declare const QIZHENG_CALIBRATION_REGISTRY: readonly [{
+    readonly id: "tropical_yixiang_mansion";
+    readonly calibrationStatus: "pending_collation";
+    readonly data: null;
+    readonly source: "Qinding Yixiang Kaocheng; distance-star selection, epoch and ecliptic projection require collation";
+}, {
+    readonly id: "sidereal_true_mansion";
+    readonly calibrationStatus: "pending_collation";
+    readonly data: null;
+    readonly source: "Caller-supplied audited J2000 distance-star catalog and explicit sidereal offset";
+}, {
+    readonly id: "ancient_fixed_mansion";
+    readonly calibrationStatus: "pending_collation";
+    readonly data: null;
+    readonly source: "Guolao Xingzong ancient mansion degree table; historical degree scale must be established";
+}, {
+    readonly id: "guolao_standard_28y";
+    readonly calibrationStatus: "pending_collation";
+    readonly data: null;
+    readonly source: "28-year linear period supported; historical anchor is not established";
+}, {
+    readonly id: "dongwei_entry_age";
+    readonly calibrationStatus: "pending_collation";
+    readonly data: null;
+    readonly source: "15/10/11/15/8/7/11/4.5/4.5/4.5/5/5 song confirmed; starting-age variants uncollated";
+}, {
+    readonly id: "zhuluo_three_limits";
+    readonly calibrationStatus: "pending_collation";
+    readonly data: null;
+    readonly source: "Three explicit starting longitudes/rates supported as custom engine, historical variants uncollated";
+}];
+
+declare function arrangeQizhengSpirits(chart: QizhengFoundation, time: CanonicalTimeContext): {
+    branchSpirits: {
+        palaceIndex: number;
+        occupantStars: ("sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi")[];
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: "guolao_xingzong";
+            sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+            schoolTag: string;
+        };
+        code: string;
+        branchIndex: number;
+    }[];
+    starSpirits: {
+        ruleRef: {
+            ruleId: string;
+            canonSourceId: "guolao_xingzong";
+            sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+            schoolTag: string;
+        };
+        code: string;
+        star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    }[];
+    pendingCollation: string[];
+    source: {
+        readonly canonSourceId: "guolao_xingzong";
+        readonly sectionCode: "book2.tiangan_dizhi_jixiong_xingli";
+        readonly sourceUrl: "https://www.qiwentop.com/yizang/shu-shu/zhang-guo-xing-zong/1/";
+    };
+    calibrationStatus: string;
+};
+
+/** Bracketed roots on a circular coordinate; a discontinuity at the opposite point is rejected. */
+declare function searchAngularContacts(params: {
+    readonly startUtcMs: number;
+    readonly endUtcMs: number;
+    readonly stepDays: number;
+    readonly toleranceSeconds: number;
+    readonly residual: (utcMs: number) => number | null;
+}): number[];
+
+declare function searchQizhengYearEvents(chart: QizhengChart, bounds: {
+    startUtcMs: number;
+    endUtcMs: number;
+}): {
+    utcMs: number;
+    star: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    kind: "natal_degree_contact" | "limit_conjunction" | "limit_opposition";
+    longitudeDeg: number | null;
+    calibrationStatus: string;
+    relation: {
+        labels: ("nan" | "en" | "yong" | "chou" | "idle")[];
+        interaction: destiny_core.WuxingInteraction;
+        benefactor: "fire" | "water" | "wood" | "earth" | "metal" | undefined;
+        core: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+        degreeRulerAvailable: boolean;
+        source: "sun" | "moon" | "jupiter" | "mars" | "saturn" | "venus" | "mercury" | "rahu" | "ketu" | "yuebei" | "ziqi";
+    };
+    rootToleranceSeconds: number;
+    searchBoundary: string;
+}[];
+
+type DignityRule = QizhengRuleProfile['dignityRules'][number];
+type StarPosition = QizhengChart['stars'][number];
+declare function evaluateDignityRule(rule: DignityRule, star: StarPosition): boolean | null;
+declare function evaluateConfiguredDignities(chart: QizhengChart, star: StarPosition): {
+    audit: {
+        ruleId: string;
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        source: string;
+        calibrationStatus: "source_verified" | "custom" | "pending_collation";
+        matched: boolean | null;
+    }[];
+    states: {
+        state: "shengdian" | "rumiao" | "wang" | "xi" | "le" | "xian";
+        matched: boolean | null;
+    }[];
+};
+
+export { DEFAULT_QIZHENG_PROFILE, DONGWEI_PALACE_ORDER, DONGWEI_YEARS, type DistanceStarJ2000, GUOLAO_HUAYAO_TABLE, HUAYAO_LU_SEQUENCE, HUAYAO_ROLES, type HuayaoRole, JIAQIAN_OFFSETS, type LimitPeriod, MansionBoundarySchema, type MansionRegistry, MansionRegistrySchema, PALACES, PALACE_RULERS, QIZHENG_CALIBRATION_REGISTRY, QIZHENG_PATTERN_REGISTRY, QIZHENG_STARS, type QizhengChart, QizhengDignityRuleSchema, type QizhengFoundation, type QizhengInput, QizhengInputSchema, type QizhengRuleProfile as QizhengOptions, QizhengRuleProfileSchema as QizhengOptionsSchema, type QizhengPatternRule, type QizhengPredicate, type QizhengRelationships, type QizhengRuleProfile, QizhengRuleProfileSchema, type QizhengStar, REMAINDER_MASTERS, SPIRIT_RULE_SOURCE, STAR_ELEMENTS, STEM_BRANCH_SPIRITS, STEM_STAR_SPIRITS, YEAR_BRANCH_SPIRITS, ZiqiEpochSchema, arrangeHuayao, arrangeQizhengSpirits, buildDongweiLimits, buildQizhengChart, buildQizhengLimits, checkQizhengInvariants, classifyMotion, classifyQizhengRelation, compareQizhengCharts, compareQizhengProfiles, computeZiqiLongitude, createQizhengWorkbench, degreesToDms, diagnoseQizheng, dongweiPositionAtAge, evaluateConfiguredDignities, evaluateDignityRule, evaluateQizhengPatterns, evaluateQizhengPredicate, evaluateQizhengRelationships, locateMansion, lunarMeanPoints, lunarOsculatingPoints, mansionRegistryFromJ2000, qizhengLongitude, qizhengNeutralEvidence, qizhengPlugin, qizhengPluginStub, qizhengPosition, sampleQizhengTransits, searchAngularContacts, searchQizhengYearEvents, synthesizeQizhengEvidence, zhuluoPositionsAtAge };
 
 ```
-## @destiny-core/plugin-taiyi @ 0.1.0
+## @destiny-core/plugin-taiyi @ 0.3.0
 
 | Import | Declaration entry |
 |---|---|
@@ -4382,31 +7209,1995 @@ export { type QizhengInput, QizhengInputSchema, type QizhengOptions, QizhengOpti
 
 ```typescript
 import { z } from 'zod';
+import * as destiny_core_primitives from 'destiny-core/primitives';
+import * as destiny_core_kernel from 'destiny-core/kernel';
+import { CanonicalTimeContext, CanonicalTimeInput } from 'destiny-core/kernel';
+import * as destiny_core from 'destiny-core';
+import { verifyAiClaims } from 'destiny-core';
+import { DestinyGraph, InvariantViolation } from 'destiny-core/graph';
 import { MetaphysicsSystemPlugin } from 'destiny-core/plugin';
 
-declare const TaiyiInputSchema: z.ZodObject<{
-    accumulationScale: z.ZodDefault<z.ZodEnum<["year", "month", "day", "hour"]>>;
-    enableRendaoNatal: z.ZodDefault<z.ZodBoolean>;
-}, "strip", z.ZodTypeAny, {
-    accumulationScale: "year" | "month" | "day" | "hour";
-    enableRendaoNatal: boolean;
+declare const TaiyiRuleProfileSchema: z.ZodEffects<z.ZodObject<{
+    epochSystem: z.ZodDefault<z.ZodEnum<["tongzong_baojian", "jinjing_shijing", "custom_epoch"]>>;
+    calcMode: z.ZodDefault<z.ZodEnum<["year", "month", "day", "hour", "life_chart"]>>;
+    customEpochOffset: z.ZodOptional<z.ZodNumber>;
+    jinjingEpochBasis: z.ZodDefault<z.ZodEnum<["requested_constant", "siku_724_anchor"]>>;
+    dayEpochOffset: z.ZodDefault<z.ZodNumber>;
+    middlePalacePolicy: z.ZodDefault<z.ZodEnum<["skip_five", "include_five"]>>;
+    dunPolicy: z.ZodDefault<z.ZodLiteral<"winter_summer_solstice">>;
+    yearBoundary: z.ZodDefault<z.ZodEnum<["lichun", "civil_january"]>>;
+    countDirection: z.ZodDefault<z.ZodEnum<["classical_clockwise", "follow_dun"]>>;
+    longCountThreshold: z.ZodDefault<z.ZodUnion<[z.ZodLiteral<16>, z.ZodLiteral<11>]>>;
+    geometrySchool: z.ZodDefault<z.ZodEnum<["jinjing_v3", "rendao_698"]>>;
+    feifuSchool: z.ZodDefault<z.ZodLiteral<"rendao_697_daily_snapshot">>;
+    hourDoorCounterBasis: z.ZodDefault<z.ZodLiteral<"l0_accumulated_hours">>;
+    rendaoEpoch: z.ZodDefault<z.ZodObject<{
+        anchorYear: z.ZodDefault<z.ZodNumber>;
+        ancestorFen: z.ZodDefault<z.ZodNumber>;
+        annualFen: z.ZodDefault<z.ZodNumber>;
+    }, "strict", z.ZodTypeAny, {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    }, {
+        anchorYear?: number | undefined;
+        ancestorFen?: number | undefined;
+        annualFen?: number | undefined;
+    }>>;
+}, "strict", z.ZodTypeAny, {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
 }, {
+    epochSystem?: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch" | undefined;
+    calcMode?: "year" | "month" | "day" | "hour" | "life_chart" | undefined;
+    customEpochOffset?: number | undefined;
+    jinjingEpochBasis?: "requested_constant" | "siku_724_anchor" | undefined;
+    dayEpochOffset?: number | undefined;
+    middlePalacePolicy?: "skip_five" | "include_five" | undefined;
+    dunPolicy?: "winter_summer_solstice" | undefined;
+    yearBoundary?: "lichun" | "civil_january" | undefined;
+    countDirection?: "classical_clockwise" | "follow_dun" | undefined;
+    longCountThreshold?: 16 | 11 | undefined;
+    geometrySchool?: "jinjing_v3" | "rendao_698" | undefined;
+    feifuSchool?: "rendao_697_daily_snapshot" | undefined;
+    hourDoorCounterBasis?: "l0_accumulated_hours" | undefined;
+    rendaoEpoch?: {
+        anchorYear?: number | undefined;
+        ancestorFen?: number | undefined;
+        annualFen?: number | undefined;
+    } | undefined;
+}>, {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
+}, {
+    epochSystem?: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch" | undefined;
+    calcMode?: "year" | "month" | "day" | "hour" | "life_chart" | undefined;
+    customEpochOffset?: number | undefined;
+    jinjingEpochBasis?: "requested_constant" | "siku_724_anchor" | undefined;
+    dayEpochOffset?: number | undefined;
+    middlePalacePolicy?: "skip_five" | "include_five" | undefined;
+    dunPolicy?: "winter_summer_solstice" | undefined;
+    yearBoundary?: "lichun" | "civil_january" | undefined;
+    countDirection?: "classical_clockwise" | "follow_dun" | undefined;
+    longCountThreshold?: 16 | 11 | undefined;
+    geometrySchool?: "jinjing_v3" | "rendao_698" | undefined;
+    feifuSchool?: "rendao_697_daily_snapshot" | undefined;
+    hourDoorCounterBasis?: "l0_accumulated_hours" | undefined;
+    rendaoEpoch?: {
+        anchorYear?: number | undefined;
+        ancestorFen?: number | undefined;
+        annualFen?: number | undefined;
+    } | undefined;
+}>;
+type TaiyiRuleProfile = z.infer<typeof TaiyiRuleProfileSchema>;
+declare const DEFAULT_TAIYI_PROFILE: {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
+};
+declare const TaiyiInputSchema: z.ZodObject<{
+    gender: z.ZodOptional<z.ZodEnum<["male", "female"]>>;
+    accumulationScale: z.ZodOptional<z.ZodEnum<["year", "month", "day", "hour"]>>;
+    enableRendaoNatal: z.ZodOptional<z.ZodBoolean>;
+}, "strict", z.ZodTypeAny, {
+    gender?: "male" | "female" | undefined;
+    accumulationScale?: "year" | "month" | "day" | "hour" | undefined;
+    enableRendaoNatal?: boolean | undefined;
+}, {
+    gender?: "male" | "female" | undefined;
     accumulationScale?: "year" | "month" | "day" | "hour" | undefined;
     enableRendaoNatal?: boolean | undefined;
 }>;
-declare const TaiyiOptionsSchema: z.ZodObject<{
-    epochConstantSchool: z.ZodDefault<z.ZodEnum<["tongzong_baojian", "jinjing_shijing"]>>;
-}, "strip", z.ZodTypeAny, {
-    epochConstantSchool: "tongzong_baojian" | "jinjing_shijing";
-}, {
-    epochConstantSchool?: "tongzong_baojian" | "jinjing_shijing" | undefined;
-}>;
 type TaiyiInput = z.infer<typeof TaiyiInputSchema>;
-type TaiyiOptions = z.infer<typeof TaiyiOptionsSchema>;
-/** Phase 5C plugin descriptor stub conforming to MetaphysicsSystemPlugin protocol */
-declare const taiyiPluginStub: MetaphysicsSystemPlugin<TaiyiInput, TaiyiOptions>;
+declare const TaiyiOptionsSchema: z.ZodEffects<z.ZodObject<{
+    epochSystem: z.ZodDefault<z.ZodEnum<["tongzong_baojian", "jinjing_shijing", "custom_epoch"]>>;
+    calcMode: z.ZodDefault<z.ZodEnum<["year", "month", "day", "hour", "life_chart"]>>;
+    customEpochOffset: z.ZodOptional<z.ZodNumber>;
+    jinjingEpochBasis: z.ZodDefault<z.ZodEnum<["requested_constant", "siku_724_anchor"]>>;
+    dayEpochOffset: z.ZodDefault<z.ZodNumber>;
+    middlePalacePolicy: z.ZodDefault<z.ZodEnum<["skip_five", "include_five"]>>;
+    dunPolicy: z.ZodDefault<z.ZodLiteral<"winter_summer_solstice">>;
+    yearBoundary: z.ZodDefault<z.ZodEnum<["lichun", "civil_january"]>>;
+    countDirection: z.ZodDefault<z.ZodEnum<["classical_clockwise", "follow_dun"]>>;
+    longCountThreshold: z.ZodDefault<z.ZodUnion<[z.ZodLiteral<16>, z.ZodLiteral<11>]>>;
+    geometrySchool: z.ZodDefault<z.ZodEnum<["jinjing_v3", "rendao_698"]>>;
+    feifuSchool: z.ZodDefault<z.ZodLiteral<"rendao_697_daily_snapshot">>;
+    hourDoorCounterBasis: z.ZodDefault<z.ZodLiteral<"l0_accumulated_hours">>;
+    rendaoEpoch: z.ZodDefault<z.ZodObject<{
+        anchorYear: z.ZodDefault<z.ZodNumber>;
+        ancestorFen: z.ZodDefault<z.ZodNumber>;
+        annualFen: z.ZodDefault<z.ZodNumber>;
+    }, "strict", z.ZodTypeAny, {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    }, {
+        anchorYear?: number | undefined;
+        ancestorFen?: number | undefined;
+        annualFen?: number | undefined;
+    }>>;
+}, "strict", z.ZodTypeAny, {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
+}, {
+    epochSystem?: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch" | undefined;
+    calcMode?: "year" | "month" | "day" | "hour" | "life_chart" | undefined;
+    customEpochOffset?: number | undefined;
+    jinjingEpochBasis?: "requested_constant" | "siku_724_anchor" | undefined;
+    dayEpochOffset?: number | undefined;
+    middlePalacePolicy?: "skip_five" | "include_five" | undefined;
+    dunPolicy?: "winter_summer_solstice" | undefined;
+    yearBoundary?: "lichun" | "civil_january" | undefined;
+    countDirection?: "classical_clockwise" | "follow_dun" | undefined;
+    longCountThreshold?: 16 | 11 | undefined;
+    geometrySchool?: "jinjing_v3" | "rendao_698" | undefined;
+    feifuSchool?: "rendao_697_daily_snapshot" | undefined;
+    hourDoorCounterBasis?: "l0_accumulated_hours" | undefined;
+    rendaoEpoch?: {
+        anchorYear?: number | undefined;
+        ancestorFen?: number | undefined;
+        annualFen?: number | undefined;
+    } | undefined;
+}>, {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
+}, {
+    epochSystem?: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch" | undefined;
+    calcMode?: "year" | "month" | "day" | "hour" | "life_chart" | undefined;
+    customEpochOffset?: number | undefined;
+    jinjingEpochBasis?: "requested_constant" | "siku_724_anchor" | undefined;
+    dayEpochOffset?: number | undefined;
+    middlePalacePolicy?: "skip_five" | "include_five" | undefined;
+    dunPolicy?: "winter_summer_solstice" | undefined;
+    yearBoundary?: "lichun" | "civil_january" | undefined;
+    countDirection?: "classical_clockwise" | "follow_dun" | undefined;
+    longCountThreshold?: 16 | 11 | undefined;
+    geometrySchool?: "jinjing_v3" | "rendao_698" | undefined;
+    feifuSchool?: "rendao_697_daily_snapshot" | undefined;
+    hourDoorCounterBasis?: "l0_accumulated_hours" | undefined;
+    rendaoEpoch?: {
+        anchorYear?: number | undefined;
+        ancestorFen?: number | undefined;
+        annualFen?: number | undefined;
+    } | undefined;
+}>;
+type TaiyiOptions = TaiyiRuleProfile;
 
-export { type TaiyiInput, TaiyiInputSchema, type TaiyiOptions, TaiyiOptionsSchema, taiyiPluginStub };
+type TaiyiDun = 'yang' | 'yin';
+declare function taiyiPalaceRingIndex(palace: number): number;
+declare function taiyiSlotPalace(ringIndex: number): number | null;
+/** Retains L1 coordinates; corrects school-specific deity labels locally, without mutating L1. */
+declare function buildTaiyiTopology(): {
+    l1DeityCode: string;
+    deityCode: "dizhu" | "yangde" | "hede" | "lvshen" | "gaocong" | "taiyang" | "taijiong" | "dashen" | "dawei" | "tiandao" | "dawu" | "wude" | "taicu" | "yinzhu" | "yinde" | "dayi";
+    palace: number | null;
+    sectorPalace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+    schematicAngleDeg: number;
+    coordinateFrame: string;
+    interstitial: boolean;
+    ringIndex: number;
+    slotCode: destiny_core_primitives.SixteenRingSlotCode;
+    isCornerTrigram: boolean;
+}[];
+declare function buildTaiyiLayout(bureau: number, dun: TaiyiDun, middlePalacePolicy?: 'skip_five' | 'include_five', activeBranch?: number): {
+    bureau: number;
+    dun: TaiyiDun;
+    taiyiPalace: number;
+    wenchang: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 12 | 13 | 14 | 15 | 10;
+    shiji: number;
+    dingmu: number;
+    activeBranch: number;
+    jishen: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+    heshi: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+    jishenBranch: number;
+    heshiBranch: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    treatment: string;
+};
+type TaiyiLayout = ReturnType<typeof buildTaiyiLayout>;
+
+declare function taiyiGeneralPalace(total: number): number;
+declare function classifyTaiyiCount(total: number, threshold?: 11 | 16): {
+    length: string;
+    threshold: 16 | 11;
+    parity: string;
+    noHeaven: boolean;
+    noEarth: boolean;
+    noHuman: boolean;
+    singleYang: boolean;
+    singleYin: boolean;
+    solitaryYang: boolean;
+    solitaryYin: boolean;
+    harmonyGrade: string | null;
+    compoundClass: string | null;
+};
+/** Count all eight numbered stations, excluding Taiyi; interstitial origin contributes one. */
+declare function computeTaiyiCount(start: number, palace: number, direction?: 1 | -1, threshold?: 11 | 16): {
+    start: number;
+    target: number;
+    direction: 1 | -1;
+    total: number;
+    ledger: {
+        ringIndex: number;
+        contribution: number;
+        runningTotal: number;
+        rule: string;
+    }[];
+    general: number;
+    deputy: number;
+    modulusLedger: {
+        totalMod10: number;
+        totalMod9: number;
+        deputyProduct: number;
+    };
+    classification: {
+        length: string;
+        threshold: 16 | 11;
+        parity: string;
+        noHeaven: boolean;
+        noEarth: boolean;
+        noHuman: boolean;
+        singleYang: boolean;
+        singleYin: boolean;
+        solitaryYang: boolean;
+        solitaryYin: boolean;
+        harmonyGrade: string | null;
+        compoundClass: string | null;
+    };
+    palaceHarmony: {
+        sourceSection: string;
+        eyePositionPolarity: string;
+        eyeCountRelation: string;
+        taiyiPositionPolarity: string;
+        taiyiCountRelation: string;
+    };
+};
+declare function classifyTaiyiPalaceHarmony(startRing: number, palace: number, total: number): {
+    sourceSection: string;
+    eyePositionPolarity: string;
+    eyeCountRelation: string;
+    taiyiPositionPolarity: string;
+    taiyiCountRelation: string;
+};
+declare function computeTaiyiThreeCounts(layout: TaiyiLayout, profile: TaiyiRuleProfile): {
+    readonly host: null;
+    readonly guest: null;
+    readonly fixed: null;
+    readonly status: "central_variant_count_undefined";
+} | {
+    readonly host: {
+        start: number;
+        target: number;
+        direction: 1 | -1;
+        total: number;
+        ledger: {
+            ringIndex: number;
+            contribution: number;
+            runningTotal: number;
+            rule: string;
+        }[];
+        general: number;
+        deputy: number;
+        modulusLedger: {
+            totalMod10: number;
+            totalMod9: number;
+            deputyProduct: number;
+        };
+        classification: {
+            length: string;
+            threshold: 16 | 11;
+            parity: string;
+            noHeaven: boolean;
+            noEarth: boolean;
+            noHuman: boolean;
+            singleYang: boolean;
+            singleYin: boolean;
+            solitaryYang: boolean;
+            solitaryYin: boolean;
+            harmonyGrade: string | null;
+            compoundClass: string | null;
+        };
+        palaceHarmony: {
+            sourceSection: string;
+            eyePositionPolarity: string;
+            eyeCountRelation: string;
+            taiyiPositionPolarity: string;
+            taiyiCountRelation: string;
+        };
+    };
+    readonly guest: {
+        start: number;
+        target: number;
+        direction: 1 | -1;
+        total: number;
+        ledger: {
+            ringIndex: number;
+            contribution: number;
+            runningTotal: number;
+            rule: string;
+        }[];
+        general: number;
+        deputy: number;
+        modulusLedger: {
+            totalMod10: number;
+            totalMod9: number;
+            deputyProduct: number;
+        };
+        classification: {
+            length: string;
+            threshold: 16 | 11;
+            parity: string;
+            noHeaven: boolean;
+            noEarth: boolean;
+            noHuman: boolean;
+            singleYang: boolean;
+            singleYin: boolean;
+            solitaryYang: boolean;
+            solitaryYin: boolean;
+            harmonyGrade: string | null;
+            compoundClass: string | null;
+        };
+        palaceHarmony: {
+            sourceSection: string;
+            eyePositionPolarity: string;
+            eyeCountRelation: string;
+            taiyiPositionPolarity: string;
+            taiyiCountRelation: string;
+        };
+    };
+    readonly fixed: {
+        start: number;
+        target: number;
+        direction: 1 | -1;
+        total: number;
+        ledger: {
+            ringIndex: number;
+            contribution: number;
+            runningTotal: number;
+            rule: string;
+        }[];
+        general: number;
+        deputy: number;
+        modulusLedger: {
+            totalMod10: number;
+            totalMod9: number;
+            deputyProduct: number;
+        };
+        classification: {
+            length: string;
+            threshold: 16 | 11;
+            parity: string;
+            noHeaven: boolean;
+            noEarth: boolean;
+            noHuman: boolean;
+            singleYang: boolean;
+            singleYin: boolean;
+            solitaryYang: boolean;
+            solitaryYin: boolean;
+            harmonyGrade: string | null;
+            compoundClass: string | null;
+        };
+        palaceHarmony: {
+            sourceSection: string;
+            eyePositionPolarity: string;
+            eyeCountRelation: string;
+            taiyiPositionPolarity: string;
+            taiyiCountRelation: string;
+        };
+    };
+    readonly status: "computed";
+};
+type TaiyiThreeCounts = ReturnType<typeof computeTaiyiThreeCounts>;
+
+declare function resolveTaiyiDun(utcMs: number): {
+    dun: "yang";
+    previousBoundaryUtcMs: number;
+    nextBoundaryUtcMs: number;
+} | {
+    dun: "yin";
+    previousBoundaryUtcMs: number;
+    nextBoundaryUtcMs: number;
+};
+declare function accumulateTaiyi(time: CanonicalTimeContext, profile: TaiyiRuleProfile): {
+    ceYear: number;
+    epoch: {
+        readonly ceYearOffset: 10153917;
+        readonly source: "Tongzong tradition: CE 1624 accumulated 10155541; anchor offset = 10155541 - 1624";
+        readonly status: "transcription_reference";
+    } | {
+        readonly ceYearOffset: 10153917;
+        readonly source: "Requested 10153917 offset; differs from Siku v1 CE 724 accumulated 1937281 (offset 1936557)";
+        readonly status: "requested_variant_pending_collation";
+    } | {
+        ceYearOffset: number | undefined;
+        source: string;
+        status: string;
+    };
+    years: number;
+    months: number;
+    days: number;
+    hours: number | null;
+    selected: number | null;
+    bureau: number | null;
+    ji: number | null;
+    yearInJi: number | null;
+    yuan: number | null;
+    activeBranch: number;
+    dayAnchorStatus: string;
+    ledger: ({
+        formula: string;
+        operands: (number | null)[];
+        result: number | null;
+    } | {
+        formula: string;
+        operands: ("year" | "month" | "day" | "hour" | "life_chart")[];
+        result: number | null;
+    })[];
+};
+
+/** Independent auxiliary epoch, Jinjing v5: CE 724 = 285011, not the main annual accumulator. */
+declare function buildTaiyiAuxiliaries(ceYear: number, rendaoHeavenCount?: number): {
+    school: string;
+    junji: {
+        branch: number;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    chenji: {
+        branch: number;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    minji: {
+        branch: number;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    sishen: {
+        station: string;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    tianyi: {
+        station: string;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    diyi: {
+        status: string;
+        station: string;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    zhifu: {
+        station: string;
+        yearInStation: number;
+        formula: string;
+        accumulation: number;
+    };
+    feifu: {
+        counterBasis: string;
+        branch: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+        residue: number;
+        yearInStation: number;
+        sourceSection: string;
+        formula: string;
+    } | null;
+    feifuStatus: string;
+};
+/** Jinjing v1 annual duty-door rule; hourly entry-door absolute anchor is not substituted. */
+declare function buildTaiyiAnnualDoors(ceYear: number, taiyiPalace: number): {
+    scope: string;
+    duty: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+    formula: string;
+    placements: {
+        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+    }[];
+} | null;
+
+declare function arrangeTaiyiDoorPlate(anchor: number, duty: string): {
+    anchor: number;
+    available: boolean;
+    reason: string;
+    placements: never[];
+} | {
+    anchor: number;
+    available: boolean;
+    reason: null;
+    placements: {
+        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+    }[];
+};
+declare function arrangeTaiyiDoorPlates(anchor: number, duty: string, counts: TaiyiThreeCounts): {
+    taiyi: {
+        anchor: number;
+        available: boolean;
+        reason: string;
+        placements: never[];
+    } | {
+        anchor: number;
+        available: boolean;
+        reason: null;
+        placements: {
+            palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+            door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+        }[];
+    };
+    host: {
+        anchor: number;
+        available: boolean;
+        reason: string;
+        placements: never[];
+    } | {
+        anchor: number;
+        available: boolean;
+        reason: null;
+        placements: {
+            palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+            door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+        }[];
+    } | null;
+    guest: {
+        anchor: number;
+        available: boolean;
+        reason: string;
+        placements: never[];
+    } | {
+        anchor: number;
+        available: boolean;
+        reason: null;
+        placements: {
+            palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+            door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+        }[];
+    } | null;
+    fixed: {
+        anchor: number;
+        available: boolean;
+        reason: string;
+        placements: never[];
+    } | {
+        anchor: number;
+        available: boolean;
+        reason: null;
+        placements: {
+            palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+            door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+        }[];
+    } | null;
+};
+/** Jinjing v1 120-hour / four-duty-door rule, explicitly using L0 accumulated hours as modern 時實. */
+declare function buildTaiyiHourlyDoors(hours: number, dun: TaiyiDun, anchor: number, counts: TaiyiThreeCounts): {
+    scope: string;
+    sourceSection: string;
+    counterBasis: string;
+    sourceCalibration: string;
+    residue: number;
+    duty: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+    hoursInDuty: number;
+    formula: string;
+    plates: {
+        taiyi: {
+            anchor: number;
+            available: boolean;
+            reason: string;
+            placements: never[];
+        } | {
+            anchor: number;
+            available: boolean;
+            reason: null;
+            placements: {
+                palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            }[];
+        };
+        host: {
+            anchor: number;
+            available: boolean;
+            reason: string;
+            placements: never[];
+        } | {
+            anchor: number;
+            available: boolean;
+            reason: null;
+            placements: {
+                palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            }[];
+        } | null;
+        guest: {
+            anchor: number;
+            available: boolean;
+            reason: string;
+            placements: never[];
+        } | {
+            anchor: number;
+            available: boolean;
+            reason: null;
+            placements: {
+                palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            }[];
+        } | null;
+        fixed: {
+            anchor: number;
+            available: boolean;
+            reason: string;
+            placements: never[];
+        } | {
+            anchor: number;
+            available: boolean;
+            reason: null;
+            placements: {
+                palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            }[];
+        } | null;
+    };
+};
+
+declare const DEFAULT_RENDAO_EPOCH: {
+    readonly anchorYear: 1684;
+    readonly ancestorFen: 133235450;
+    readonly annualFen: 3652425;
+};
+
+interface RendaoEpoch {
+    readonly anchorYear: number;
+    readonly ancestorFen: number;
+    readonly annualFen: number;
+}
+/** Arts 697/698 literal old-calendar numerator, using 24 Fen-units to preserve every fraction. */
+declare function accumulateRendao(year: number, termOrdinal: number, elapsedCalendarDays: number, epoch?: RendaoEpoch): {
+    sourceSection: string;
+    heavenCount: number;
+    earthCount: number;
+    humanCount: number;
+    fractionalDayNumerator: string;
+    sourceDisagreement: string;
+    ledger: {
+        ancestorFen: string;
+        yearFen: string;
+        termNumerator: string;
+        elapsedDayFen: string;
+        totalNumerator: string;
+        denominator: string;
+        wholeDays: string;
+    };
+    calendarPolicy: string;
+};
+declare function accumulateRendaoTime(time: CanonicalTimeContext, epoch?: RendaoEpoch): {
+    termCode: destiny_core_kernel.SolarTermCode;
+    termStartUtcMs: number;
+    elapsedCalendarDays: number;
+    epoch: RendaoEpoch;
+    sourceSection: string;
+    heavenCount: number;
+    earthCount: number;
+    humanCount: number;
+    fractionalDayNumerator: string;
+    sourceDisagreement: string;
+    ledger: {
+        ancestorFen: string;
+        yearFen: string;
+        termNumerator: string;
+        elapsedDayFen: string;
+        totalNumerator: string;
+        denominator: string;
+        wholeDays: string;
+    };
+    calendarPolicy: string;
+};
+
+/** Jicheng Arts v698: twelve human palaces bearing sixteen spirits, not sixteen human palaces. */
+declare function buildTaiyiLifeStructure(pillars: {
+    readonly yearBranch: number;
+    readonly monthBranch: number;
+    readonly dayBranch: number;
+    readonly dayStem: number;
+    readonly hourBranch: number;
+}, gender: 'male' | 'female'): {
+    source: string;
+    status: string;
+    lifeBranch: number;
+    bodyBranch: number;
+    direction: number;
+    skyAtGround: number[];
+    humanPalaces: {
+        role: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents";
+        branch: number;
+    }[];
+    yangjiu: {
+        branch: number;
+        firstNominalAge: number;
+        lastNominalAge: number;
+        agePolicy: string;
+    }[];
+    observabilityLimitations: string[];
+    formulaLedger: string[];
+};
+declare function buildTaiyiLifeChart(time: CanonicalTimeContext, gender: 'male' | 'female', epoch: RendaoEpoch): {
+    status: string;
+    accumulation: {
+        termCode: destiny_core_kernel.SolarTermCode;
+        termStartUtcMs: number;
+        elapsedCalendarDays: number;
+        epoch: RendaoEpoch;
+        sourceSection: string;
+        heavenCount: number;
+        earthCount: number;
+        humanCount: number;
+        fractionalDayNumerator: string;
+        sourceDisagreement: string;
+        ledger: {
+            ancestorFen: string;
+            yearFen: string;
+            termNumerator: string;
+            elapsedDayFen: string;
+            totalNumerator: string;
+            denominator: string;
+            wholeDays: string;
+        };
+        calendarPolicy: string;
+    };
+    spirits: {
+        heavenCount: number;
+        earthCount: number;
+        humanCount: number;
+        layout: {
+            bureau: number;
+            dun: TaiyiDun;
+            taiyiPalace: number;
+            wenchang: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 12 | 13 | 14 | 15 | 10;
+            shiji: number;
+            dingmu: number;
+            activeBranch: number;
+            jishen: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+            heshi: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+            jishenBranch: number;
+            heshiBranch: number;
+            middlePalacePolicy: "skip_five" | "include_five";
+            treatment: string;
+        };
+        counts: {
+            host: number;
+            guest: number;
+        };
+        feifu: {
+            branch: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+            residue: number;
+            yearInStation: number;
+            sourceSection: string;
+            formula: string;
+        };
+        placements: {
+            wufu: number;
+            junji: number;
+            chenji: number;
+            minji: number;
+            xiaoyou: number;
+            wenchang: number;
+            jishen: number;
+            shiji: number;
+            hostGeneral: number;
+            hostDeputy: number;
+            guestGeneral: number;
+            guestDeputy: number;
+            sishen: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+            tianyi: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+            diyi: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+            feifu: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+        };
+    };
+    deityPlacements: {
+        deity: string;
+        skyBranch: number;
+        groundBranch: number;
+        humanPalace: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents" | null;
+    }[];
+    huayao: {
+        sourceSection: string;
+        witness: string;
+        dayStem: number;
+        dayBranch: number;
+        dayStemStars: {
+            role: string;
+            deity: "junji" | "hostGeneral" | "guestGeneral" | "xiaoyou" | "shiji" | "tianyi" | "sishen" | "guestDeputy" | "feifu" | "minji" | "chenji" | "diyi" | "jishen";
+        }[];
+        dayBranchStars: {
+            readonly fuxing: readonly ["guestGeneral", "guestDeputy"];
+            readonly huangenBranch: 8;
+        } | {
+            readonly fuxing: readonly ["minji", "hostGeneral"];
+            readonly huangenBranch: 5;
+        } | {
+            readonly fuxing: readonly ["junji", "wenchang", "sishen"];
+            readonly huangenBranch: 2;
+        } | {
+            readonly fuxing: readonly ["chenji", "shiji"];
+            readonly huangenBranch: 11;
+        };
+        fuxingConvention: string;
+        pendingSections: string[];
+    };
+    diagnostics: {
+        sourceSection: string;
+        confidence: string;
+        palaceEvidence: {
+            occupants: string[];
+            opposing: string[];
+            trines: string[];
+            role: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents";
+            branch: number;
+        }[];
+        countHarmony: {
+            host: "upper" | "middle" | "lower" | null;
+            guest: "upper" | "middle" | "lower" | null;
+        };
+        dignityStatus: string;
+    };
+    bailiu: {
+        sourceSection: string;
+        policy: string;
+        ledger: {
+            day: {
+                ganzhi: number;
+                stem: 5 | 8 | 9 | 7 | 6;
+                branch: 5 | 4 | 8 | 9 | 7 | 6;
+                nayin: 11 | 9 | 7 | 13 | 10;
+                nayinElement: destiny_core.Wuxing;
+                total: number;
+            };
+            hour: {
+                ganzhi: number;
+                stem: 5 | 8 | 9 | 7 | 6;
+                branch: 5 | 4 | 8 | 9 | 7 | 6;
+                nayin: 11 | 9 | 7 | 13 | 10;
+                nayinElement: destiny_core.Wuxing;
+                total: number;
+            };
+            heavenEarthNumber: number;
+        };
+        total: number;
+        remainder: number;
+        receivingGanzhi: number;
+        origin: 5 | 2 | 11 | 8 | 6;
+        firstYears: 3 | 5 | 2 | 1 | 4;
+        major: {
+            branch: number;
+            firstNominalAge: number;
+            lastNominalAge: number;
+            agePolicy: string;
+        }[];
+        minor: {
+            branch: number;
+            firstNominalAge: number;
+            lastNominalAge: number;
+            agePolicy: string;
+        }[];
+        sourceDisagreements: string[];
+    };
+    observabilityLimitations: string[];
+    source: string;
+    lifeBranch: number;
+    bodyBranch: number;
+    direction: number;
+    skyAtGround: number[];
+    humanPalaces: {
+        role: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents";
+        branch: number;
+    }[];
+    yangjiu: {
+        branch: number;
+        firstNominalAge: number;
+        lastNominalAge: number;
+        agePolicy: string;
+    }[];
+    formulaLedger: string[];
+};
+
+/** Classical classifications only: no modern prediction or benefit probability. */
+declare function resolveRendaoHuayao(dayStem: number, dayBranch: number): {
+    sourceSection: string;
+    witness: string;
+    dayStem: number;
+    dayBranch: number;
+    dayStemStars: {
+        role: string;
+        deity: "junji" | "hostGeneral" | "guestGeneral" | "xiaoyou" | "shiji" | "tianyi" | "sishen" | "guestDeputy" | "feifu" | "minji" | "chenji" | "diyi" | "jishen";
+    }[];
+    dayBranchStars: {
+        readonly fuxing: readonly ["guestGeneral", "guestDeputy"];
+        readonly huangenBranch: 8;
+    } | {
+        readonly fuxing: readonly ["minji", "hostGeneral"];
+        readonly huangenBranch: 5;
+    } | {
+        readonly fuxing: readonly ["junji", "wenchang", "sishen"];
+        readonly huangenBranch: 2;
+    } | {
+        readonly fuxing: readonly ["chenji", "shiji"];
+        readonly huangenBranch: 11;
+    };
+    fuxingConvention: string;
+    pendingSections: string[];
+};
+
+declare function buildClassicalIntervals(origin: number, firstYears: number, stepYears: number, direction: number): {
+    branch: number;
+    firstNominalAge: number;
+    lastNominalAge: number;
+    agePolicy: string;
+}[];
+/** General 698 rule; its internally contradictory Xinwei example is separately retained as a witness. */
+declare function computeBailiu(dayGanzhi: number, hourGanzhi: number, gender: 'male' | 'female'): {
+    sourceSection: string;
+    policy: string;
+    ledger: {
+        day: {
+            ganzhi: number;
+            stem: 5 | 8 | 9 | 7 | 6;
+            branch: 5 | 4 | 8 | 9 | 7 | 6;
+            nayin: 11 | 9 | 7 | 13 | 10;
+            nayinElement: destiny_core_primitives.Wuxing;
+            total: number;
+        };
+        hour: {
+            ganzhi: number;
+            stem: 5 | 8 | 9 | 7 | 6;
+            branch: 5 | 4 | 8 | 9 | 7 | 6;
+            nayin: 11 | 9 | 7 | 13 | 10;
+            nayinElement: destiny_core_primitives.Wuxing;
+            total: number;
+        };
+        heavenEarthNumber: number;
+    };
+    total: number;
+    remainder: number;
+    receivingGanzhi: number;
+    origin: 5 | 2 | 11 | 8 | 6;
+    firstYears: 3 | 5 | 2 | 1 | 4;
+    major: {
+        branch: number;
+        firstNominalAge: number;
+        lastNominalAge: number;
+        agePolicy: string;
+    }[];
+    minor: {
+        branch: number;
+        firstNominalAge: number;
+        lastNominalAge: number;
+        agePolicy: string;
+    }[];
+    sourceDisagreements: string[];
+};
+
+/** Explicit Arts 697 Feifu rule: 36-count residue, three counts per station, starting Chen. */
+declare function arrangeRendaoFeifu(heavenCount: number): {
+    branch: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+    residue: number;
+    yearInStation: number;
+    sourceSection: string;
+    formula: string;
+};
+declare function arrangeRendaoSpirits(heavenCount: number): {
+    heavenCount: number;
+    earthCount: number;
+    humanCount: number;
+    layout: {
+        bureau: number;
+        dun: TaiyiDun;
+        taiyiPalace: number;
+        wenchang: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 12 | 13 | 14 | 15 | 10;
+        shiji: number;
+        dingmu: number;
+        activeBranch: number;
+        jishen: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+        heshi: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+        jishenBranch: number;
+        heshiBranch: number;
+        middlePalacePolicy: "skip_five" | "include_five";
+        treatment: string;
+    };
+    counts: {
+        host: number;
+        guest: number;
+    };
+    feifu: {
+        branch: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+        residue: number;
+        yearInStation: number;
+        sourceSection: string;
+        formula: string;
+    };
+    placements: {
+        wufu: number;
+        junji: number;
+        chenji: number;
+        minji: number;
+        xiaoyou: number;
+        wenchang: number;
+        jishen: number;
+        shiji: number;
+        hostGeneral: number;
+        hostDeputy: number;
+        guestGeneral: number;
+        guestDeputy: number;
+        sishen: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+        tianyi: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+        diyi: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+        feifu: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+    };
+};
+
+type TaiyiRole = 'taiyi' | 'wenchang' | 'shiji' | 'hostGeneral' | 'hostDeputy' | 'guestGeneral' | 'guestDeputy';
+type GeometryPredicate = {
+    readonly kind: 'bracket';
+    readonly roles: readonly [TaiyiRole, TaiyiRole, TaiyiRole];
+} | {
+    readonly kind: 'same' | 'opposite';
+    readonly roles: readonly [TaiyiRole, TaiyiRole];
+} | {
+    readonly kind: 'offset';
+    readonly roles: readonly [TaiyiRole, TaiyiRole];
+    readonly distance: number;
+} | {
+    readonly kind: 'all';
+    readonly terms: readonly GeometryPredicate[];
+} | {
+    readonly kind: 'any';
+    readonly terms: readonly GeometryPredicate[];
+};
+interface TaiyiPatternRule {
+    readonly ruleId: string;
+    readonly family: string;
+    readonly sourceSection: string;
+    readonly status: 'classical_geometry' | 'structural_candidate';
+    readonly predicate: GeometryPredicate;
+    readonly school?: 'jinjing_v3' | 'rendao_698';
+    readonly interpretationNote?: string;
+}
+declare const TAIYI_PATTERN_REGISTRY: readonly TaiyiPatternRule[];
+
+interface TaiyiPosition {
+    readonly ring: number | null;
+    readonly palace: number | null;
+}
+type TaiyiPositions = Readonly<Record<TaiyiRole, TaiyiPosition>>;
+declare function buildTaiyiPositions(layout: TaiyiLayout, counts: TaiyiThreeCounts): TaiyiPositions;
+declare function evaluateGeometryPredicate(predicate: GeometryPredicate, positions: TaiyiPositions, ringSize?: 12 | 16): boolean;
+declare function evaluateTaiyiGeometry(positions: TaiyiPositions, school?: 'all_witnesses' | 'jinjing_v3' | 'rendao_698', ringSize?: 12 | 16): {
+    positions: Readonly<Record<TaiyiRole, TaiyiPosition>>;
+    audit: {
+        ruleId: string;
+        family: string;
+        sourceSection: string;
+        status: "classical_geometry" | "structural_candidate";
+        school: string;
+        interpretationNote: string | null;
+        matched: boolean;
+        evidence: {
+            role: TaiyiRole;
+            position: TaiyiPosition;
+        }[];
+    }[];
+    hits: {
+        ruleId: string;
+        family: string;
+        sourceSection: string;
+        status: "classical_geometry" | "structural_candidate";
+        school: string;
+        interpretationNote: string | null;
+        matched: boolean;
+        evidence: {
+            role: TaiyiRole;
+            position: TaiyiPosition;
+        }[];
+    }[];
+    pendingPatterns: string[];
+    geometryConvention: string;
+};
+declare function evaluateTaiyiStrategy(counts: TaiyiThreeCounts, geometry: ReturnType<typeof evaluateTaiyiGeometry>): {
+    model: string;
+    hostRole: string;
+    guestRole: string;
+    hostMinusGuestCount: number | null;
+    countAdvantage: string;
+    classicalWinner: null;
+    stateMachine: {
+        primary: string;
+        concurrent: ("confined" | "closed" | "masked" | "clamped" | "pressured" | "under_strike" | "obstructed" | "enclosed" | "opposed")[];
+        actions: ("release_internal_deadlock" | "defer_initiative_and_reopen_routes" | "protect_core_position" | "break_flanking_dependency" | "reduce_internal_pressure" | "review_external_attack_surface" | "resolve_coordination_conflict" | "hold_and_review_enclosure" | "review_opposing_positions")[];
+        evidence: string[];
+        interpretation: string;
+    };
+    actionSignals: string[];
+    favorableDirection: null;
+    reason: string;
+};
+
+declare function resolveTaiyiProfile(input: TaiyiInput, profile: TaiyiRuleProfile): {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
+};
+declare function calculateTaiyi(time: CanonicalTimeContext, rawInput: TaiyiInput, rawProfile: TaiyiRuleProfile): {
+    timeConfidence: destiny_core.ConfidenceLevel;
+    input: {
+        gender?: "male" | "female" | undefined;
+        accumulationScale?: "year" | "month" | "day" | "hour" | undefined;
+        enableRendaoNatal?: boolean | undefined;
+    };
+    profile: {
+        epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+        calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+        jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+        dayEpochOffset: number;
+        middlePalacePolicy: "skip_five" | "include_five";
+        dunPolicy: "winter_summer_solstice";
+        yearBoundary: "lichun" | "civil_january";
+        countDirection: "classical_clockwise" | "follow_dun";
+        longCountThreshold: 16 | 11;
+        geometrySchool: "jinjing_v3" | "rendao_698";
+        feifuSchool: "rendao_697_daily_snapshot";
+        hourDoorCounterBasis: "l0_accumulated_hours";
+        rendaoEpoch: {
+            anchorYear: number;
+            ancestorFen: number;
+            annualFen: number;
+        };
+        customEpochOffset?: number | undefined;
+    };
+    foundation: {
+        profile: {
+            epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+            calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+            jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+            dayEpochOffset: number;
+            middlePalacePolicy: "skip_five" | "include_five";
+            dunPolicy: "winter_summer_solstice";
+            yearBoundary: "lichun" | "civil_january";
+            countDirection: "classical_clockwise" | "follow_dun";
+            longCountThreshold: 16 | 11;
+            geometrySchool: "jinjing_v3" | "rendao_698";
+            feifuSchool: "rendao_697_daily_snapshot";
+            hourDoorCounterBasis: "l0_accumulated_hours";
+            rendaoEpoch: {
+                anchorYear: number;
+                ancestorFen: number;
+                annualFen: number;
+            };
+            customEpochOffset?: number | undefined;
+        };
+        accumulation: {
+            ceYear: number;
+            epoch: {
+                readonly ceYearOffset: 10153917;
+                readonly source: "Tongzong tradition: CE 1624 accumulated 10155541; anchor offset = 10155541 - 1624";
+                readonly status: "transcription_reference";
+            } | {
+                readonly ceYearOffset: 10153917;
+                readonly source: "Requested 10153917 offset; differs from Siku v1 CE 724 accumulated 1937281 (offset 1936557)";
+                readonly status: "requested_variant_pending_collation";
+            } | {
+                ceYearOffset: number | undefined;
+                source: string;
+                status: string;
+            };
+            years: number;
+            months: number;
+            days: number;
+            hours: number | null;
+            selected: number | null;
+            bureau: number | null;
+            ji: number | null;
+            yearInJi: number | null;
+            yuan: number | null;
+            activeBranch: number;
+            dayAnchorStatus: string;
+            ledger: ({
+                formula: string;
+                operands: (number | null)[];
+                result: number | null;
+            } | {
+                formula: string;
+                operands: ("year" | "month" | "day" | "hour" | "life_chart")[];
+                result: number | null;
+            })[];
+        };
+        solstice: {
+            dun: "yang";
+            previousBoundaryUtcMs: number;
+            nextBoundaryUtcMs: number;
+        } | {
+            dun: "yin";
+            previousBoundaryUtcMs: number;
+            nextBoundaryUtcMs: number;
+        };
+        dunScope: string;
+        layout: {
+            bureau: number;
+            dun: TaiyiDun;
+            taiyiPalace: number;
+            wenchang: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 12 | 13 | 14 | 15 | 10;
+            shiji: number;
+            dingmu: number;
+            activeBranch: number;
+            jishen: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+            heshi: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+            jishenBranch: number;
+            heshiBranch: number;
+            middlePalacePolicy: "skip_five" | "include_five";
+            treatment: string;
+        } | null;
+        topology: {
+            l1DeityCode: string;
+            deityCode: "dizhu" | "yangde" | "hede" | "lvshen" | "gaocong" | "taiyang" | "taijiong" | "dashen" | "dawei" | "tiandao" | "dawu" | "wude" | "taicu" | "yinzhu" | "yinde" | "dayi";
+            palace: number | null;
+            sectorPalace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+            schematicAngleDeg: number;
+            coordinateFrame: string;
+            interstitial: boolean;
+            ringIndex: number;
+            slotCode: destiny_core.SixteenRingSlotCode;
+            isCornerTrigram: boolean;
+        }[];
+        auxiliaries: {
+            school: string;
+            junji: {
+                branch: number;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            chenji: {
+                branch: number;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            minji: {
+                branch: number;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            sishen: {
+                station: string;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            tianyi: {
+                station: string;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            diyi: {
+                status: string;
+                station: string;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            zhifu: {
+                station: string;
+                yearInStation: number;
+                formula: string;
+                accumulation: number;
+            };
+            feifu: {
+                counterBasis: string;
+                branch: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+                residue: number;
+                yearInStation: number;
+                sourceSection: string;
+                formula: string;
+            } | null;
+            feifuStatus: string;
+        };
+        doors: {
+            scope: string;
+            sourceSection: string;
+            counterBasis: string;
+            sourceCalibration: string;
+            residue: number;
+            duty: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            hoursInDuty: number;
+            formula: string;
+            plates: {
+                taiyi: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                };
+                host: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                } | null;
+                guest: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                } | null;
+                fixed: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                } | null;
+            };
+        } | {
+            plates: {
+                taiyi: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                };
+                host: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                } | null;
+                guest: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                } | null;
+                fixed: {
+                    anchor: number;
+                    available: boolean;
+                    reason: string;
+                    placements: never[];
+                } | {
+                    anchor: number;
+                    available: boolean;
+                    reason: null;
+                    placements: {
+                        palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                        door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+                    }[];
+                } | null;
+            };
+            scope: string;
+            duty: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            formula: string;
+            placements: {
+                palace: 3 | 2 | 1 | 4 | 8 | 9 | 7 | 6;
+                door: "xiu" | "sheng" | "shang" | "du" | "jing" | "si" | "jing_fright" | "kai";
+            }[];
+        } | null;
+        lifeChart: {
+            status: string;
+            accumulation: {
+                termCode: destiny_core_kernel.SolarTermCode;
+                termStartUtcMs: number;
+                elapsedCalendarDays: number;
+                epoch: RendaoEpoch;
+                sourceSection: string;
+                heavenCount: number;
+                earthCount: number;
+                humanCount: number;
+                fractionalDayNumerator: string;
+                sourceDisagreement: string;
+                ledger: {
+                    ancestorFen: string;
+                    yearFen: string;
+                    termNumerator: string;
+                    elapsedDayFen: string;
+                    totalNumerator: string;
+                    denominator: string;
+                    wholeDays: string;
+                };
+                calendarPolicy: string;
+            };
+            spirits: {
+                heavenCount: number;
+                earthCount: number;
+                humanCount: number;
+                layout: {
+                    bureau: number;
+                    dun: TaiyiDun;
+                    taiyiPalace: number;
+                    wenchang: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 12 | 13 | 14 | 15 | 10;
+                    shiji: number;
+                    dingmu: number;
+                    activeBranch: number;
+                    jishen: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+                    heshi: 0 | 3 | 5 | 1 | 11 | 4 | 8 | 9 | 7 | 12 | 13 | 15;
+                    jishenBranch: number;
+                    heshiBranch: number;
+                    middlePalacePolicy: "skip_five" | "include_five";
+                    treatment: string;
+                };
+                counts: {
+                    host: number;
+                    guest: number;
+                };
+                feifu: {
+                    branch: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+                    residue: number;
+                    yearInStation: number;
+                    sourceSection: string;
+                    formula: string;
+                };
+                placements: {
+                    wufu: number;
+                    junji: number;
+                    chenji: number;
+                    minji: number;
+                    xiaoyou: number;
+                    wenchang: number;
+                    jishen: number;
+                    shiji: number;
+                    hostGeneral: number;
+                    hostDeputy: number;
+                    guestGeneral: number;
+                    guestDeputy: number;
+                    sishen: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+                    tianyi: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+                    diyi: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+                    feifu: 0 | 3 | 5 | 2 | 1 | 11 | 4 | 8 | 9 | 7 | 6 | 10;
+                };
+            };
+            deityPlacements: {
+                deity: string;
+                skyBranch: number;
+                groundBranch: number;
+                humanPalace: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents" | null;
+            }[];
+            huayao: {
+                sourceSection: string;
+                witness: string;
+                dayStem: number;
+                dayBranch: number;
+                dayStemStars: {
+                    role: string;
+                    deity: "junji" | "hostGeneral" | "guestGeneral" | "xiaoyou" | "shiji" | "tianyi" | "sishen" | "guestDeputy" | "feifu" | "minji" | "chenji" | "diyi" | "jishen";
+                }[];
+                dayBranchStars: {
+                    readonly fuxing: readonly ["guestGeneral", "guestDeputy"];
+                    readonly huangenBranch: 8;
+                } | {
+                    readonly fuxing: readonly ["minji", "hostGeneral"];
+                    readonly huangenBranch: 5;
+                } | {
+                    readonly fuxing: readonly ["junji", "wenchang", "sishen"];
+                    readonly huangenBranch: 2;
+                } | {
+                    readonly fuxing: readonly ["chenji", "shiji"];
+                    readonly huangenBranch: 11;
+                };
+                fuxingConvention: string;
+                pendingSections: string[];
+            };
+            diagnostics: {
+                sourceSection: string;
+                confidence: string;
+                palaceEvidence: {
+                    occupants: string[];
+                    opposing: string[];
+                    trines: string[];
+                    role: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents";
+                    branch: number;
+                }[];
+                countHarmony: {
+                    host: "upper" | "middle" | "lower" | null;
+                    guest: "upper" | "middle" | "lower" | null;
+                };
+                dignityStatus: string;
+            };
+            bailiu: {
+                sourceSection: string;
+                policy: string;
+                ledger: {
+                    day: {
+                        ganzhi: number;
+                        stem: 5 | 8 | 9 | 7 | 6;
+                        branch: 5 | 4 | 8 | 9 | 7 | 6;
+                        nayin: 11 | 9 | 7 | 13 | 10;
+                        nayinElement: destiny_core.Wuxing;
+                        total: number;
+                    };
+                    hour: {
+                        ganzhi: number;
+                        stem: 5 | 8 | 9 | 7 | 6;
+                        branch: 5 | 4 | 8 | 9 | 7 | 6;
+                        nayin: 11 | 9 | 7 | 13 | 10;
+                        nayinElement: destiny_core.Wuxing;
+                        total: number;
+                    };
+                    heavenEarthNumber: number;
+                };
+                total: number;
+                remainder: number;
+                receivingGanzhi: number;
+                origin: 5 | 2 | 11 | 8 | 6;
+                firstYears: 3 | 5 | 2 | 1 | 4;
+                major: {
+                    branch: number;
+                    firstNominalAge: number;
+                    lastNominalAge: number;
+                    agePolicy: string;
+                }[];
+                minor: {
+                    branch: number;
+                    firstNominalAge: number;
+                    lastNominalAge: number;
+                    agePolicy: string;
+                }[];
+                sourceDisagreements: string[];
+            };
+            observabilityLimitations: string[];
+            source: string;
+            lifeBranch: number;
+            bodyBranch: number;
+            direction: number;
+            skyAtGround: number[];
+            humanPalaces: {
+                role: "life" | "siblings" | "spouse" | "children" | "wealth" | "property" | "career" | "servants" | "illness" | "fortune" | "appearance" | "parents";
+                branch: number;
+            }[];
+            yangjiu: {
+                branch: number;
+                firstNominalAge: number;
+                lastNominalAge: number;
+                agePolicy: string;
+            }[];
+            formulaLedger: string[];
+        } | null;
+        lifeChartStatus: string;
+    };
+    counts: {
+        readonly host: null;
+        readonly guest: null;
+        readonly fixed: null;
+        readonly status: "central_variant_count_undefined";
+    } | {
+        readonly host: {
+            start: number;
+            target: number;
+            direction: 1 | -1;
+            total: number;
+            ledger: {
+                ringIndex: number;
+                contribution: number;
+                runningTotal: number;
+                rule: string;
+            }[];
+            general: number;
+            deputy: number;
+            modulusLedger: {
+                totalMod10: number;
+                totalMod9: number;
+                deputyProduct: number;
+            };
+            classification: {
+                length: string;
+                threshold: 16 | 11;
+                parity: string;
+                noHeaven: boolean;
+                noEarth: boolean;
+                noHuman: boolean;
+                singleYang: boolean;
+                singleYin: boolean;
+                solitaryYang: boolean;
+                solitaryYin: boolean;
+                harmonyGrade: string | null;
+                compoundClass: string | null;
+            };
+            palaceHarmony: {
+                sourceSection: string;
+                eyePositionPolarity: string;
+                eyeCountRelation: string;
+                taiyiPositionPolarity: string;
+                taiyiCountRelation: string;
+            };
+        };
+        readonly guest: {
+            start: number;
+            target: number;
+            direction: 1 | -1;
+            total: number;
+            ledger: {
+                ringIndex: number;
+                contribution: number;
+                runningTotal: number;
+                rule: string;
+            }[];
+            general: number;
+            deputy: number;
+            modulusLedger: {
+                totalMod10: number;
+                totalMod9: number;
+                deputyProduct: number;
+            };
+            classification: {
+                length: string;
+                threshold: 16 | 11;
+                parity: string;
+                noHeaven: boolean;
+                noEarth: boolean;
+                noHuman: boolean;
+                singleYang: boolean;
+                singleYin: boolean;
+                solitaryYang: boolean;
+                solitaryYin: boolean;
+                harmonyGrade: string | null;
+                compoundClass: string | null;
+            };
+            palaceHarmony: {
+                sourceSection: string;
+                eyePositionPolarity: string;
+                eyeCountRelation: string;
+                taiyiPositionPolarity: string;
+                taiyiCountRelation: string;
+            };
+        };
+        readonly fixed: {
+            start: number;
+            target: number;
+            direction: 1 | -1;
+            total: number;
+            ledger: {
+                ringIndex: number;
+                contribution: number;
+                runningTotal: number;
+                rule: string;
+            }[];
+            general: number;
+            deputy: number;
+            modulusLedger: {
+                totalMod10: number;
+                totalMod9: number;
+                deputyProduct: number;
+            };
+            classification: {
+                length: string;
+                threshold: 16 | 11;
+                parity: string;
+                noHeaven: boolean;
+                noEarth: boolean;
+                noHuman: boolean;
+                singleYang: boolean;
+                singleYin: boolean;
+                solitaryYang: boolean;
+                solitaryYin: boolean;
+                harmonyGrade: string | null;
+                compoundClass: string | null;
+            };
+            palaceHarmony: {
+                sourceSection: string;
+                eyePositionPolarity: string;
+                eyeCountRelation: string;
+                taiyiPositionPolarity: string;
+                taiyiCountRelation: string;
+            };
+        };
+        readonly status: "computed";
+    } | null;
+    geometry: {
+        positions: Readonly<Record<TaiyiRole, TaiyiPosition>>;
+        audit: {
+            ruleId: string;
+            family: string;
+            sourceSection: string;
+            status: "classical_geometry" | "structural_candidate";
+            school: string;
+            interpretationNote: string | null;
+            matched: boolean;
+            evidence: {
+                role: TaiyiRole;
+                position: TaiyiPosition;
+            }[];
+        }[];
+        hits: {
+            ruleId: string;
+            family: string;
+            sourceSection: string;
+            status: "classical_geometry" | "structural_candidate";
+            school: string;
+            interpretationNote: string | null;
+            matched: boolean;
+            evidence: {
+                role: TaiyiRole;
+                position: TaiyiPosition;
+            }[];
+        }[];
+        pendingPatterns: string[];
+        geometryConvention: string;
+    } | null;
+    strategy: {
+        model: string;
+        hostRole: string;
+        guestRole: string;
+        hostMinusGuestCount: number | null;
+        countAdvantage: string;
+        classicalWinner: null;
+        stateMachine: {
+            primary: string;
+            concurrent: ("confined" | "closed" | "masked" | "clamped" | "pressured" | "under_strike" | "obstructed" | "enclosed" | "opposed")[];
+            actions: ("release_internal_deadlock" | "defer_initiative_and_reopen_routes" | "protect_core_position" | "break_flanking_dependency" | "reduce_internal_pressure" | "review_external_attack_surface" | "resolve_coordination_conflict" | "hold_and_review_enclosure" | "review_opposing_positions")[];
+            evidence: string[];
+            interpretation: string;
+        };
+        actionSignals: string[];
+        favorableDirection: null;
+        reason: string;
+    } | null;
+    pending: ("ancient_hour_door_shishi_calibration" | "rendao_dignity_and_huayao_full_tables" | "tixie_full_printed_example_semantic_collation" | "rendao_internally_conflicting_printed_examples" | "classical_winner_seasonal_rescue_rules" | "day_accumulation_historical_calendar_anchor")[];
+};
+type TaiyiCalculation = ReturnType<typeof calculateTaiyi>;
+
+declare function checkTaiyiInvariants(graph: DestinyGraph): readonly InvariantViolation[];
+
+declare const taiyiPlugin: MetaphysicsSystemPlugin<TaiyiInput, TaiyiRuleProfile>;
+/** @deprecated Compatibility name now executes the actual four-node plugin. */
+declare const taiyiPluginStub: MetaphysicsSystemPlugin<{
+    gender?: "male" | "female" | undefined;
+    accumulationScale?: "year" | "month" | "day" | "hour" | undefined;
+    enableRendaoNatal?: boolean | undefined;
+}, {
+    epochSystem: "tongzong_baojian" | "jinjing_shijing" | "custom_epoch";
+    calcMode: "year" | "month" | "day" | "hour" | "life_chart";
+    jinjingEpochBasis: "requested_constant" | "siku_724_anchor";
+    dayEpochOffset: number;
+    middlePalacePolicy: "skip_five" | "include_five";
+    dunPolicy: "winter_summer_solstice";
+    yearBoundary: "lichun" | "civil_january";
+    countDirection: "classical_clockwise" | "follow_dun";
+    longCountThreshold: 16 | 11;
+    geometrySchool: "jinjing_v3" | "rendao_698";
+    feifuSchool: "rendao_697_daily_snapshot";
+    hourDoorCounterBasis: "l0_accumulated_hours";
+    rendaoEpoch: {
+        anchorYear: number;
+        ancestorFen: number;
+        annualFen: number;
+    };
+    customEpochOffset?: number | undefined;
+}>;
+
+declare function createTaiyiWorkbench(graph: DestinyGraph): {
+    foundation: Readonly<Record<string, unknown>>;
+    threeCounts: Readonly<Record<string, unknown>>;
+    diagnosis: Readonly<Record<string, unknown>>;
+    audit: Readonly<Record<string, unknown>>;
+    evidence: destiny_core.EvidencePack;
+    signature: destiny_core.RagFeatureSignature;
+    verify: (claims: Parameters<typeof verifyAiClaims>[1]) => readonly destiny_core.ClaimVerificationReport[];
+};
+declare function compareTaiyiProfiles(params: {
+    readonly time: CanonicalTimeInput;
+    readonly left: TaiyiRuleProfile;
+    readonly right: TaiyiRuleProfile;
+}): {
+    leftGraph: DestinyGraph;
+    rightGraph: DestinyGraph;
+    diff: destiny_core.GraphDiff;
+};
+
+declare function taiyiStrategicState(hits: readonly {
+    readonly family: string;
+    readonly ruleId: string;
+}[]): {
+    primary: string;
+    concurrent: ("confined" | "closed" | "masked" | "clamped" | "pressured" | "under_strike" | "obstructed" | "enclosed" | "opposed")[];
+    actions: ("release_internal_deadlock" | "defer_initiative_and_reopen_routes" | "protect_core_position" | "break_flanking_dependency" | "reduce_internal_pressure" | "review_external_attack_surface" | "resolve_coordination_conflict" | "hold_and_review_enclosure" | "review_opposing_positions")[];
+    evidence: string[];
+    interpretation: string;
+};
+declare function transitionTaiyiStrategy(previous: ReturnType<typeof taiyiStrategicState>, next: ReturnType<typeof taiyiStrategicState>): {
+    from: string;
+    to: string;
+    changed: boolean;
+    entered: ("confined" | "closed" | "masked" | "clamped" | "pressured" | "under_strike" | "obstructed" | "enclosed" | "opposed")[];
+    exited: ("confined" | "closed" | "masked" | "clamped" | "pressured" | "under_strike" | "obstructed" | "enclosed" | "opposed")[];
+    previousEvidence: string[];
+    nextEvidence: string[];
+};
+
+declare const TAIYI_EPOCH_REGISTRY: {
+    readonly tongzong_baojian: {
+        readonly ceYearOffset: 10153917;
+        readonly source: "Tongzong tradition: CE 1624 accumulated 10155541; anchor offset = 10155541 - 1624";
+        readonly status: "transcription_reference";
+    };
+    readonly jinjing_shijing: {
+        readonly ceYearOffset: 10153917;
+        readonly source: "Requested 10153917 offset; differs from Siku v1 CE 724 accumulated 1937281 (offset 1936557)";
+        readonly status: "requested_variant_pending_collation";
+    };
+};
+declare const TAIYI_PENDING: readonly ["ancient_hour_door_shishi_calibration", "rendao_dignity_and_huayao_full_tables", "tixie_full_printed_example_semantic_collation", "rendao_internally_conflicting_printed_examples", "classical_winner_seasonal_rescue_rules", "day_accumulation_historical_calendar_anchor"];
+
+export { DEFAULT_RENDAO_EPOCH, DEFAULT_TAIYI_PROFILE, type RendaoEpoch, TAIYI_EPOCH_REGISTRY, TAIYI_PATTERN_REGISTRY, TAIYI_PENDING, type TaiyiCalculation, type TaiyiDun, type TaiyiInput, TaiyiInputSchema, type TaiyiLayout, type TaiyiOptions, TaiyiOptionsSchema, type TaiyiPosition, type TaiyiPositions, type TaiyiRuleProfile, TaiyiRuleProfileSchema, type TaiyiThreeCounts, accumulateRendao, accumulateRendaoTime, accumulateTaiyi, arrangeRendaoFeifu, arrangeRendaoSpirits, arrangeTaiyiDoorPlate, arrangeTaiyiDoorPlates, buildClassicalIntervals, buildTaiyiAnnualDoors, buildTaiyiAuxiliaries, buildTaiyiHourlyDoors, buildTaiyiLayout, buildTaiyiLifeChart, buildTaiyiLifeStructure, buildTaiyiPositions, buildTaiyiTopology, calculateTaiyi, checkTaiyiInvariants, classifyTaiyiCount, classifyTaiyiPalaceHarmony, compareTaiyiProfiles, computeBailiu, computeTaiyiCount, computeTaiyiThreeCounts, createTaiyiWorkbench, evaluateGeometryPredicate, evaluateTaiyiGeometry, evaluateTaiyiStrategy, resolveRendaoHuayao, resolveTaiyiDun, resolveTaiyiProfile, taiyiGeneralPalace, taiyiPalaceRingIndex, taiyiPlugin, taiyiPluginStub, taiyiSlotPalace, taiyiStrategicState, transitionTaiyiStrategy };
 
 ```
 ## @destiny-core/rag-cases @ 1.0.0
@@ -4475,6 +9266,84 @@ interface CaseBuildResult {
 declare function buildCanonCase(seed: CanonCaseSeed): CaseBuildResult;
 declare function exportCasesJsonl(records: readonly CanonCaseRecord[]): string;
 
+interface LiurenClassicalCase {
+    readonly caseId: string;
+    readonly sourceBook: string;
+    readonly sourceSection: string;
+    readonly sourceUrl: string;
+    readonly sourceLine: number;
+    readonly sourceBlobSha: string;
+    readonly rights: 'public_domain_original_facts_only';
+    readonly transcriptionStatus: 'printed_plate_only';
+    readonly input: {
+        readonly dayGanzhiIndex: number;
+        readonly heavenOffset: number;
+    };
+    readonly expected: {
+        readonly transmissions: readonly number[];
+        readonly lessonUppers: readonly number[];
+    };
+    readonly shehaiPolicy: 'depth_then_mengzhongji' | 'mengzhongji_direct';
+    readonly schoolNote?: string;
+    readonly limitations: readonly string[];
+}
+/** Structural boundary keeps the case package independent of optional plugins. */
+interface PrintedLiurenEvaluation {
+    readonly dayGanzhiIndex: number;
+    readonly offset: number;
+    readonly profile: Readonly<Record<string, unknown>>;
+    readonly lessons: readonly {
+        readonly upper: number;
+    }[];
+    readonly transmission: {
+        readonly method: string;
+        readonly subtype: string;
+        readonly branches: readonly number[];
+    };
+}
+declare function indexLiurenClassicalCase(seed: LiurenClassicalCase, chart: PrintedLiurenEvaluation): RagCanonicalCase & {
+    readonly provenance: LiurenClassicalCase;
+    readonly chartHash: string;
+};
+
+interface PrintedQizhengCase {
+    readonly caseId: string;
+    readonly sourceWork: string;
+    readonly sourceSection: string;
+    readonly sourceUrl: string;
+    readonly sourceExcerpt: string;
+    readonly rights: 'public_domain_original_facts_only';
+    readonly calibrationStatus: 'pending_collation' | 'source_verified';
+    readonly facts: readonly {
+        readonly subject: string;
+        readonly field: 'mansion' | 'branch';
+        readonly value: string;
+    }[];
+}
+/** Indexes printed observations without inventing a Gregorian birth instant or modern coordinates. */
+declare function indexPrintedQizhengCase(seed: PrintedQizhengCase): RagCanonicalCase & {
+    readonly provenance: PrintedQizhengCase;
+    readonly printedFactsHash: string;
+};
+
+interface PrintedTaiyiCase {
+    readonly caseId: string;
+    readonly canonSourceId: 'taiyi_jinjing_shijing' | 'taiyi_tongzong_baojian';
+    readonly sourceSection: string;
+    readonly sourceUrl: string;
+    readonly rights: 'public_domain_original_numeric_facts_only';
+    readonly collationStatus: 'transcription_reference_not_facsimile_collated' | 'disputed_fields_facsimile_collated';
+    readonly bureau?: number;
+    readonly dun?: 'yang' | 'yin';
+    readonly facts: Readonly<Record<string, number>>;
+    readonly disagreement?: Readonly<Record<string, unknown>>;
+}
+/** Preserve printed facts and disagreements; never manufacture a historical UTC instant. */
+declare function indexPrintedTaiyiCase(seed: PrintedTaiyiCase): RagCanonicalCase & {
+    readonly provenance: PrintedTaiyiCase;
+    readonly printedFactsHash: string;
+};
+
 interface RagCanonicalCase {
     readonly caseId: string;
     readonly systemId: SystemId;
@@ -4488,6 +9357,6 @@ declare function matchCasesByDiscreteTokens(queryTokens: readonly string[], corp
     readonly jaccardScore: number;
 }[];
 
-export { type CanonCaseInput, type CanonCaseRecord, type CanonCaseSeed, type CaseBuildResult, type RagCanonicalCase, buildCanonCase, exportCasesJsonl, matchCasesByDiscreteTokens };
+export { type CanonCaseInput, type CanonCaseRecord, type CanonCaseSeed, type CaseBuildResult, type LiurenClassicalCase, type PrintedLiurenEvaluation, type PrintedQizhengCase, type PrintedTaiyiCase, type RagCanonicalCase, buildCanonCase, exportCasesJsonl, indexLiurenClassicalCase, indexPrintedQizhengCase, indexPrintedTaiyiCase, matchCasesByDiscreteTokens };
 
 ```

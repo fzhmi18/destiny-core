@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import * as ziweiAdapter from '../src/systems/ziwei/adapter.js';
+import * as astrologyAdapter from '../src/systems/astrology/adapter.js';
 import { createCanonEnLoader } from '@destiny-core/canon-en';
 import { createCanonZhLoader } from '@destiny-core/canon-zh';
 import {
@@ -34,6 +36,12 @@ import {
   packEvidence,
   verifyAiClaims,
   type LifeDomainEvidence,
+  baziPlugin,
+  projectBaziKline,
+  projectMasterWorkbench,
+  projectAuspicious,
+  executePhase3Dag,
+  runInvariantChecks,
 } from '../src/index.js';
 const input = {
   localIso: '1990-06-15T12:00:00',
@@ -186,6 +194,100 @@ describe('Phase 2 temporal and relationship contracts', () => {
   });
 });
 describe('L3 provenance and L5 fail-closed contracts', () => {
+  it('resolves every full Kline graph trace and rejects dangling references at L5', () => {
+    const graph = executeDestinyDag({
+      time,
+      plugins: [baziPlugin],
+      systemInputs: { bazi: { gender: 'male' } },
+    });
+    const full = projectBaziKline(graph, { mode: 'full' });
+    const lite = projectBaziKline(graph, { mode: 'lite' });
+    const nodes = new Set(graph.nodes.map((n) => n.nodeId));
+    const edges = new Set(graph.edges.map((e) => e.edgeId));
+    const traces = full.annualBars.flatMap((bar) => (bar.provenance ? [bar.provenance] : []));
+    const danglingNodes = traces
+      .flatMap((p) => p.traceNodeIds)
+      .filter((id) => !nodes.has(id)).length;
+    const danglingEdges = traces
+      .flatMap((p) => p.traceEdgeIds)
+      .filter((id) => !edges.has(id)).length;
+    expect({ danglingNodes, danglingEdges }).toEqual({ danglingNodes: 0, danglingEdges: 0 });
+    expect(traces.flatMap((p) => p.dynamicEventIds).length).toBeGreaterThan(0);
+    for (const p of traces)
+      expect(() => packEvidence(graph, [...p.traceNodeIds, ...p.traceEdgeIds])).not.toThrow();
+    expect(full.annualBars.map(({ provenance: _p, ...bar }) => bar)).toEqual(lite.annualBars);
+    expect(runInvariantChecks(graph, { klineSeries: [full] }).passed).toBe(true);
+    const first = full.annualBars[0],
+      firstTrace = traces[0];
+    if (!first || !firstTrace) throw new Error('Missing Kline fixture.');
+    const broken = {
+      ...full,
+      annualBars: [
+        {
+          ...first,
+          provenance: {
+            ...firstTrace,
+            traceEdgeIds: ['missing:edge'],
+            traceNodeIds: ['missing:node'],
+          },
+        },
+      ],
+    };
+    expect(
+      runInvariantChecks(graph, { klineSeries: [broken] }).violations.map((v) => v.code),
+    ).toEqual(expect.arrayContaining(['INV_KLINE_DANGLING_NODE', 'INV_KLINE_DANGLING_EDGE']));
+  });
+  it.each(['2024-02-05', '2023-01-25'])(
+    'propagates the %s stagger warning through DAG and workbench',
+    (date) => {
+      const asOf = resolveCanonicalTimeContext({ ...input, localIso: date + 'T12:00:00' });
+      const step = buildSynthesisStep([], [], {
+        referenceYear: Number(date.slice(0, 4)),
+        asOfUtcMs: asOf.utcEpochMs,
+        ianaTimeZone: 'Asia/Shanghai',
+      });
+      const graph = executeDestinyDag({ time: asOf, customSteps: [step] });
+      expect(graph.observabilityLimitations.map((l) => l.code)).toContain('SPRING_LICHUN_STAGGER');
+      expect(graph.nodes.find((n) => n.nodeId === 'synthesis:boundary_warning')?.payload.year).toBe(
+        Number(date.slice(0, 4)),
+      );
+      expect(projectMasterWorkbench({ graph }).observabilityLimitations).toEqual(
+        graph.observabilityLimitations,
+      );
+      expect(
+        synthesizeEvidence([], { asOfUtcMs: asOf.utcEpochMs, ianaTimeZone: 'Asia/Shanghai' })
+          .boundaryWarning?.year,
+      ).toBe(Number(date.slice(0, 4)));
+      expect(() => synthesizeEvidence([], { asOfUtcMs: NaN })).toThrow(
+        'Invalid synthesis asOfUtcMs',
+      );
+    },
+  );
+  it('exposes the same medical limitation through the bare election and graph exports', () => {
+    const election = {
+      activity: 'cesarean' as const,
+      participants: [],
+      candidates: [time],
+      childGender: 'female' as const,
+      medicalWindow: {
+        startUtcMs: time.utcEpochMs - 1,
+        endUtcMs: time.utcEpochMs + 1,
+        clinicianApproved: true as const,
+      },
+    };
+    const result = projectAuspicious(election);
+    const graph = executePhase3Dag({ time, systems: { almanac: { election } } });
+    expect(result.observabilityLimitations).toEqual(
+      graph.observabilityLimitations.filter((l) => l.systemId === 'almanac'),
+    );
+    expect(result.observabilityLimitations.map((l) => l.code)).toContain(
+      'CESAREAN_MEDICAL_PRIORITY',
+    );
+    expect(
+      projectAuspicious({ activity: 'travel', participants: [], candidates: [time] })
+        .observabilityLimitations,
+    ).toEqual([]);
+  });
   it('builds interval qualified graph edges with original evidence nodes', () => {
     const graph = executePhase2Dag({ time, gender: 'male' });
     const tags = mapTaggedNodes(graph.nodes, 'astrology');
@@ -279,4 +381,22 @@ describe('L3 provenance and L5 fail-closed contracts', () => {
     expect(verifyAiClaims(graph, 'node[x].field = oops')[0]?.verified).toBe(false);
     expect(executeDestinyDag({ time }).query({ kind: 'all', predicates: [] }).matched).toBe(false);
   });
+});
+
+it('projects frozen synastry without rerunning natal adapters', () => {
+  const graph = executePhase2Dag({ time, gender: 'male' });
+  const natalZiwei = adaptIztro(time, 'male');
+  const natalAstrology = computeAstrologyChart(time.utcEpochMs, 31.2, 121.5);
+  const ziweiSpy = vi.spyOn(ziweiAdapter, 'adaptIztro');
+  const astrologySpy = vi.spyOn(astrologyAdapter, 'computeAstrologyChart');
+  try {
+    const projected = projectMultiSystemSynastry(graph, graph);
+    expect(projected.ziwei).toEqual(ziweiPairFlying(natalZiwei, natalZiwei));
+    expect(projected.astrology).toEqual(astrologySynastry(natalAstrology, natalAstrology));
+    expect(ziweiSpy).not.toHaveBeenCalled();
+    expect(astrologySpy).not.toHaveBeenCalled();
+  } finally {
+    ziweiSpy.mockRestore();
+    astrologySpy.mockRestore();
+  }
 });

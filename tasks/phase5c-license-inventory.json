@@ -1,0 +1,1378 @@
+{
+  "policy": [
+    "MIT",
+    "ISC",
+    "Apache-2.0"
+  ],
+  "scope": "All installed production, development and workspace packages; uninstalled optional platform binaries are not license-certified.",
+  "checked": 256,
+  "passed": false,
+  "packages": [
+    {
+      "id": "@ampproject/remapping@2.3.0",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@babel/helper-string-parser@7.29.17",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@babel/helper-validator-identifier@7.29.17",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@babel/parser@7.29.18",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@babel/runtime@7.29.17",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@babel/types@7.29.18",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@bcoe/v8-coverage@1.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/canon-en@0.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/canon-zh@0.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/plugin-liuren@0.2.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/plugin-qizheng@0.2.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/plugin-taiyi@0.3.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/rag-cases@1.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@esbuild/win32-x64@0.27.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@esbuild/win32-x64@0.28.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@eslint-community/eslint-utils@4.10.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@eslint-community/regexpp@4.12.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/config-array@0.21.2",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/config-helpers@0.4.2",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/core@0.17.0",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/eslintrc@3.3.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/js@9.39.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/object-schema@2.1.7",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@eslint/plugin-kit@0.4.1",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@humanfs/core@0.19.2",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@humanfs/node@0.16.8",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@humanfs/types@0.15.0",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@humanwhocodes/module-importer@1.0.1",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@humanwhocodes/retry@0.4.3",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "@isaacs/cliui@8.0.2",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "@isaacs/nonrecursive-glob-match@1.1.0",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "@istanbuljs/schema@0.1.6",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@jridgewell/gen-mapping@0.3.13",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@jridgewell/resolve-uri@3.1.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@jridgewell/sourcemap-codec@1.6.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@jridgewell/trace-mapping@0.3.31",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@pkgjs/parseargs@0.11.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@rollup/rollup-win32-x64-gnu@4.70.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@rollup/rollup-win32-x64-msvc@4.70.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@soul-atelier/calendar@0.7.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@soul-atelier/core@0.7.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@soul-atelier/xuankong@0.4.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@types/chai@5.2.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@types/deep-eql@4.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@types/estree@1.0.11",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@types/json-schema@7.0.15",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@types/node@22.20.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/eslint-plugin@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/parser@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/project-service@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/scope-manager@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/tsconfig-utils@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/type-utils@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/types@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/typescript-estree@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/utils@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@typescript-eslint/visitor-keys@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/coverage-v8@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/expect@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/mocker@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/pretty-format@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/runner@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/snapshot@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/spy@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/utils@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "@vitest/web-worker@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "acorn-jsx@5.3.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "acorn@8.19.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ajv@6.15.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ansi-regex@5.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ansi-regex@6.6.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ansi-styles@4.3.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ansi-styles@6.2.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "any-promise@1.3.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "argparse@2.0.1",
+      "license": "Python-2.0",
+      "allowed": false
+    },
+    {
+      "id": "assertion-error@2.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ast-v8-to-istanbul@0.3.12",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "astronomy-engine@2.1.19",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "balanced-match@1.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "balanced-match@4.0.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "brace-expansion@1.1.22",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "brace-expansion@2.1.8",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "brace-expansion@5.1.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "bundle-require@5.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "cac@6.7.14",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "caelus@0.26.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "callsites@3.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "chai@5.3.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "chalk@4.1.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "check-error@2.1.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "chokidar@4.0.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "color-convert@2.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "color-name@1.1.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "commander@4.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "concat-map@0.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "confbox@0.1.8",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "consola@3.4.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "cross-spawn@7.1.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "dayjs@1.11.23",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "debug@4.4.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "deep-eql@5.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "deep-is@0.1.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "destiny-core-monorepo@1.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "destiny-core@1.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "eastasianwidth@0.2.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "emoji-regex@8.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "emoji-regex@9.2.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "es-module-lexer@1.7.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "esbuild@0.27.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "esbuild@0.28.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "escape-string-regexp@4.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "eslint-scope@8.4.0",
+      "license": "BSD-2-Clause",
+      "allowed": false
+    },
+    {
+      "id": "eslint-visitor-keys@3.4.3",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "eslint-visitor-keys@4.2.1",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "eslint-visitor-keys@5.0.1",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "eslint@9.39.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "espree@10.4.0",
+      "license": "BSD-2-Clause",
+      "allowed": false
+    },
+    {
+      "id": "esquery@1.7.0",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "esrecurse@4.3.0",
+      "license": "BSD-2-Clause",
+      "allowed": false
+    },
+    {
+      "id": "estraverse@5.3.0",
+      "license": "BSD-2-Clause",
+      "allowed": false
+    },
+    {
+      "id": "estree-walker@3.0.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "esutils@2.0.3",
+      "license": "BSD-2-Clause",
+      "allowed": false
+    },
+    {
+      "id": "expect-type@1.4.0",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "fast-deep-equal@3.1.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "fast-json-stable-stringify@2.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "fast-levenshtein@2.0.6",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "fdir@6.5.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "file-entry-cache@8.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "find-up@5.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "fix-dts-default-cjs-exports@1.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "flat-cache@4.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "flatted@3.6.1",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "foreground-child@3.3.1",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "glob-parent@6.0.2",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "glob@10.5.0",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "globals@14.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "has-flag@4.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "html-escaper@2.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "i18next@23.16.8",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ignore@5.3.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ignore@7.0.17",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "import-fresh@3.3.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "imurmurhash@0.1.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "is-extglob@2.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "is-fullwidth-code-point@3.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "is-glob@4.0.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "isexe@2.0.0",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "istanbul-lib-coverage@3.2.2",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "istanbul-lib-report@3.0.1",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "istanbul-lib-source-maps@5.0.6",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "istanbul-reports@3.2.0",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "iztro@2.6.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "jackspeak@3.4.3",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "joycon@3.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "js-tokens@10.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "js-tokens@9.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "js-yaml@4.3.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "json-buffer@3.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "json-schema-traverse@0.4.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "json-stable-stringify-without-jsonify@1.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "keyv@4.5.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "levn@0.4.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "lilconfig@3.1.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "lines-and-columns@1.2.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "load-tsconfig@0.2.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "locate-path@6.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "lodash.merge@4.6.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "loupe@3.2.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "lru-cache@10.4.3",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "lunar-lite@0.2.9",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "lunar-typescript@1.8.8",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "magic-string@0.30.21",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "magicast@0.3.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "make-dir@4.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "minimatch@10.2.6",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "minimatch@11.0.12",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "minimatch@3.1.5",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "minimatch@9.0.9",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "minipass@7.1.3",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "mlly@1.8.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ms@2.1.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "mz@2.7.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "nanoid@3.3.20",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "natural-compare@1.4.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "object-assign@4.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "optionator@0.9.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "p-limit@3.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "p-locate@5.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "package-json-from-dist@1.0.1",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "parent-module@1.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "path-exists@4.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "path-key@3.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "path-scurry@1.11.1",
+      "license": "BlueOak-1.0.0",
+      "allowed": false
+    },
+    {
+      "id": "pathe@2.0.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "pathval@2.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "picocolors@1.1.1",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "picomatch@4.0.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "pirates@4.0.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "pkg-types@1.3.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "postcss-load-config@6.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "postcss@8.5.34",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "prelude-ls@1.2.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "prettier@3.10.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "punycode@2.3.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "readdirp@4.1.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "resolve-from@4.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "resolve-from@5.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "rollup@4.70.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "semver@7.8.6",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "shebang-command@2.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "shebang-regex@3.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "siginfo@2.0.0",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "signal-exit@4.1.0",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "source-map-js@1.3.0",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "source-map@0.7.6",
+      "license": "BSD-3-Clause",
+      "allowed": false
+    },
+    {
+      "id": "stackback@0.0.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "std-env@3.10.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "string-width@4.2.3",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "string-width@5.1.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "strip-ansi@6.0.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "strip-ansi@7.2.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "strip-json-comments@3.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "strip-literal@3.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "sucrase@3.35.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "supports-color@7.2.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "test-exclude@7.0.2",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "thenify-all@1.6.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "thenify@3.3.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tinybench@2.9.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tinyexec@0.3.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tinyglobby@0.2.17",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tinypool@1.1.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tinyrainbow@2.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tinyspy@4.0.6",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tree-kill@1.2.2",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ts-api-utils@2.5.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "ts-interface-checker@0.1.13",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "tsup@8.5.1",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tyme4ts@1.4.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "tyme4ts@1.5.6",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "type-check@0.4.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "typescript-eslint@8.75.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "typescript@5.9.3",
+      "license": "Apache-2.0",
+      "allowed": true
+    },
+    {
+      "id": "ufo@1.6.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "undici-types@6.21.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "uri-js@4.4.1",
+      "license": "BSD-2-Clause",
+      "allowed": false
+    },
+    {
+      "id": "vite-node@3.2.4",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "vite@7.3.8",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "vitest@3.2.7",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "which@2.0.2",
+      "license": "ISC",
+      "allowed": true
+    },
+    {
+      "id": "why-is-node-running@2.3.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "word-wrap@1.2.5",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "wrap-ansi@7.0.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "wrap-ansi@8.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "yocto-queue@0.1.0",
+      "license": "MIT",
+      "allowed": true
+    },
+    {
+      "id": "zod@3.25.76",
+      "license": "MIT",
+      "allowed": true
+    }
+  ],
+  "violations": [
+    {
+      "id": "espree@10.4.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "@isaacs/nonrecursive-glob-match@1.1.0",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "minimatch@11.0.12",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "istanbul-lib-coverage@3.2.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "istanbul-lib-report@3.0.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "istanbul-lib-source-maps@5.0.6",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "istanbul-reports@3.2.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "uri-js@4.4.1",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "argparse@2.0.1",
+      "license": "Python-2.0"
+    },
+    {
+      "id": "eslint-scope@8.4.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "esrecurse@4.3.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "estraverse@5.3.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "esquery@1.7.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "esutils@2.0.3",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "jackspeak@3.4.3",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "minipass@7.1.3",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "package-json-from-dist@1.0.1",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "path-scurry@1.11.1",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "source-map-js@1.3.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "minimatch@10.2.6",
+      "license": "BlueOak-1.0.0"
+    },
+    {
+      "id": "source-map@0.7.6",
+      "license": "BSD-3-Clause"
+    }
+  ]
+}

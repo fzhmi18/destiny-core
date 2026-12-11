@@ -4,6 +4,7 @@ export * from './record.js';
 export * from './builder.js';
 export * from './liuren.js';
 export * from './qizheng.js';
+export * from './taiyi.js';
 
 export interface RagCanonicalCase {
   readonly caseId: string;

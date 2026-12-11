@@ -1,0 +1,37 @@
+[
+  {
+    "package": "destiny-core",
+    "build": 0,
+    "typecheck": 0
+  },
+  {
+    "package": "canon-zh",
+    "build": 0,
+    "typecheck": 0
+  },
+  {
+    "package": "canon-en",
+    "build": 0,
+    "typecheck": 0
+  },
+  {
+    "package": "plugin-liuren",
+    "build": 0,
+    "typecheck": 0
+  },
+  {
+    "package": "plugin-qizheng",
+    "build": 0,
+    "typecheck": 0
+  },
+  {
+    "package": "plugin-taiyi",
+    "build": 0,
+    "typecheck": 0
+  },
+  {
+    "package": "rag-cases",
+    "build": 0,
+    "typecheck": 0
+  }
+]

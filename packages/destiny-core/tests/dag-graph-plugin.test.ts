@@ -222,7 +222,8 @@ describe('DAG Dual-Mode Executor, Isomorphic Hash, L5 Invariants & Plugin Protoc
       true,
     );
     expect(graph.nodes.some((n) => n.nodeId === 'qizheng:QZ4')).toBe(true);
-    expect(graph.ragSignature.discreteTokens).toContain('taiyi:stub:phase0');
+    expect(graph.nodes.some((n) => n.nodeId === 'taiyi:TY4')).toBe(true);
+    expect(graph.ragSignature.discreteTokens.some((t) => t.startsWith('taiyi:bureau:'))).toBe(true);
     expect(
       graph.observabilityLimitations.some((l) => l.code === 'TAIYI_MODERN_EMPIRICAL_BOUNDARY'),
     ).toBe(true);

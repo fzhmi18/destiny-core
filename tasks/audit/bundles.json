@@ -9,8 +9,8 @@
     {
       "subpath": ".",
       "namespace": {
-        "minifiedBytes": 1551761,
-        "gzipBytes": 517238,
+        "minifiedBytes": 1552578,
+        "gzipBytes": 517595,
         "thirdParty": [
           "@soul-atelier/core",
           "@soul-atelier/xuankong",
@@ -41,8 +41,8 @@
     {
       "subpath": "./types",
       "namespace": {
-        "minifiedBytes": 1376,
-        "gzipBytes": 883,
+        "minifiedBytes": 1402,
+        "gzipBytes": 895,
         "thirdParty": [],
         "warnings": []
       },
@@ -57,14 +57,14 @@
     {
       "subpath": "./kernel",
       "namespace": {
-        "minifiedBytes": 304761,
-        "gzipBytes": 106023,
+        "minifiedBytes": 305694,
+        "gzipBytes": 106420,
         "thirdParty": [
           "astronomy-engine",
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects"
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects"
         ]
       },
       "selectiveSymbol": "sha256Hex",
@@ -73,7 +73,7 @@
         "gzipBytes": 1169,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects"
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects"
         ]
       }
     },
@@ -96,8 +96,8 @@
     {
       "subpath": "./graph",
       "namespace": {
-        "minifiedBytes": 1492201,
-        "gzipBytes": 494608,
+        "minifiedBytes": 1492676,
+        "gzipBytes": 494758,
         "thirdParty": [
           "@soul-atelier/core",
           "@soul-atelier/xuankong",
@@ -113,21 +113,22 @@
         ],
         "warnings": [
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -140,21 +141,22 @@
         ],
         "warnings": [
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -169,10 +171,11 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects"
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects"
         ]
       },
       "selectiveSymbol": "runInvariantChecks",
@@ -184,10 +187,11 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects"
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects"
         ]
       }
     },
@@ -218,9 +222,10 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -234,9 +239,10 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -274,30 +280,34 @@
     {
       "subpath": "./systems/astrology",
       "namespace": {
-        "minifiedBytes": 461253,
-        "gzipBytes": 184573,
+        "minifiedBytes": 461667,
+        "gzipBytes": 184688,
         "thirdParty": [
           "astronomy-engine",
           "caelus"
         ],
-        "warnings": []
+        "warnings": [
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects"
+        ]
       },
       "selectiveSymbol": "planetLongitude",
       "selective": {
-        "minifiedBytes": 442380,
-        "gzipBytes": 176889,
+        "minifiedBytes": 442794,
+        "gzipBytes": 177024,
         "thirdParty": [
           "astronomy-engine",
           "caelus"
         ],
-        "warnings": []
+        "warnings": [
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects"
+        ]
       }
     },
     {
       "subpath": "./systems/liuyao",
       "namespace": {
-        "minifiedBytes": 13519,
-        "gzipBytes": 4642,
+        "minifiedBytes": 13554,
+        "gzipBytes": 4660,
         "thirdParty": [],
         "warnings": [
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
@@ -306,8 +316,8 @@
       },
       "selectiveSymbol": "evaluateLiuyao",
       "selective": {
-        "minifiedBytes": 13301,
-        "gzipBytes": 4516,
+        "minifiedBytes": 13336,
+        "gzipBytes": 4534,
         "thirdParty": [],
         "warnings": [
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
@@ -322,7 +332,7 @@
         "gzipBytes": 3420,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
@@ -333,7 +343,7 @@
         "gzipBytes": 3350,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
@@ -346,7 +356,7 @@
         "gzipBytes": 2835,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
@@ -357,7 +367,7 @@
         "gzipBytes": 2785,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
@@ -392,7 +402,7 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
@@ -405,7 +415,7 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
@@ -423,11 +433,12 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -442,11 +453,12 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -461,9 +473,10 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects"
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects"
         ]
       },
       "selectiveSymbol": "synthesizeEvidence",
@@ -475,17 +488,18 @@
           "tyme4ts"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects"
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects"
         ]
       }
     },
     {
       "subpath": "./projectors",
       "namespace": {
-        "minifiedBytes": 1450371,
-        "gzipBytes": 479776,
+        "minifiedBytes": 1450785,
+        "gzipBytes": 479922,
         "thirdParty": [
           "astronomy-engine",
           "caelus",
@@ -499,27 +513,28 @@
         ],
         "warnings": [
           "Ignoring this import because \"packages/destiny-core/dist/chunk-HOTJI6U5.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-HET6QPMN.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7M3PVOOI.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-SJXFUZ2C.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-GGV3L7SO.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-I4ZIVIBU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -534,27 +549,28 @@
         ],
         "warnings": [
           "Ignoring this import because \"packages/destiny-core/dist/chunk-HOTJI6U5.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-HET6QPMN.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7M3PVOOI.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-SJXFUZ2C.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-GGV3L7SO.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-I4ZIVIBU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -570,28 +586,29 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-HET6QPMN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-XXJGHXU4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7M3PVOOI.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-H7KVLWLZ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-SJXFUZ2C.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-GGV3L7SO.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-I4ZIVIBU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -605,28 +622,29 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-HET6QPMN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-XXJGHXU4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7M3PVOOI.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-H7KVLWLZ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-SJXFUZ2C.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-GGV3L7SO.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-I4ZIVIBU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -642,10 +660,11 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -659,10 +678,11 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -670,8 +690,8 @@
     {
       "subpath": "./projectors/synastry",
       "namespace": {
-        "minifiedBytes": 1306620,
-        "gzipBytes": 433430,
+        "minifiedBytes": 1307034,
+        "gzipBytes": 433619,
         "thirdParty": [
           "astronomy-engine",
           "caelus",
@@ -684,12 +704,13 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -703,12 +724,13 @@
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -740,28 +762,29 @@
         "gzipBytes": 5211,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-HET6QPMN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-XXJGHXU4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7M3PVOOI.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-H7KVLWLZ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-SJXFUZ2C.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-GGV3L7SO.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-I4ZIVIBU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
@@ -771,28 +794,29 @@
         "gzipBytes": 3247,
         "thirdParty": [],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-HET6QPMN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-XXJGHXU4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7M3PVOOI.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-H7KVLWLZ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-XKO4EDN2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-DRWJ3U2W.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-SJXFUZ2C.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-V7U3WK4E.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-GGV3L7SO.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-I4ZIVIBU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-LW54AWGJ.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-GDZ34TWU.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-5HB7HVI4.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-AOSTQANL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-M2WDT26K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-SSRSPUWP.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-CQYN74WR.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3ZZHP5XT.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZOTNMILH.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-WM6KLCIA.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-4X47YFBL.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }
@@ -801,44 +825,46 @@
       "subpath": "./projectors/auspicious",
       "namespace": {
         "minifiedBytes": 488518,
-        "gzipBytes": 156573,
+        "gzipBytes": 156564,
         "thirdParty": [
           "astronomy-engine",
           "tyme4ts",
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       },
       "selectiveSymbol": "projectAuspicious",
       "selective": {
         "minifiedBytes": 488518,
-        "gzipBytes": 156576,
+        "gzipBytes": 156569,
         "thirdParty": [
           "astronomy-engine",
           "tyme4ts",
           "zod"
         ],
         "warnings": [
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-LAOCHD5P.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-7X2IW3XD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-ZCY3PMJ7.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5DDII2Z4.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-5T7EAEOU.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-UO2JRY7K.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-NXUICFD2.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-2SMJFRUD.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-STGJURBO.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-3K3K7I6N.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-EC5GWD5K.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-C6QRCIMB.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7RKWDHIS.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-7MV2HS6H.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-VP2G6MYN.js\" was marked as having no side effects",
-          "Ignoring this import because \"packages/destiny-core/dist/chunk-Z4PRGE2B.js\" was marked as having no side effects",
+          "Ignoring this import because \"packages/destiny-core/dist/chunk-TEXSAJ4A.js\" was marked as having no side effects",
           "Ignoring this import because \"packages/destiny-core/dist/chunk-OHUSPA3J.js\" was marked as having no side effects"
         ]
       }

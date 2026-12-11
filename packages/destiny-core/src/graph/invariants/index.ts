@@ -7,6 +7,7 @@ import type { AnyMetaphysicsPlugin } from '../../plugin/index.js';
 import { CONFIDENCE_RANK } from '../../types/index.js';
 import { computeDestinyGraphHash } from '../serializer.js';
 import { checkPhase3Invariants } from './phase3.js';
+import { verifyKlineSeriesInvariants, type BaziKlineSeries } from '../../projectors/kline/index.js';
 export { checkPhase3Invariants } from './phase3.js';
 import type {
   DestinyGraph,
@@ -212,7 +213,10 @@ function checkHashAndPluginInvariants(
  */
 export function runInvariantChecks(
   graph: DestinyGraph,
-  options?: { readonly plugins?: readonly AnyMetaphysicsPlugin[] },
+  options?: {
+    readonly plugins?: readonly AnyMetaphysicsPlugin[];
+    readonly klineSeries?: readonly BaziKlineSeries[];
+  },
 ): InvariantCheckReport {
   const violations: InvariantViolation[] = [];
   const plugins = options?.plugins ?? [];
@@ -222,11 +226,14 @@ export function runInvariantChecks(
   checkTimeAndPillarInvariants(graph, violations);
   checkHashAndPluginInvariants(graph, plugins, violations);
   violations.push(...checkPhase3Invariants(graph));
+  for (const series of options?.klineSeries ?? []) {
+    violations.push(...verifyKlineSeriesInvariants(series, undefined, graph));
+  }
 
   const hasError = violations.some((v) => v.severity === 'error');
   return {
     passed: !hasError,
-    checkedCount: 8 + plugins.length,
+    checkedCount: 8 + plugins.length + (options?.klineSeries?.length ?? 0),
     violations,
   };
 }

@@ -1,0 +1,269 @@
+
+> destiny-core-monorepo@1.0.0 build D:\AI\Github\mingli\destiny-core
+> corepack pnpm --filter destiny-core run build && corepack pnpm -r --filter !destiny-core run build
+
+
+> destiny-core@1.0.0 build D:\AI\Github\mingli\destiny-core\packages\destiny-core
+> tsup
+
+CLI Building entry: {"internal/hash":"src/kernel/hash-sha256.ts","internal/overlay":"src/graph/overlay-engine.ts","internal/serializer":"src/graph/serializer.ts","index":"src/index.ts","types/index":"src/types/index.ts","kernel/index":"src/kernel/index.ts","primitives/index":"src/primitives/index.ts","graph/index":"src/graph/index.ts","graph/invariants/index":"src/graph/invariants/index.ts","plugin/index":"src/plugin/index.ts","systems/bazi/index":"src/systems/bazi/index.ts","systems/ziwei/index":"src/systems/ziwei/index.ts","systems/astrology/index":"src/systems/astrology/index.ts","systems/liuyao/index":"src/systems/liuyao/index.ts","systems/qimen/index":"src/systems/qimen/index.ts","systems/meihua/index":"src/systems/meihua/index.ts","systems/cards/index":"src/systems/cards/index.ts","systems/almanac/index":"src/systems/almanac/index.ts","systems/fengshui/index":"src/systems/fengshui/index.ts","synthesis/index":"src/synthesis/index.ts","projectors/index":"src/projectors/index.ts","projectors/workbench/index":"src/projectors/workbench/index.ts","projectors/kline/index":"src/projectors/kline/index.ts","projectors/synastry/index":"src/projectors/synastry/index.ts","projectors/naming/index":"src/projectors/naming/index.ts","projectors/auspicious/index":"src/projectors/auspicious/index.ts","verifier/index":"src/verifier/index.ts"}
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\destiny-core\tsup.config.ts
+CLI Target: es2022
+CLI Cleaning output folder
+ESM Build start
+DTS Build start
+ESM dist\projectors\naming\index.js         333.00 B
+ESM dist\systems\cards\index.js             199.00 B
+ESM dist\systems\almanac\index.js           247.00 B
+ESM dist\synthesis\index.js                 286.00 B
+ESM dist\projectors\workbench\index.js      983.00 B
+ESM dist\systems\fengshui\index.js          451.00 B
+ESM dist\projectors\auspicious\index.js     502.00 B
+ESM dist\graph\invariants\index.js          424.00 B
+ESM dist\verifier\index.js                  966.00 B
+ESM dist\plugin\index.js                    154.00 B
+ESM dist\projectors\index.js                1.42 KB
+ESM dist\projectors\kline\index.js          360.00 B
+ESM dist\systems\bazi\index.js              1.67 KB
+ESM dist\projectors\synastry\index.js       449.00 B
+ESM dist\systems\liuyao\index.js            388.00 B
+ESM dist\systems\qimen\index.js             300.00 B
+ESM dist\systems\astrology\index.js         829.00 B
+ESM dist\internal\overlay.js                309.00 B
+ESM dist\systems\meihua\index.js            265.00 B
+ESM dist\internal\hash.js                   163.00 B
+ESM dist\systems\ziwei\index.js             569.00 B
+ESM dist\chunk-HMKK2BXC.js                  3.08 KB
+ESM dist\chunk-HOTJI6U5.js                  1.42 KB
+ESM dist\internal\serializer.js             415.00 B
+ESM dist\types\index.js                     205.00 B
+ESM dist\chunk-IUS7DZMQ.js                  5.33 KB
+ESM dist\primitives\index.js                1.30 KB
+ESM dist\index.js                           7.52 KB
+ESM dist\kernel\index.js                    1.24 KB
+ESM dist\graph\index.js                     1.39 KB
+ESM dist\chunk-725INHK6.js                  8.68 KB
+ESM dist\chunk-5DDII2Z4.js                  2.97 KB
+ESM dist\chunk-B6HPMM46.js                  11.08 KB
+ESM dist\chunk-NZXBKHMS.js                  5.96 KB
+ESM dist\chunk-XKO4EDN2.js                  5.54 KB
+ESM dist\chunk-KCWGDHKT.js                  15.23 KB
+ESM dist\chunk-HDAANJQM.js                  7.45 KB
+ESM dist\chunk-I4ZIVIBU.js                  1.56 KB
+ESM dist\chunk-7FADNMGS.js                  7.01 KB
+ESM dist\chunk-NGYZH74M.js                  17.57 KB
+ESM dist\chunk-LW54AWGJ.js                  175.00 B
+ESM dist\chunk-CQYN74WR.js                  179.00 B
+ESM dist\chunk-Y3BTZ4R3.js                  22.81 KB
+ESM dist\chunk-E5AM7URX.js                  9.15 KB
+ESM dist\chunk-QWA7PYNT.js                  24.02 KB
+ESM dist\chunk-TQ4C2FRX.js                  4.67 KB
+ESM dist\chunk-4X47YFBL.js                  3.11 KB
+ESM dist\chunk-WM6KLCIA.js                  8.99 KB
+ESM dist\chunk-NXUICFD2.js                  290.00 B
+ESM dist\chunk-C6QRCIMB.js                  5.99 KB
+ESM dist\chunk-Q7IKJM4A.js                  24.16 KB
+ESM dist\chunk-7MV2HS6H.js                  1.42 KB
+ESM dist\chunk-VP2G6MYN.js                  5.23 KB
+ESM dist\chunk-TEXSAJ4A.js                  1.96 KB
+ESM dist\chunk-EC5GWD5K.js                  10.76 KB
+ESM dist\chunk-UO2JRY7K.js                  14.42 KB
+ESM dist\chunk-CNTTD3DV.js                  52.68 KB
+ESM dist\chunk-OHUSPA3J.js                  36.76 KB
+ESM dist\chunk-PTTIWWDN.js                  151.71 KB
+ESM dist\projectors\naming\index.js.map     69.00 B
+ESM dist\systems\cards\index.js.map         69.00 B
+ESM dist\systems\almanac\index.js.map       69.00 B
+ESM dist\systems\fengshui\index.js.map      69.00 B
+ESM dist\projectors\workbench\index.js.map  69.00 B
+ESM dist\systems\bazi\index.js.map          69.00 B
+ESM dist\graph\invariants\index.js.map      69.00 B
+ESM dist\projectors\auspicious\index.js.map 69.00 B
+ESM dist\projectors\kline\index.js.map      69.00 B
+ESM dist\projectors\synastry\index.js.map   69.00 B
+ESM dist\systems\qimen\index.js.map         69.00 B
+ESM dist\systems\liuyao\index.js.map        69.00 B
+ESM dist\systems\astrology\index.js.map     69.00 B
+ESM dist\systems\meihua\index.js.map        69.00 B
+ESM dist\chunk-HMKK2BXC.js.map              7.02 KB
+ESM dist\systems\ziwei\index.js.map         69.00 B
+ESM dist\internal\overlay.js.map            71.00 B
+ESM dist\verifier\index.js.map              69.00 B
+ESM dist\projectors\index.js.map            69.00 B
+ESM dist\internal\hash.js.map               68.00 B
+ESM dist\chunk-HOTJI6U5.js.map              3.62 KB
+ESM dist\primitives\index.js.map            69.00 B
+ESM dist\internal\serializer.js.map         74.00 B
+ESM dist\plugin\index.js.map                69.00 B
+ESM dist\chunk-IUS7DZMQ.js.map              12.64 KB
+ESM dist\synthesis\index.js.map             69.00 B
+ESM dist\types\index.js.map                 69.00 B
+ESM dist\index.js.map                       69.00 B
+ESM dist\chunk-725INHK6.js.map              19.67 KB
+ESM dist\chunk-B6HPMM46.js.map              28.38 KB
+ESM dist\kernel\index.js.map                69.00 B
+ESM dist\chunk-5DDII2Z4.js.map              6.67 KB
+ESM dist\chunk-XKO4EDN2.js.map              13.85 KB
+ESM dist\graph\index.js.map                 69.00 B
+ESM dist\chunk-KCWGDHKT.js.map              35.88 KB
+ESM dist\chunk-7FADNMGS.js.map              17.75 KB
+ESM dist\chunk-NGYZH74M.js.map              41.62 KB
+ESM dist\chunk-E5AM7URX.js.map              20.60 KB
+ESM dist\chunk-LW54AWGJ.js.map              424.00 B
+ESM dist\chunk-Y3BTZ4R3.js.map              53.93 KB
+ESM dist\chunk-HDAANJQM.js.map              20.34 KB
+ESM dist\chunk-CQYN74WR.js.map              236.00 B
+ESM dist\chunk-WM6KLCIA.js.map              23.00 KB
+ESM dist\chunk-4X47YFBL.js.map              6.63 KB
+ESM dist\chunk-TQ4C2FRX.js.map              12.44 KB
+ESM dist\chunk-I4ZIVIBU.js.map              5.87 KB
+ESM dist\chunk-Q7IKJM4A.js.map              58.22 KB
+ESM dist\chunk-QWA7PYNT.js.map              53.95 KB
+ESM dist\chunk-7MV2HS6H.js.map              2.88 KB
+ESM dist\chunk-TEXSAJ4A.js.map              8.28 KB
+ESM dist\chunk-C6QRCIMB.js.map              13.42 KB
+ESM dist\chunk-NXUICFD2.js.map              548.00 B
+ESM dist\chunk-EC5GWD5K.js.map              25.25 KB
+ESM dist\chunk-OHUSPA3J.js.map              97.70 KB
+ESM dist\chunk-CNTTD3DV.js.map              131.04 KB
+ESM dist\chunk-UO2JRY7K.js.map              37.07 KB
+ESM dist\chunk-NZXBKHMS.js.map              16.39 KB
+ESM dist\chunk-PTTIWWDN.js.map              355.97 KB
+ESM dist\chunk-VP2G6MYN.js.map              13.50 KB
+ESM ⚡️ Build success in 650ms
+DTS ⚡️ Build success in 26159ms
+DTS dist\index.d.ts                           14.06 KB
+DTS dist\types\index.d.ts                     961.00 B
+DTS dist\internal\overlay.d.ts                1.02 KB
+DTS dist\internal\serializer.d.ts             2.03 KB
+DTS dist\internal\hash.d.ts                   789.00 B
+DTS dist\projectors\kline\index.d.ts          3.18 KB
+DTS dist\systems\cards\index.d.ts             273.00 B
+DTS dist\systems\fengshui\index.d.ts          457.00 B
+DTS dist\systems\meihua\index.d.ts            343.00 B
+DTS dist\systems\qimen\index.d.ts             431.00 B
+DTS dist\graph\invariants\index.d.ts          1.31 KB
+DTS dist\projectors\naming\index.d.ts         4.39 KB
+DTS dist\projectors\synastry\index.d.ts       3.46 KB
+DTS dist\systems\almanac\index.d.ts           1.29 KB
+DTS dist\systems\liuyao\index.d.ts            4.45 KB
+DTS dist\systems\astrology\index.d.ts         8.23 KB
+DTS dist\systems\ziwei\index.d.ts             6.94 KB
+DTS dist\graph\index.d.ts                     5.07 KB
+DTS dist\kernel\index.d.ts                    4.94 KB
+DTS dist\primitives\index.d.ts                8.65 KB
+DTS dist\projectors\auspicious\index.d.ts     9.40 KB
+DTS dist\projectors\index.d.ts                3.25 KB
+DTS dist\systems\bazi\index.d.ts              17.23 KB
+DTS dist\verifier\index.d.ts                  1.22 KB
+DTS dist\synthesis\index.d.ts                 639.00 B
+DTS dist\projectors\workbench\index.d.ts      593.00 B
+DTS dist\plugin\index.d.ts                    670.00 B
+DTS dist\dynamic-types-B9Gi-YQD.d.ts          3.01 KB
+DTS dist\engine-vQl7u3vp.d.ts                 1.34 KB
+DTS dist\engine-CJeXJURa.d.ts                 3.06 KB
+DTS dist\rules-BWfWbI3r.d.ts                  1.55 KB
+DTS dist\engine-2sVg5SKP.d.ts                 1.48 KB
+DTS dist\casting-GOOZxIuX.d.ts                863.00 B
+DTS dist\hexagrams-topology-Dh3mwRrl.d.ts     3.99 KB
+DTS dist\engine-bDBe6SpU.d.ts                 2.39 KB
+DTS dist\profile-lljXkbdf.d.ts                791.00 B
+DTS dist\profile-BgVwJ3ol.d.ts                1.24 KB
+DTS dist\evidence-yaVZLbyL.d.ts               786.00 B
+DTS dist\temporal-alignment-B0Oc1He_.d.ts     3.18 KB
+DTS dist\seeded-rng-g7DY6FJe.d.ts             558.00 B
+DTS dist\wuxing-ganzhi-Zzl8qXsg.d.ts          2.56 KB
+DTS dist\rule-profile-Bsq0729_.d.ts           3.10 KB
+DTS dist\common-qhZs6sMt.d.ts                 2.33 KB
+DTS dist\aspects-CvEcFQko.d.ts                3.17 KB
+DTS dist\relation-state-machine-Cu3rMxuf.d.ts 3.75 KB
+DTS dist\rule-overlay-Xy2zmdKR.d.ts           3.65 KB
+DTS dist\canonical-time.types-CWi1gDbO.d.ts   14.54 KB
+DTS dist\dag-executor-DLYpiFu8.d.ts           29.00 KB
+Scope: 6 of 8 workspace projects
+packages/plugin-liuren build$ tsup
+packages/canon-zh build$ tsup
+packages/canon-en build$ tsup
+packages/plugin-qizheng build$ tsup
+packages/canon-en build: CLI Building entry: src/index.ts
+packages/canon-en build: CLI Using tsconfig: tsconfig.json
+packages/canon-en build: CLI tsup v8.5.1
+packages/canon-en build: CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\canon-en\tsup.config.ts
+packages/canon-en build: CLI Target: es2022
+packages/canon-en build: CLI Cleaning output folder
+packages/canon-en build: ESM Build start
+packages/canon-zh build: CLI Building entry: src/index.ts
+packages/canon-zh build: CLI Using tsconfig: tsconfig.json
+packages/canon-zh build: CLI tsup v8.5.1
+packages/canon-zh build: CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\canon-zh\tsup.config.ts
+packages/canon-zh build: CLI Target: es2022
+packages/plugin-qizheng build: CLI Building entry: src/index.ts
+packages/canon-zh build: CLI Cleaning output folder
+packages/plugin-liuren build: CLI Building entry: src/index.ts
+packages/plugin-qizheng build: CLI Using tsconfig: tsconfig.json
+packages/plugin-qizheng build: CLI tsup v8.5.1
+packages/plugin-qizheng build: CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\plugin-qizheng\tsup.config.ts
+packages/canon-zh build: ESM Build start
+packages/plugin-liuren build: CLI Using tsconfig: tsconfig.json
+packages/plugin-liuren build: CLI tsup v8.5.1
+packages/plugin-liuren build: CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\plugin-liuren\tsup.config.ts
+packages/plugin-liuren build: CLI Target: es2022
+packages/plugin-liuren build: CLI Cleaning output folder
+packages/plugin-qizheng build: CLI Target: es2022
+packages/plugin-liuren build: ESM Build start
+packages/plugin-qizheng build: CLI Cleaning output folder
+packages/plugin-qizheng build: ESM Build start
+packages/canon-en build: ESM dist\index.js 115.04 KB
+packages/canon-en build: ESM ⚡️ Build success in 185ms
+packages/canon-zh build: ESM dist\index.js 186.76 KB
+packages/canon-zh build: ESM ⚡️ Build success in 288ms
+packages/plugin-liuren build: ESM dist\index.js 60.74 KB
+packages/plugin-liuren build: ESM ⚡️ Build success in 444ms
+packages/plugin-qizheng build: ESM dist\index.js 59.73 KB
+packages/plugin-qizheng build: ESM ⚡️ Build success in 440ms
+packages/canon-en build: DTS Build start
+packages/plugin-qizheng build: DTS Build start
+packages/canon-zh build: DTS Build start
+packages/plugin-liuren build: DTS Build start
+packages/canon-en build: DTS ⚡️ Build success in 1392ms
+packages/canon-en build: DTS dist\index.d.ts 749.00 B
+packages/canon-zh build: DTS ⚡️ Build success in 1542ms
+packages/canon-zh build: DTS dist\index.d.ts 764.00 B
+packages/canon-en build: Done
+packages/plugin-taiyi build$ tsup
+packages/canon-zh build: Done
+packages/rag-cases build$ tsup
+packages/rag-cases build: CLI Building entry: src/index.ts
+packages/rag-cases build: CLI Using tsconfig: tsconfig.json
+packages/rag-cases build: CLI tsup v8.5.1
+packages/rag-cases build: CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\rag-cases\tsup.config.ts
+packages/rag-cases build: CLI Target: es2022
+packages/rag-cases build: CLI Cleaning output folder
+packages/rag-cases build: ESM Build start
+packages/plugin-taiyi build: CLI Building entry: src/index.ts
+packages/plugin-taiyi build: CLI Using tsconfig: tsconfig.json
+packages/plugin-taiyi build: CLI tsup v8.5.1
+packages/plugin-taiyi build: CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\plugin-taiyi\tsup.config.ts
+packages/plugin-taiyi build: CLI Target: es2022
+packages/plugin-taiyi build: CLI Cleaning output folder
+packages/plugin-taiyi build: ESM Build start
+packages/plugin-liuren build: DTS ⚡️ Build success in 2872ms
+packages/plugin-liuren build: DTS dist\index.d.ts 20.04 KB
+packages/plugin-qizheng build: DTS ⚡️ Build success in 2934ms
+packages/plugin-qizheng build: DTS dist\index.d.ts 86.29 KB
+packages/rag-cases build: ESM dist\index.js 10.39 KB
+packages/rag-cases build: ESM ⚡️ Build success in 152ms
+packages/plugin-qizheng build: Done
+packages/plugin-liuren build: Done
+packages/plugin-taiyi build: ESM dist\index.js 56.38 KB
+packages/plugin-taiyi build: ESM ⚡️ Build success in 253ms
+packages/rag-cases build: DTS Build start
+packages/plugin-taiyi build: DTS Build start
+packages/rag-cases build: DTS ⚡️ Build success in 1341ms
+packages/rag-cases build: DTS dist\index.d.ts 5.76 KB
+packages/rag-cases build: Done
+packages/plugin-taiyi build: DTS ⚡️ Build success in 2030ms
+packages/plugin-taiyi build: DTS dist\index.d.ts 72.89 KB
+packages/plugin-taiyi build: Done

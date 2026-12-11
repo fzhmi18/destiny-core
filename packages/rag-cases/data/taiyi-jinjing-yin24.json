@@ -1,0 +1,50 @@
+{
+  "sourceWork": "太乙金鏡式經（四庫全書本）",
+  "section": "卷三・陰局天目地目計神主客大小將立成・一至二十四局",
+  "sourceUrl": "https://zh.wikisource.org/w/index.php?title=太乙金鏡式經_(四庫全書本)/卷03&oldid=773933",
+  "rights": "public_domain_original_numeric_facts_only",
+  "collationStatus": "transcription_reference_not_facsimile_collated",
+  "columns": ["taiyiPalace", "wenchangRingIndex", "hostCount", "shijiRingIndex", "guestCount"],
+  "disagreements": [
+    {
+      "bureau": 11,
+      "printedGuest": 36,
+      "formulaGuest": 26,
+      "status": "pending_facsimile_collation",
+      "ledger": "1 + 3 + 4 + 9 + 2 + 7 = 26"
+    },
+    {
+      "bureau": 15,
+      "printedGuest": 29,
+      "formulaGuest": 25,
+      "status": "pending_facsimile_collation",
+      "ledger": "7 + 6 + 1 + 8 + 3 = 25"
+    }
+  ],
+  "rows": [
+    [9, 3, 5, 10, 29],
+    [9, 4, 4, 13, 17],
+    [9, 5, 1, 15, 16],
+    [8, 6, 25, 1, 33],
+    [8, 6, 25, 3, 30],
+    [8, 7, 17, 5, 26],
+    [7, 8, 2, 7, 3],
+    [7, 9, 1, 10, 7],
+    [7, 10, 7, 12, 33],
+    [6, 11, 1, 14, 34],
+    [6, 12, 6, 1, 36],
+    [6, 13, 35, 3, 23],
+    [4, 14, 12, 5, 37],
+    [4, 15, 12, 8, 27],
+    [4, 0, 11, 10, 29],
+    [3, 1, 1, 12, 15],
+    [3, 2, 3, 15, 9],
+    [3, 2, 3, 0, 8],
+    [2, 3, 14, 2, 16],
+    [2, 4, 13, 5, 10],
+    [2, 5, 10, 7, 1],
+    [1, 6, 24, 9, 14],
+    [1, 6, 24, 11, 7],
+    [1, 7, 16, 13, 1]
+  ]
+}

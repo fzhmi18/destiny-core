@@ -10,9 +10,14 @@
       "exitCode": 0
     }
   ],
-  "suites": 27,
-  "testsPerRuntime": 848,
-  "graphComparisons": 502,
+  "suites": 59,
+  "reportedSuites": 59,
+  "capturedSuites": {
+    "node": 59,
+    "worker": 59
+  },
+  "testsPerRuntime": 1351,
+  "graphComparisons": 540,
   "mismatches": [],
   "passed": true
 }

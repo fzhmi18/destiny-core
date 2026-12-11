@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "pluginVersion": "0.3.0",
+  "published": false,
+  "originalReleaseAcceptancePassed": false,
+  "implementedScope": "source_audited_natal_compound_and_strategy_increment_with_explicit_gaps",
+  "workspacePackages": 7,
+  "typecheckPassed": true,
+  "buildPassed": true,
+  "tests": {
+    "passed": true,
+    "files": 58,
+    "count": 1319,
+    "taiyiFiles": 14,
+    "taiyiTests": 142,
+    "printedRows": 96,
+    "fullyMatchingPrintedRows": 92,
+    "printedDisagreements": 4,
+    "facsimileCorrectedMatchingRows": 93,
+    "facsimileCollatedDisputes": 4,
+    "truePrintedNumericalVariants": 3
+  },
+  "lint": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0,
+    "controlledEscapes": 0
+  },
+  "isomorphismPassed": true,
+  "license": {
+    "passed": false,
+    "checked": 256,
+    "strictViolations": 21,
+    "declaredGplAgplLgpl": 0,
+    "requiredReachableViolations": 21,
+    "remediated": 0
+  },
+  "pendingClassicalRules": [
+    "ancient_hour_door_shishi_calibration",
+    "rendao_dignity_and_huayao_full_tables",
+    "tixie_full_printed_example_semantic_collation",
+    "rendao_internally_conflicting_printed_examples",
+    "classical_winner_seasonal_rescue_rules",
+    "day_accumulation_historical_calendar_anchor"
+  ],
+  "additionalIncompleteScopes": [
+    "full_year_stem_pianlu_dignity_independent_examples"
+  ],
+  "blockers": [
+    "remaining_classical_calibration_and_semantic_collation",
+    "21_existing_license_policy_violations",
+    "earlier_system_completeness_boundaries"
+  ]
+}

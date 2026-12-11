@@ -141,22 +141,31 @@ function contactKind(same: boolean, left: string, right: string): string {
   if (left === right && left === 'lu') return 'stacked_lu';
   return left === right && left === 'ji' ? 'stacked_ji' : 'overlay';
 }
-function locate(chart: IztroChart, star: string): number | null {
+function locate(chart: ZiweiPairChart, star: string): number | null {
   return (
     chart.palaces.find((p) => [...p.majorStars, ...p.minorStars].some((s) => s.name === star))
       ?.index ?? null
   );
 }
+export interface ZiweiPairChart {
+  readonly palaces: readonly {
+    readonly index: number;
+    readonly name: string;
+    readonly heavenlyStem: string;
+    readonly majorStars: readonly { readonly name: string }[];
+    readonly minorStars: readonly { readonly name: string }[];
+  }[];
+}
 export function ziweiPairFlying(
-  a: IztroChart,
-  b: IztroChart,
+  a: ZiweiPairChart,
+  b: ZiweiPairChart,
   profile: ZiweiRuleProfile = DEFAULT_ZIWEI_PROFILE,
   mode: 'romance' | 'partnership' = 'romance',
   otherProfile: ZiweiRuleProfile = profile,
 ) {
   const cross = (
-    source: IztroChart,
-    target: IztroChart,
+    source: ZiweiPairChart,
+    target: ZiweiPairChart,
     direction: 'a_to_b' | 'b_to_a',
     rules: ZiweiRuleProfile,
   ) =>

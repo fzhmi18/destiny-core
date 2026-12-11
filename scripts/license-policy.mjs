@@ -1,6 +1,16 @@
-const allowed = new Set(['MIT', 'ISC', 'Apache-2.0']);
+export const productionLicenses = ['MIT', 'ISC', 'Apache-2.0'];
+export const developmentLicenses = [
+  ...productionLicenses,
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  '0BSD',
+  'BlueOak-1.0.0',
+  'Python-2.0',
+  'CC0-1.0',
+];
 /** Conservative SPDX subset: OR permits selection, AND requires every obligation. */
-export function isLicenseAllowed(expression) {
+export function isLicenseAllowed(expression, scope = 'production') {
+  const allowed = new Set(scope === 'development' ? developmentLicenses : productionLicenses);
   if (
     typeof expression !== 'string' ||
     /\b(?:A?GPL|LGPL|SSPL|CPAL|OSL|EUPL)(?:-|\b)/i.test(expression)

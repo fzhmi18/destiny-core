@@ -1,135 +1,112 @@
-import { readdirSync, readFileSync, existsSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { isLicenseAllowed } from './license-policy.mjs';
+import {
+  readdirSync,
+  readFileSync,
+  existsSync,
+  realpathSync,
+  writeFileSync,
+  mkdirSync,
+} from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { isLicenseAllowed, productionLicenses, developmentLicenses } from './license-policy.mjs';
 
-const ROOT = resolve(import.meta.dirname, '..');
+const root = resolve(import.meta.dirname, '..');
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const workspaceFiles = readdirSync(join(root, 'packages'))
+  .map((name) => join(root, 'packages', name, 'package.json'))
+  .filter(existsSync);
 
-const inventory = [];
-
-function extractLicense(pkgJson) {
-  if (typeof pkgJson.license === 'string') {
-    return pkgJson.license;
-  }
-  if (pkgJson.license && typeof pkgJson.license.type === 'string') {
-    return pkgJson.license.type;
-  }
-  if (Array.isArray(pkgJson.licenses) && pkgJson.licenses.length > 0) {
-    return pkgJson.licenses.map((l) => l.type || l).join(' OR ');
-  }
-  return '';
-}
-
-function safeIsDir(p) {
-  try {
-    return statSync(p).isDirectory();
-  } catch {
-    return false;
-  }
-}
-
-function walkPnpmVirtualStore(pnpmDir, violations, checked) {
-  if (!existsSync(pnpmDir)) {
-    return;
-  }
-  for (const storeEntry of readdirSync(pnpmDir)) {
-    if (storeEntry === 'node_modules' || storeEntry.startsWith('.')) {
-      continue;
-    }
-    const innerNm = join(pnpmDir, storeEntry, 'node_modules');
-    if (safeIsDir(innerNm)) {
-      walkNodeModules(innerNm, violations, checked, false);
-    }
+function locate(from, name) {
+  let current = from;
+  while (true) {
+    const file = join(current, 'node_modules', name, 'package.json');
+    if (existsSync(file)) return realpathSync(file);
+    const parent = dirname(current);
+    if (parent === current) return null;
+    current = parent;
   }
 }
 
-function walkNodeModules(nmDir, violations, checked, descendPnpm = true) {
-  if (!existsSync(nmDir)) {
-    return;
-  }
-  if (descendPnpm) {
-    walkPnpmVirtualStore(join(nmDir, '.pnpm'), violations, checked);
-  }
-  for (const entry of readdirSync(nmDir)) {
-    if (entry.startsWith('.')) {
-      continue;
-    }
-    const fullPath = join(nmDir, entry);
-    if (!safeIsDir(fullPath)) {
-      continue;
-    }
-    if (entry.startsWith('@')) {
-      for (const scopedEntry of readdirSync(fullPath)) {
-        const scopedPath = join(fullPath, scopedEntry);
-        if (safeIsDir(scopedPath)) {
-          inspectPackageDir(scopedPath, violations, checked, descendPnpm);
-        }
-      }
-    } else {
-      inspectPackageDir(fullPath, violations, checked, descendPnpm);
-    }
+function licenseOf(pkg) {
+  if (typeof pkg.license === 'string') return pkg.license;
+  if (typeof pkg.license?.type === 'string') return pkg.license.type;
+  return pkg.licenses?.map((license) => license.type || license).join(' OR ') || 'MISSING';
+}
+
+function enqueueRuntime(queue, file, pkg) {
+  for (const name of Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies })) {
+    queue.push({ from: dirname(file), name, optional: name in (pkg.optionalDependencies ?? {}) });
   }
 }
 
-function inspectPackageDir(pkgDir, violations, checked, descendPnpm = true) {
-  const pkgFile = join(pkgDir, 'package.json');
-  if (existsSync(pkgFile)) {
-    const raw = JSON.parse(readFileSync(pkgFile, 'utf8'));
-    const id = `${raw.name ?? pkgDir}@${raw.version ?? '0.0.0'}`;
-    if (!checked.has(id)) {
-      checked.add(id);
-      const lic = extractLicense(raw);
-      inventory.push({ id, license: lic || 'MISSING', allowed: isLicenseAllowed(lic) });
-      if (!isLicenseAllowed(lic)) {
-        violations.push({ id, license: lic || 'MISSING', path: pkgFile });
-      }
-    }
+function inspect(scope, seeds, roots) {
+  const queue = [...seeds],
+    visited = new Set(),
+    packages = [],
+    violations = [],
+    absentOptional = [];
+  const record = (file) => {
+    if (visited.has(file)) return;
+    visited.add(file);
+    const pkg = read(file),
+      license = licenseOf(pkg);
+    const entry = {
+      id: `${pkg.name}@${pkg.version}`,
+      license,
+      allowed: isLicenseAllowed(license, scope),
+    };
+    packages.push(entry);
+    if (!entry.allowed) violations.push(entry);
+    enqueueRuntime(queue, file, pkg);
+  };
+  for (const file of roots) record(realpathSync(file));
+  for (let i = 0; i < queue.length; i++) {
+    const item = queue[i],
+      file = locate(item.from, item.name);
+    if (file) record(file);
+    else if (item.optional) absentOptional.push(item.name);
+    else violations.push({ id: item.name, license: 'UNRESOLVED', allowed: false });
   }
-  if (descendPnpm) {
-    walkNodeModules(join(pkgDir, 'node_modules'), violations, checked, true);
-  }
+  packages.sort((a, b) => a.id.localeCompare(b.id));
+  return {
+    checked: packages.length,
+    passed: !violations.length,
+    packages,
+    violations,
+    absentOptional: [...new Set(absentOptional)].sort(),
+  };
 }
 
-const violations = [];
-const checked = new Set();
-
-inspectPackageDir(ROOT, violations, checked);
-const pkgsDir = join(ROOT, 'packages');
-if (existsSync(pkgsDir)) {
-  for (const dir of readdirSync(pkgsDir)) {
-    const p = join(pkgsDir, dir);
-    if (safeIsDir(p)) {
-      inspectPackageDir(p, violations, checked);
-    }
-  }
-}
-walkNodeModules(join(ROOT, 'node_modules'), violations, checked, true);
-
-mkdirSync(join(ROOT, 'tasks/audit'), { recursive: true });
-writeFileSync(
-  join(ROOT, 'tasks/audit/licenses.json'),
-  JSON.stringify(
-    {
-      policy: ['MIT', 'ISC', 'Apache-2.0'],
-      scope:
-        'All installed production, development and workspace packages; uninstalled optional platform binaries are not license-certified.',
-      checked: checked.size,
-      passed: violations.length === 0,
-      packages: inventory.sort((a, b) => (a.id < b.id ? -1 : 1)),
-      violations: violations.map(({ id, license }) => ({ id, license })),
-    },
-    null,
-    2,
-  ) + '\n',
+const devSeeds = [join(root, 'package.json'), ...workspaceFiles].flatMap((file) =>
+  Object.keys(read(file).devDependencies ?? {}).map((name) => ({
+    from: dirname(file),
+    name,
+    optional: false,
+  })),
 );
-
-if (violations.length > 0) {
-  console.error('[LICENSE GATE FAILED] Disallowed or missing licenses detected:');
-  for (const v of violations) {
-    console.error(`  - ${v.id}: "${v.license}" (${v.path})`);
-  }
-  process.exit(1);
+const production = inspect('production', [], workspaceFiles);
+const development = inspect('development', devSeeds, []);
+const passed = workspaceFiles.length === 7 && production.passed && development.passed;
+const report = {
+  policy: { production: productionLicenses, development: developmentLicenses },
+  scope:
+    'Seven workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.',
+  workspaces: workspaceFiles.length,
+  checked: production.checked + development.checked,
+  passed,
+  production,
+  development,
+  violations: [...production.violations, ...development.violations],
+};
+mkdirSync(join(root, 'tasks/audit'), { recursive: true });
+writeFileSync(join(root, 'tasks/audit/licenses.json'), JSON.stringify(report, null, 2) + '\n');
+for (const [scope, result] of Object.entries({ production, development })) {
+  console.log(
+    `[LICENSE ${scope.toUpperCase()}] ${result.checked} packages; ${result.violations.length} violations; ${result.absentOptional.length} optional packages absent; passed=${result.passed}`,
+  );
+  for (const violation of result.violations)
+    console.error(`  ${violation.id}: ${violation.license}`);
 }
-
 console.log(
-  `[LICENSE GATE PASSED] Verified ${checked.size} packages across full dependency tree against permissive whitelist.`,
+  `[LICENSE GATE ${passed ? 'PASSED' : 'FAILED'}] ${workspaceFiles.length}/7 workspaces; zero copyleft required in both scopes.`,
 );
+if (!passed) process.exitCode = 1;

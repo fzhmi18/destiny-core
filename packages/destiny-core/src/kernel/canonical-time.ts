@@ -1,4 +1,10 @@
-import { LunarDay, SolarDay } from 'tyme4ts';
+import { SolarDay } from 'tyme4ts';
+import {
+  assertValidCivilParts,
+  InvalidCalendarDateError,
+  InvalidCoordinateError,
+  resolveValidatedLunarDay,
+} from './input-validation.js';
 import type { ConfidenceLevel, YearPillarBoundary, ZiHourSplitMode } from '../types/index.js';
 import { DEFAULT_ORTHODOX_PROFILE } from '../types/index.js';
 import {
@@ -77,8 +83,7 @@ function resolveLunarToCivilParts(
   knownBranch: number | undefined,
   isLateZi: boolean,
 ): CivilDateTimeParts {
-  const signedMonth = lunar.isLeapMonth ? -Math.abs(lunar.month) : Math.abs(lunar.month);
-  const solarDay = LunarDay.fromYmd(lunar.year, signedMonth, lunar.day).getSolarDay();
+  const solarDay = resolveValidatedLunarDay(lunar).getSolarDay();
   const rep =
     precision === 'shichen' && knownBranch !== undefined
       ? shichenRepresentativeTime(knownBranch, isLateZi)
@@ -97,7 +102,7 @@ function normalizeCivilPartsFromInput(input: CanonicalTimeInput): CivilDateTimeP
   const precision = input.timePrecision ?? 'exact';
   if (input.calendar === 'lunar') {
     if (!input.lunar) {
-      throw new RangeError('Lunar calendar mode requires `lunar` input fields.');
+      throw new InvalidCalendarDateError('Lunar calendar mode requires `lunar` input fields.');
     }
     return resolveLunarToCivilParts(
       input.lunar,
@@ -108,8 +113,9 @@ function normalizeCivilPartsFromInput(input: CanonicalTimeInput): CivilDateTimeP
   }
   const base = input.civilParts ?? (input.localIso ? parseLocalIsoParts(input.localIso) : null);
   if (!base) {
-    throw new RangeError('Solar calendar mode requires `localIso` or `civilParts`.');
+    throw new InvalidCalendarDateError('Solar calendar mode requires `localIso` or `civilParts`.');
   }
+  assertValidCivilParts(base);
   if (precision === 'shichen' && input.knownHourBranchIndex !== undefined) {
     const rep = shichenRepresentativeTime(input.knownHourBranchIndex, Boolean(input.isLateZi));
     return { ...base, hour: rep.hour, minute: rep.minute, second: 0 };
@@ -145,11 +151,15 @@ function assertValidObserverAndInput(input: CanonicalTimeInput): void {
   }
   const latOk = Number.isFinite(input.latitudeDeg) && Math.abs(input.latitudeDeg) <= 90;
   if (!latOk) {
-    throw new RangeError(`Invalid latitudeDeg ${input.latitudeDeg}. Must be in [-90, 90].`);
+    throw new InvalidCoordinateError(
+      `Invalid latitudeDeg ${input.latitudeDeg}. Must be in [-90, 90].`,
+    );
   }
   const lonOk = Number.isFinite(input.longitudeDeg) && Math.abs(input.longitudeDeg) <= 180;
   if (!lonOk) {
-    throw new RangeError(`Invalid longitudeDeg ${input.longitudeDeg}. Must be in [-180, 180].`);
+    throw new InvalidCoordinateError(
+      `Invalid longitudeDeg ${input.longitudeDeg}. Must be in [-180, 180].`,
+    );
   }
 }
 

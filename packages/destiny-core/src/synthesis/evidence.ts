@@ -6,6 +6,12 @@ import {
 import type { DagStepDefinition, GraphNode, GraphEdge } from '../graph/index.js';
 import type { SystemId, ThemeDomain } from '../types/index.js';
 export type LifeDomainTag = ThemeDomain;
+export interface SynthesisTemporalContext {
+  /** Defaults to the year containing asOfUtcMs in ianaTimeZone when provided. */
+  readonly referenceYear?: number;
+  readonly asOfUtcMs?: number;
+  readonly ianaTimeZone?: string;
+}
 export interface LifeDomainEvidence {
   readonly id: string;
   readonly systemId: SystemId;
@@ -57,13 +63,10 @@ function classifyRelation(
 }
 export function synthesizeEvidence(
   evidence: readonly LifeDomainEvidence[],
-  options: {
-    readonly referenceYear?: number;
-    readonly asOfUtcMs?: number;
-    readonly ianaTimeZone?: string;
-  } = {},
+  options: SynthesisTemporalContext = {},
 ) {
   validateEvidence(evidence);
+  const referenceYear = resolveReferenceYear(options);
   const relations = evidence.flatMap((a, i) =>
     evidence.slice(i + 1).flatMap((b) => {
       const relation = compareEvidence(a, b);
@@ -71,15 +74,27 @@ export function synthesizeEvidence(
     }),
   );
   const discrepancy =
-    options.referenceYear !== undefined
-      ? computeSpringLichunDiscrepancy(options.referenceYear, options.ianaTimeZone)
+    referenceYear !== undefined
+      ? computeSpringLichunDiscrepancy(referenceYear, options.ianaTimeZone)
       : undefined;
   const warning =
     discrepancy &&
+    discrepancy.hasStaggerAlert &&
     (options.asOfUtcMs === undefined ||
       (options.asOfUtcMs >= discrepancy.windowStartUtcMs &&
         options.asOfUtcMs < discrepancy.windowEndUtcMs));
   return { evidence: [...evidence], relations, boundaryWarning: warning ? discrepancy : null };
+}
+function resolveReferenceYear(options: SynthesisTemporalContext): number | undefined {
+  if (options.asOfUtcMs === undefined) return options.referenceYear;
+  if (!Number.isFinite(options.asOfUtcMs)) throw new RangeError('Invalid synthesis asOfUtcMs.');
+  const year = Number(
+    new Intl.DateTimeFormat('en', {
+      year: 'numeric',
+      timeZone: options.ianaTimeZone ?? 'Asia/Shanghai',
+    }).format(new Date(options.asOfUtcMs)),
+  );
+  return options.referenceYear ?? year;
 }
 function validateEvidence(evidence: readonly LifeDomainEvidence[]): void {
   if (new Set(evidence.map((e) => e.id)).size !== evidence.length)
@@ -116,6 +131,7 @@ export function mapTaggedNodes(
 export function buildSynthesisStep(
   evidence: readonly LifeDomainEvidence[],
   dependsOnSteps: readonly string[],
+  temporalContext: SynthesisTemporalContext = {},
 ): DagStepDefinition {
   return {
     stepId: 'synthesis:L3',
@@ -128,7 +144,7 @@ export function buildSynthesisStep(
           if (nodesById.get(id)?.systemId !== e.systemId)
             throw new RangeError(`Invalid synthesis provenance: ${id}`);
         }
-      const result = synthesizeEvidence(evidence);
+      const result = synthesizeEvidence(evidence, temporalContext);
       const nodes: GraphNode[] = evidence.map((e) => ({
         nodeId: `synthesis:${e.id}`,
         systemId: 'synthesis',
@@ -154,7 +170,34 @@ export function buildSynthesisStep(
         ruleRefs: [],
         clauseKeys: [`synthesis:${r.relationType.toLowerCase()}`],
       }));
-      return { nodes, edges };
+      const warning = result.boundaryWarning;
+      if (warning)
+        nodes.push({
+          nodeId: 'synthesis:boundary_warning',
+          systemId: 'synthesis',
+          kind: 'temporal_boundary_warning',
+          payload: { ...warning },
+          dependsOn: [],
+          confidence: 'exact',
+          themeTags: [],
+          ruleRefs: [],
+          clauseKeys: [warning.alertClauseKey],
+        });
+      return {
+        nodes,
+        edges,
+        limitations: warning
+          ? [
+              {
+                code: 'SPRING_LICHUN_STAGGER',
+                systemId: 'kernel',
+                affectedNodeIds: ['synthesis:boundary_warning'],
+                severity: 'warning',
+                clauseKey: warning.alertClauseKey,
+              },
+            ]
+          : [],
+      };
     },
   };
 }

@@ -1,0 +1,44 @@
+packages/plugin-taiyi/src/accumulation.ts 74ms (unchanged)
+packages/plugin-taiyi/src/adornments.ts 10ms (unchanged)
+packages/plugin-taiyi/src/bailiu.ts 7ms (unchanged)
+packages/plugin-taiyi/src/chart.ts 10ms (unchanged)
+packages/plugin-taiyi/src/counts.ts 9ms (unchanged)
+packages/plugin-taiyi/src/doors.ts 6ms (unchanged)
+packages/plugin-taiyi/src/evaluator.ts 13ms (unchanged)
+packages/plugin-taiyi/src/foundation.ts 6ms
+packages/plugin-taiyi/src/graph.ts 6ms (unchanged)
+packages/plugin-taiyi/src/index.ts 1ms (unchanged)
+packages/plugin-taiyi/src/invariants.ts 4ms (unchanged)
+packages/plugin-taiyi/src/life.ts 10ms
+packages/plugin-taiyi/src/math.ts 3ms (unchanged)
+packages/plugin-taiyi/src/plugin.ts 5ms (unchanged)
+packages/plugin-taiyi/src/profile.ts 5ms (unchanged)
+packages/plugin-taiyi/src/registries/counts.registry.ts 2ms (unchanged)
+packages/plugin-taiyi/src/registries/foundation.registry.ts 3ms (unchanged)
+packages/plugin-taiyi/src/registries/life.registry.ts 2ms (unchanged)
+packages/plugin-taiyi/src/registries/patterns.registry.ts 9ms (unchanged)
+packages/plugin-taiyi/src/registries/strategy.registry.ts 1ms (unchanged)
+packages/plugin-taiyi/src/rendao-accumulation.ts 9ms (unchanged)
+packages/plugin-taiyi/src/rendao-geometry.ts 3ms
+packages/plugin-taiyi/src/rendao-spirits.ts 8ms (unchanged)
+packages/plugin-taiyi/src/strategy.ts 3ms (unchanged)
+packages/plugin-taiyi/src/workbench.ts 5ms (unchanged)
+packages/plugin-taiyi/tests/accumulation.test.ts 4ms (unchanged)
+packages/plugin-taiyi/tests/canon-rag.test.ts 3ms (unchanged)
+packages/plugin-taiyi/tests/chart.test.ts 2ms (unchanged)
+packages/plugin-taiyi/tests/compound.test.ts 2ms (unchanged)
+packages/plugin-taiyi/tests/doors-strategy.test.ts 2ms (unchanged)
+packages/plugin-taiyi/tests/geometry.test.ts 3ms (unchanged)
+packages/plugin-taiyi/tests/golden.test.ts 4ms (unchanged)
+packages/plugin-taiyi/tests/integration.test.ts 5ms (unchanged)
+packages/plugin-taiyi/tests/invariants.test.ts 9ms (unchanged)
+packages/plugin-taiyi/tests/life-chart-integration.test.ts 2ms (unchanged)
+packages/plugin-taiyi/tests/life.test.ts 2ms (unchanged)
+packages/plugin-taiyi/tests/rendao-accumulation.test.ts 2ms (unchanged)
+packages/plugin-taiyi/tests/rendao-completion.test.ts 3ms
+packages/plugin-taiyi/package.json 12ms (unchanged)
+packages/canon-zh/src/registries/taiyi.registry.ts 10ms
+packages/canon-en/src/registries/taiyi.registry.ts 6ms
+packages/rag-cases/data/taiyi-facsimile-collation.json 3ms
+scripts/build-taiyi-cases.mjs 8ms
+scripts/audit-license-paths.mjs 4ms (unchanged)

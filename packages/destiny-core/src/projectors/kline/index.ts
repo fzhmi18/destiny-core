@@ -18,6 +18,10 @@ export interface KlineProvenance {
   readonly dominantTheme: ThemeDomain;
   readonly traceNodeIds: readonly string[];
   readonly traceEdgeIds: readonly string[];
+  /** Annual events are projection-local IDs, never DestinyGraph edge references. */
+  readonly dynamicEventIds: readonly string[];
+  readonly bullishEventIds: readonly string[];
+  readonly bearishEventIds: readonly string[];
   readonly bullishEdgeIds: readonly string[];
   readonly bearishEdgeIds: readonly string[];
   readonly clauseKeys: readonly ClauseKey[];
@@ -154,11 +158,14 @@ function buildFullKlineProvenance(
   return {
     dominantTheme: selectDominantTheme(ev.domainScores),
     traceNodeIds: ['bazi:b1:natal_chart', 'bazi:b5:ziping_pattern', 'bazi:b6:qiongtong_arbiter'],
-    traceEdgeIds: [...natalEdgeIds, ...ev.events.map((e) => `bazi:${e.eventId}`)],
-    bullishEdgeIds: ev.events
+    traceEdgeIds: natalEdgeIds,
+    dynamicEventIds: ev.events.map((e) => `bazi:${e.eventId}`),
+    bullishEdgeIds: [],
+    bearishEdgeIds: [],
+    bullishEventIds: ev.events
       .filter((e) => e.polarity === 'bullish')
       .map((e) => `bazi:${e.eventId}`),
-    bearishEdgeIds: ev.events
+    bearishEventIds: ev.events
       .filter((e) => e.polarity === 'bearish')
       .map((e) => `bazi:${e.eventId}`),
     clauseKeys: [`bazi:qiongtong.${qiongtongGridKey}`, ...ev.events.map((e) => e.clauseKey)],
@@ -280,8 +287,15 @@ export function projectBaziKline(
 export function verifyKlineSeriesInvariants(
   series: BaziKlineSeries,
   expectedB6Primary?: Wuxing,
+  graph?: DestinyGraph,
 ): readonly InvariantViolation[] {
   const violations: InvariantViolation[] = [];
+  const references = graph
+    ? {
+        nodes: new Set(graph.nodes.map((node) => node.nodeId)),
+        edges: new Set(graph.edges.map((edge) => edge.edgeId)),
+      }
+    : undefined;
   if (expectedB6Primary && series.anchoredToB6Primary !== expectedB6Primary) {
     violations.push({
       code: 'INV_KLINE_B6_MISMATCH',
@@ -291,6 +305,9 @@ export function verifyKlineSeriesInvariants(
     });
   }
   for (const bar of series.annualBars) {
+    if (references && bar.provenance) {
+      violations.push(...verifyKlineTraceReferences(bar.provenance, references));
+    }
     const minOC = Math.min(bar.open, bar.close);
     const maxOC = Math.max(bar.open, bar.close);
     const validBounds =
@@ -305,4 +322,30 @@ export function verifyKlineSeriesInvariants(
     }
   }
   return violations;
+}
+
+function verifyKlineTraceReferences(
+  provenance: KlineProvenance,
+  references: { readonly nodes: ReadonlySet<string>; readonly edges: ReadonlySet<string> },
+): readonly InvariantViolation[] {
+  return [
+    { kind: 'NODE', ids: provenance.traceNodeIds, available: references.nodes },
+    {
+      kind: 'EDGE',
+      ids: [...provenance.traceEdgeIds, ...provenance.bullishEdgeIds, ...provenance.bearishEdgeIds],
+      available: references.edges,
+    },
+  ].flatMap(({ kind, ids, available }) => {
+    const missing = ids.filter((id) => !available.has(id));
+    return missing.length
+      ? [
+          {
+            code: `INV_KLINE_DANGLING_${kind}`,
+            severity: 'error' as const,
+            message: `Kline references missing graph ${kind.toLowerCase()} IDs.`,
+            offendingIds: missing,
+          },
+        ]
+      : [];
+  });
 }

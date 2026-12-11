@@ -4,7 +4,7 @@
 数值引擎与原典语料分离，图节点保留信心等级、证据及不可观测限制。
 
 当前主库版本字段为 `1.0.0`，**本地发版审计未全部通过，尚未发布**。
-严格许可证政策的工具链依赖不合格项见 [Phase 4 验收报告](tasks/phase4-acceptance.md)。
+依赖许可证执行生产与开发双口径门禁，历史审计见 [Phase 4 验收报告](tasks/phase4-acceptance.md)。
 各术数已实现能力与仍缺失的流派/原典校勘见 [Phase 3 报告](tasks/phase3-acceptance.md)。
 
 ```ts
@@ -29,12 +29,27 @@ console.log(graph.graphHash, series.annualBars.length);
 | `destiny-core/projectors/{workbench,kline,synastry,naming,auspicious}`、`synthesis`、`verifier` | 工作台、投影、合参、证据与结构化声明核验 |
 | `@destiny-core/canon-zh`、`@destiny-core/canon-en` | 独立的原典术语/释义加载器；English 包执行 zero-CJK 门禁 |
 | `@destiny-core/rag-cases` | 194 条首批古例特征、来源、引擎锁、JSONL 与 SQL 导入模板 |
-| `@destiny-core/plugin-{liuren,qizheng,taiyi}` | 插件扩展脚手架；不等同于完整计算引擎 |
+| `@destiny-core/plugin-{liuren,qizheng,taiyi}` | 已有真实四节点插件；完整能力与待校勘边界见 Phase 5A/5B/[5C 报告](tasks/phase5c-acceptance.md) |
 
 完整可调用契约见 [API](docs/API.md)，所有子路径的 minified/gzip 体积见 [尺寸审计](docs/BUNDLE_SIZES.md)。
 迁移到 DestinyKLine 见 [接入规范](docs/DESTINYKLINE_MIGRATION.md)；私有规则见
 [RuleOverlay SDK](docs/RULE_OVERLAY.md) 和 [可执行例子](packages/destiny-core/examples/private-overlay.ts)。
 案例契约、标注边界与 PostgreSQL/pgvector 导入见 [rag-cases](packages/rag-cases/README.md)。
+
+最小安装使用独立子路径，例如 `destiny-core/kernel`、`destiny-core/systems/bazi`、
+`destiny-core/projectors/kline`。`iztro`、`caelus`、`@soul-atelier/xuankong` 为 optional peer；
+使用紫微、占星、风水时分别安装对应 peer，使用静态汇总全部体系的根入口时须安装三者。
+开发测试保留这些库，生产依赖闭包不强制安装它们。
+
+日期入口严格校验公历月长、闰年与农历实际月长/闰月，不接受滚日。
+`InvalidCalendarDateError.code` 为 `ERR_INVALID_CALENDAR_DATE`，
+`InvalidCoordinateError.code` 为 `ERR_INVALID_COORDINATE`；两者均继承 `RangeError`。
+K 线 full 的 `traceNodeIds` / `traceEdgeIds` 仅引用输入图中的实体，可交给 `packEvidence`；
+`dynamicEventIds` / `bullishEventIds` / `bearishEventIds` 是投影本地事件，不作为图边引用。
+兼容字段 `bullishEdgeIds` / `bearishEdgeIds` 保留为空；数值不受这些证据字段影响。
+通过 `runInvariantChecks(graph, { klineSeries: [series] })` 校验同图引用完整性。
+`buildSynthesisStep` 的第三参接受 `referenceYear`、`asOfUtcMs`、`ianaTimeZone`，
+将春节–立春交错窗告警传播到图限制与工作台；裸择吉也返回标准 `observabilityLimitations`。
 
 ## 本地验证
 
@@ -55,6 +70,10 @@ node scripts/release-audit.mjs
 ```
 
 完整 release audit 使用已安装工具，无网络下载；输出到 `tasks/audit/`，任何失败返回非零。
+许可证生产闭包覆盖全部 7 包的 `dependencies` 和 `optionalDependencies`，仅允许 MIT / ISC / Apache-2.0；
+开发依赖闭包另允许 BSD-2-Clause / BSD-3-Clause / 0BSD / BlueOak-1.0.0 / Python-2.0 / CC0-1.0。
+两种口径均拒绝任何 GPL / AGPL / LGPL / SSPL；未安装的平台可选包在清单中单列。
+ESLint 保持分层规则，`lint` 拒绝任何告警，`audit:lint` 另硬锁零行数逃生舱。
 `audit-isomorphism` 将全量套件分别绑定到编译后 Node ESM 与 browser IIFE 的隔离 VM 全局，
 Worker 环境不提供 process/require/Buffer。它是模拟 Worker 验证，不声称已跑真实浏览器。
 全量测试的原典盘事实比对、边界与不变量仍执行，另对所有捕获的图哈希逐项比较。

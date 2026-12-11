@@ -27,7 +27,7 @@ for (const file of results) {
       });
     });
 }
-const passed = !errors.length && escapes.every((e) => e.reasonPresent);
+const passed = !errors.length && !warnings.length && !escapes.length;
 mkdirSync(resolve(root, 'tasks/audit'), { recursive: true });
 writeFileSync(
   resolve(root, 'tasks/audit/lint.json'),
