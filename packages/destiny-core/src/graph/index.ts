@@ -5,3 +5,4 @@ export * from './overlay-engine.js';
 export * from './profile-diff.js';
 export * from './serializer.js';
 export * from './types.js';
+export * from './phase2.js';

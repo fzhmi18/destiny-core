@@ -1,5 +1,5 @@
 import { diffDestinyGraphs, executeDestinyDag } from '../../graph/index.js';
-import type { DestinyGraph, GraphDiff, RagFeatureSignature } from '../../graph/types.js';
+import type { DestinyGraph, GraphDiff, GraphNode, RagFeatureSignature } from '../../graph/types.js';
 import {
   deriveHourStemFromDayStem,
   ganzhiFromStemBranch,
@@ -70,6 +70,8 @@ export interface BaziMasterInspection {
 }
 
 export interface MasterWorkbenchView {
+  readonly ziweiInspection?: readonly GraphNode[];
+  readonly astrologyInspection?: readonly GraphNode[];
   readonly graphHash: string;
   readonly timeAudit: CanonicalTimeContext;
   readonly temporalAlignment?: TemporalAlignment;
@@ -179,6 +181,7 @@ function buildTwelveShichenCandidates(params: {
 }
 
 export interface ProjectMasterWorkbenchParams {
+  readonly comparisonGraphs?: readonly DestinyGraph[];
   readonly graph: DestinyGraph;
   readonly timeInputForProfileCompare?: CanonicalTimeInput;
   readonly baseProfile?: RuleProfile;
@@ -214,12 +217,13 @@ export function projectMasterWorkbench(params: ProjectMasterWorkbenchParams): Ma
   const { graph } = params;
   const baziInspection = extractBaziInspection(graph);
   const gender: BaziGender = baziInspection ? baziInspection.b1Natal.gender : 'male';
-  const schoolDiffs = computeSchoolComparisonDiffs(
+  const computedDiffs = computeSchoolComparisonDiffs(
     graph,
     gender,
     params.timeInputForProfileCompare,
     params.comparisonProfiles,
   );
+  const schoolDiffs = mergeComparisonDiffs(graph, computedDiffs, params.comparisonGraphs);
 
   const shouldRectify = params.include12ShichenRectification ?? !graph.timeContext.hourKnown;
   const shichenRectification =
@@ -233,6 +237,7 @@ export function projectMasterWorkbench(params: ProjectMasterWorkbenchParams): Ma
 
   return {
     graphHash: graph.graphHash,
+    ...extractPhase2Inspections(graph),
     timeAudit: graph.timeContext,
     ...(params.temporalAlignment !== undefined
       ? { temporalAlignment: params.temporalAlignment }
@@ -248,5 +253,26 @@ export function projectMasterWorkbench(params: ProjectMasterWorkbenchParams): Ma
     ...(baziInspection !== undefined ? { baziInspection } : {}),
     ...(schoolDiffs !== undefined ? { schoolDiffs } : {}),
     ...(shichenRectification !== undefined ? { shichenRectification } : {}),
+  };
+}
+
+function mergeComparisonDiffs(
+  graph: DestinyGraph,
+  computed: readonly GraphDiff[] | undefined,
+  comparisons: readonly DestinyGraph[] | undefined,
+): readonly GraphDiff[] {
+  return [
+    ...(computed ?? []),
+    ...(comparisons ?? []).map((other) => diffDestinyGraphs(graph, other)),
+  ];
+}
+function extractPhase2Inspections(graph: DestinyGraph) {
+  return {
+    ...(graph.activeSystems.includes('ziwei')
+      ? { ziweiInspection: graph.nodes.filter((n) => n.systemId === 'ziwei') }
+      : {}),
+    ...(graph.activeSystems.includes('astrology')
+      ? { astrologyInspection: graph.nodes.filter((n) => n.systemId === 'astrology') }
+      : {}),
   };
 }

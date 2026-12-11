@@ -56,6 +56,7 @@ export interface OverlayHitRecord {
 }
 
 export interface DestinyGraph {
+  query(predicate: GraphPredicate): GraphQueryResult;
   readonly schemaVersion: '1.0';
   readonly mode: DagExecutionMode;
   readonly profileId: string;
@@ -74,6 +75,8 @@ export interface DestinyGraph {
 }
 
 export type GraphPredicate =
+  | { readonly kind: 'all'; readonly predicates: readonly GraphPredicate[] }
+  | { readonly kind: 'any'; readonly predicates: readonly GraphPredicate[] }
   | { readonly kind: 'has_node'; readonly nodeId: string }
   | {
       readonly kind: 'node_field_equals';
@@ -86,6 +89,9 @@ export type GraphPredicate =
       readonly relationType: string;
       readonly state?: EdgeLifecycleState;
       readonly participantNodeId?: string;
+      readonly sourceNodeId?: string;
+      readonly targetNodeId?: string;
+      readonly metadata?: Readonly<Record<string, string | number | boolean>>;
     };
 
 export interface GraphQueryResult {
@@ -96,6 +102,12 @@ export interface GraphQueryResult {
 }
 
 export interface GraphDiff {
+  readonly changedEdges: readonly {
+    readonly edgeId: string;
+    readonly metadataChanged: boolean;
+    readonly weightChanged: boolean;
+    readonly endpointsChanged: boolean;
+  }[];
   readonly leftProfileId: string;
   readonly rightProfileId: string;
   readonly leftGraphHash: string;

@@ -7,6 +7,7 @@ import type {
 import {
   buildRagFeatureSignature,
   computeDestinyGraphHash,
+  bindGraphQuery,
   sortEdgesCanonically,
   sortNodesCanonically,
 } from './serializer.js';
@@ -184,7 +185,7 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
     ragSignature: nextRag,
   };
 
-  return Object.freeze({
+  return bindGraphQuery({
     ...withoutHash,
     graphHash: computeDestinyGraphHash(withoutHash),
   });

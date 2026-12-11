@@ -44,7 +44,7 @@ export interface RuleProfile {
   readonly astrology: {
     readonly zodiacMode: 'tropical' | 'sidereal_lahiri' | 'sidereal_fagan_bradley';
     readonly houseSystem:
-      'placidus' | 'whole_sign' | 'alcabitius' | 'regiomontanus' | 'porphyry' | 'equal';
+      'placidus' | 'whole_sign' | 'koch' | 'alcabitius' | 'regiomontanus' | 'porphyry' | 'equal';
     readonly dignityTable: 'ptolemy_essential' | 'dorothean_triplicity_lilly';
     readonly primaryDirectionKey: 'naibod' | 'ptolemy_one_degree' | 'solar_arc';
   };

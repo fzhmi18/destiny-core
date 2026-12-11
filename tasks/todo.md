@@ -1,0 +1,11 @@
+# Phase 2 checklist
+- [x] L5 query/verifier/evidence slice, targeted semantic tests
+- [x] Ziwei profiles, Z1–Z3, sixty-system index, temporal and pair calculations
+- [ ] Complete Z4 classical success/failure registry beyond five candidate rules
+- [x] Astrology profiles and A1–A4, timing and pair calculations
+- [x] L3 temporal synthesis framework and source-backed projectors
+- [ ] Complete automatic interpretive evidence rules and historical school-edition adjudication
+- [x] L4 workbench and bilingual canon extension
+- [x] Ziwei 80 frozen upstream regression cases; astrology 80 independent ephemeris cases
+- [ ] Independent historical-school Ziwei golden adjudication and stronger precision references
+- [x] Full gates, format check, existing benchmarks and acceptance report

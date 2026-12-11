@@ -1,0 +1,160 @@
+import {
+  alignTemporalSlices,
+  computeSpringLichunDiscrepancy,
+  type TemporalSliceInput,
+} from '../kernel/index.js';
+import type { DagStepDefinition, GraphNode, GraphEdge } from '../graph/index.js';
+import type { SystemId, ThemeDomain } from '../types/index.js';
+export type LifeDomainTag = ThemeDomain;
+export interface LifeDomainEvidence {
+  readonly id: string;
+  readonly systemId: SystemId;
+  readonly domain: LifeDomainTag;
+  readonly polarity: 'support' | 'challenge' | 'neutral';
+  readonly facet: string;
+  readonly nodeIds: readonly string[];
+  readonly temporal?: TemporalSliceInput;
+}
+export interface SynthesisRelation {
+  readonly leftEvidenceId: string;
+  readonly rightEvidenceId: string;
+  readonly domain: LifeDomainTag;
+  readonly relationType: 'CORROBORATES' | 'COMPLEMENTS' | 'CONFLICTS_WITH';
+  readonly overlapRatio: number;
+  readonly intersection: { readonly startUtcMs: number; readonly endUtcMs: number } | null;
+}
+function compareEvidence(a: LifeDomainEvidence, b: LifeDomainEvidence): SynthesisRelation | null {
+  if (
+    a.systemId === b.systemId ||
+    a.domain !== b.domain ||
+    Boolean(a.temporal) !== Boolean(b.temporal)
+  )
+    return null;
+  const alignment = a.temporal && b.temporal ? alignTemporalSlices([a.temporal, b.temporal]) : null;
+  if (alignment && alignment.globalIntersectionDurationMs === 0) return null;
+  const relationType = classifyRelation(a, b);
+  return {
+    leftEvidenceId: a.id,
+    rightEvidenceId: b.id,
+    domain: a.domain,
+    relationType,
+    overlapRatio: alignment?.globalOverlapRatio ?? 1,
+    intersection: alignment
+      ? {
+          startUtcMs: alignment.globalIntersectionStartUtcMs as number,
+          endUtcMs: alignment.globalIntersectionEndUtcMs as number,
+        }
+      : null,
+  };
+}
+function classifyRelation(
+  a: LifeDomainEvidence,
+  b: LifeDomainEvidence,
+): SynthesisRelation['relationType'] {
+  if (a.facet !== b.facet || a.polarity === 'neutral' || b.polarity === 'neutral')
+    return 'COMPLEMENTS';
+  return a.polarity === b.polarity ? 'CORROBORATES' : 'CONFLICTS_WITH';
+}
+export function synthesizeEvidence(
+  evidence: readonly LifeDomainEvidence[],
+  options: {
+    readonly referenceYear?: number;
+    readonly asOfUtcMs?: number;
+    readonly ianaTimeZone?: string;
+  } = {},
+) {
+  validateEvidence(evidence);
+  const relations = evidence.flatMap((a, i) =>
+    evidence.slice(i + 1).flatMap((b) => {
+      const relation = compareEvidence(a, b);
+      return relation ? [relation] : [];
+    }),
+  );
+  const discrepancy =
+    options.referenceYear !== undefined
+      ? computeSpringLichunDiscrepancy(options.referenceYear, options.ianaTimeZone)
+      : undefined;
+  const warning =
+    discrepancy &&
+    (options.asOfUtcMs === undefined ||
+      (options.asOfUtcMs >= discrepancy.windowStartUtcMs &&
+        options.asOfUtcMs < discrepancy.windowEndUtcMs));
+  return { evidence: [...evidence], relations, boundaryWarning: warning ? discrepancy : null };
+}
+function validateEvidence(evidence: readonly LifeDomainEvidence[]): void {
+  if (new Set(evidence.map((e) => e.id)).size !== evidence.length)
+    throw new RangeError('Duplicate synthesis evidence ID.');
+  for (const e of evidence) {
+    if (!e.nodeIds.length) throw new RangeError('Synthesis evidence requires graph provenance.');
+    if (e.temporal && e.temporal.systemId !== e.systemId)
+      throw new RangeError('Temporal slice owner differs from evidence owner.');
+    if (e.temporal) alignTemporalSlices([e.temporal]);
+  }
+}
+/** Phase 5B adapters implement the same evidence interface; no core system switch required. */
+export interface LifeDomainAdapter<T> {
+  readonly systemId: SystemId;
+  map(input: T): readonly LifeDomainEvidence[];
+}
+export function mapTaggedNodes(
+  nodes: readonly GraphNode[],
+  systemId: SystemId,
+): LifeDomainEvidence[] {
+  return nodes
+    .filter((n) => n.systemId === systemId)
+    .flatMap((n) =>
+      n.themeTags.map((domain) => ({
+        id: `${n.nodeId}:${domain}`,
+        systemId,
+        domain,
+        polarity: 'neutral' as const,
+        facet: n.kind,
+        nodeIds: [n.nodeId],
+      })),
+    );
+}
+export function buildSynthesisStep(
+  evidence: readonly LifeDomainEvidence[],
+  dependsOnSteps: readonly string[],
+): DagStepDefinition {
+  return {
+    stepId: 'synthesis:L3',
+    systemId: 'synthesis',
+    phaseLabel: 'L3 Temporal evidence relations',
+    dependsOnSteps,
+    execute(nodesById) {
+      for (const e of evidence)
+        for (const id of e.nodeIds) {
+          if (nodesById.get(id)?.systemId !== e.systemId)
+            throw new RangeError(`Invalid synthesis provenance: ${id}`);
+        }
+      const result = synthesizeEvidence(evidence);
+      const nodes: GraphNode[] = evidence.map((e) => ({
+        nodeId: `synthesis:${e.id}`,
+        systemId: 'synthesis',
+        kind: 'life_domain_evidence',
+        payload: { ...e },
+        dependsOn: e.nodeIds,
+        confidence: 'heuristic',
+        themeTags: [e.domain],
+        ruleRefs: [],
+        clauseKeys: ['synthesis:domain_evidence'],
+      }));
+      const edges: GraphEdge[] = result.relations.map((r, i) => ({
+        edgeId: `synthesis:relation:${i}`,
+        systemId: 'synthesis',
+        relationType: r.relationType,
+        sourceNodeId: `synthesis:${r.leftEvidenceId}`,
+        targetNodeId: `synthesis:${r.rightEvidenceId}`,
+        participantNodeIds: [`synthesis:${r.leftEvidenceId}`, `synthesis:${r.rightEvidenceId}`],
+        state: 'ACTIVE',
+        confidence: 'heuristic',
+        weight: 1,
+        metadata: { domain: r.domain, overlapRatio: r.overlapRatio, ...(r.intersection ?? {}) },
+        ruleRefs: [],
+        clauseKeys: [`synthesis:${r.relationType.toLowerCase()}`],
+      }));
+      return { nodes, edges };
+    },
+  };
+}

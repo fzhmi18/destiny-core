@@ -41,7 +41,9 @@ export function buildRagFeatureSignature(params: {
  * Computes deterministic, 100% isomorphic SHA-256 `graphHash` over canonical graph state.
  * Identical across Browser Web Worker, Edge Runtime, and Node.js.
  */
-export function computeDestinyGraphHash(graphWithoutHash: Omit<DestinyGraph, 'graphHash'>): string {
+export function computeDestinyGraphHash(
+  graphWithoutHash: Omit<DestinyGraph, 'graphHash' | 'query'>,
+): string {
   const hashPayload = {
     schemaVersion: graphWithoutHash.schemaVersion,
     mode: graphWithoutHash.mode,
@@ -63,6 +65,16 @@ export function computeDestinyGraphHash(graphWithoutHash: Omit<DestinyGraph, 'gr
     ragSignatureHash: graphWithoutHash.ragSignature.signatureHash,
   };
   return hashCanonical(hashPayload);
+}
+
+/** Rebind after deserialization or overlays; methods never enter canonical JSON. */
+export function bindGraphQuery(data: Omit<DestinyGraph, 'query'>): DestinyGraph {
+  const graph = { ...data } as DestinyGraph;
+  Object.defineProperty(graph, 'query', {
+    enumerable: false,
+    value: (predicate: GraphPredicate) => evaluateGraphPredicate(graph, predicate),
+  });
+  return Object.freeze(graph);
 }
 
 /** Serializes DestinyGraph into deterministic sorted-key Canonical JSON */
@@ -91,6 +103,8 @@ export function evaluateGraphPredicate(
   graph: DestinyGraph,
   predicate: GraphPredicate,
 ): GraphQueryResult {
+  if (predicate.kind === 'all' || predicate.kind === 'any')
+    return evaluateCompositePredicate(graph, predicate);
   if (predicate.kind === 'has_node') {
     const hit = graph.nodes.find((n) => n.nodeId === predicate.nodeId);
     return {
@@ -103,7 +117,9 @@ export function evaluateGraphPredicate(
 
   if (predicate.kind === 'node_field_equals') {
     const hit = graph.nodes.find((n) => n.nodeId === predicate.nodeId);
-    const matches = Boolean(hit && hit.payload[predicate.field] === predicate.expected);
+    const matches = Boolean(
+      hit && readPayloadPath(hit.payload, predicate.field) === predicate.expected,
+    );
     return {
       matched: matches,
       matchedNodeIds: matches && hit ? [hit.nodeId] : [],
@@ -112,6 +128,13 @@ export function evaluateGraphPredicate(
     };
   }
 
+  return evaluateEdgePredicate(graph, predicate);
+}
+
+function evaluateEdgePredicate(
+  graph: DestinyGraph,
+  predicate: Extract<GraphPredicate, { kind: 'has_edge' }>,
+): GraphQueryResult {
   const matchingEdges = graph.edges.filter((e) => {
     if (e.relationType !== predicate.relationType) {
       return false;
@@ -125,7 +148,7 @@ export function evaluateGraphPredicate(
     ) {
       return false;
     }
-    return true;
+    return edgeEndpointsMatch(e, predicate);
   });
 
   const confs: ConfidenceLevel[] = matchingEdges.map((e) => e.confidence);
@@ -135,4 +158,40 @@ export function evaluateGraphPredicate(
     matchedEdgeIds: matchingEdges.map((e) => e.edgeId),
     effectiveConfidence: confs.length > 0 ? minConfidence(...confs) : null,
   };
+}
+
+function evaluateCompositePredicate(
+  graph: DestinyGraph,
+  predicate: Extract<GraphPredicate, { kind: 'all' | 'any' }>,
+): GraphQueryResult {
+  const results = predicate.predicates.map((p) => evaluateGraphPredicate(graph, p));
+  const matched =
+    results.length > 0 &&
+    (predicate.kind === 'all' ? results.every((r) => r.matched) : results.some((r) => r.matched));
+  const hits = matched ? results.filter((r) => r.matched) : [];
+  const confidences = hits.flatMap((r) => (r.effectiveConfidence ? [r.effectiveConfidence] : []));
+  return {
+    matched,
+    matchedNodeIds: [...new Set(hits.flatMap((r) => r.matchedNodeIds))],
+    matchedEdgeIds: [...new Set(hits.flatMap((r) => r.matchedEdgeIds))],
+    effectiveConfidence: confidences.length ? minConfidence(...confidences) : null,
+  };
+}
+
+function edgeEndpointsMatch(
+  edge: GraphEdge,
+  predicate: Extract<GraphPredicate, { kind: 'has_edge' }>,
+): boolean {
+  return (
+    (predicate.sourceNodeId === undefined || edge.sourceNodeId === predicate.sourceNodeId) &&
+    (predicate.targetNodeId === undefined || edge.targetNodeId === predicate.targetNodeId) &&
+    Object.entries(predicate.metadata ?? {}).every(([key, value]) => edge.metadata[key] === value)
+  );
+}
+
+export function readPayloadPath(payload: unknown, path: string): unknown {
+  return path.split('.').reduce<unknown>((current, key) => {
+    if (!current || typeof current !== 'object' || !Object.hasOwn(current, key)) return undefined;
+    return (current as Record<string, unknown>)[key];
+  }, payload);
 }

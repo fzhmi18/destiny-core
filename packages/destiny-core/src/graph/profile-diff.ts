@@ -52,7 +52,7 @@ function diffGraphNodes(
 function diffGraphEdges(
   leftEdges: readonly GraphEdge[],
   rightEdges: readonly GraphEdge[],
-): Pick<GraphDiff, 'addedEdgeIds' | 'removedEdgeIds' | 'edgeStateTransitions'> {
+): Pick<GraphDiff, 'addedEdgeIds' | 'removedEdgeIds' | 'edgeStateTransitions' | 'changedEdges'> {
   const leftMap = new Map(leftEdges.map((e) => [e.edgeId, e]));
   const rightMap = new Map(rightEdges.map((e) => [e.edgeId, e]));
   const addedEdgeIds: string[] = [];
@@ -84,6 +84,19 @@ function diffGraphEdges(
   return {
     addedEdgeIds: addedEdgeIds.sort(),
     removedEdgeIds: removedEdgeIds.sort(),
+    changedEdges: rightEdges
+      .flatMap((r) => {
+        const l = leftMap.get(r.edgeId);
+        if (!l) return [];
+        const metadataChanged = canonicalStringify(l.metadata) !== canonicalStringify(r.metadata);
+        const weightChanged = l.weight !== r.weight;
+        const endpointsChanged =
+          l.sourceNodeId !== r.sourceNodeId || l.targetNodeId !== r.targetNodeId;
+        return metadataChanged || weightChanged || endpointsChanged
+          ? [{ edgeId: r.edgeId, metadataChanged, weightChanged, endpointsChanged }]
+          : [];
+      })
+      .sort((a, b) => a.edgeId.localeCompare(b.edgeId)),
     edgeStateTransitions: edgeStateTransitions.sort((a, b) => a.edgeId.localeCompare(b.edgeId)),
   };
 }

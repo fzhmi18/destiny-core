@@ -1,4 +1,5 @@
 import type { ClauseKey, SystemId, ThemeDomain } from '../types/index.js';
+export * from './evidence.js';
 
 export type SynthesisRelationType = 'CORROBORATES' | 'COMPLEMENTS' | 'CONFLICTS_WITH';
 

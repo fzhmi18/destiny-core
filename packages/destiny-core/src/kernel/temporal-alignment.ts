@@ -145,7 +145,12 @@ function resolveOneSlice(input: TemporalSliceInput): ResolvedTemporalSlice {
       ? resolveAnnualSliceBounds(input.targetYear, input.basis, input.ianaTimeZone)
       : null;
 
-  if (!bounds || bounds.endUtcMs <= bounds.startUtcMs) {
+  if (
+    !bounds ||
+    !Number.isFinite(bounds.startUtcMs) ||
+    !Number.isFinite(bounds.endUtcMs) ||
+    bounds.endUtcMs <= bounds.startUtcMs
+  ) {
     throw new RangeError(`Invalid or missing temporal bounds for slice "${input.sliceId}".`);
   }
   return {

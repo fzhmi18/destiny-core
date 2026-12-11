@@ -5,5 +5,7 @@ export * from './primitives/index.js';
 export * from './projectors/index.js';
 export * from './synthesis/index.js';
 export * from './systems/bazi/index.js';
+export * from './systems/ziwei/index.js';
+export * from './systems/astrology/index.js';
 export * from './types/index.js';
 export * from './verifier/index.js';

@@ -1,4 +1,10 @@
 import type { ClauseKey } from 'destiny-core/types';
+import {
+  PHASE2_EN,
+  ASTROLOGY_LABELS_EN,
+  ZIWEI_CLASSICAL_EN,
+  ASTROLOGY_GEOMETRY_LABELS_EN,
+} from './registries/phase2-en.registry.js';
 import { QIONGTONG_EARTH_METAL_WATER_EN } from './registries/qiongtong-emw-en.registry.js';
 import { QIONGTONG_WOOD_FIRE_EN } from './registries/qiongtong-wf-en.registry.js';
 import { SANMING_JIAZI_60_EN } from './registries/sanming-jiazi60-en.registry.js';
@@ -54,6 +60,10 @@ const BUILTIN_BOUNDARY_CLAUSES_EN: Readonly<Record<string, CanonEntryEn>> = {
 };
 
 export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
+  ...PHASE2_EN,
+  ...ASTROLOGY_LABELS_EN,
+  ...ZIWEI_CLASSICAL_EN,
+  ...ASTROLOGY_GEOMETRY_LABELS_EN,
   ...BUILTIN_BOUNDARY_CLAUSES_EN,
   ...QIONGTONG_WOOD_FIRE_EN,
   ...QIONGTONG_EARTH_METAL_WATER_EN,

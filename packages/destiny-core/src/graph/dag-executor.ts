@@ -29,6 +29,7 @@ import {
   computeDestinyGraphHash,
   sortEdgesCanonically,
   sortNodesCanonically,
+  bindGraphQuery,
 } from './serializer.js';
 import type {
   DagExecutionMode,
@@ -364,8 +365,17 @@ export function executeDestinyDag(params: ExecuteDestinyDagParams): DestinyGraph
 
   sortedSteps.forEach((step, idx) => runSingleStepIntoAccumulator(step, idx, mode, acc));
 
-  const activeSystems = activePluginList.map((p) => p.systemId);
-  const baseWithoutHash: Omit<DestinyGraph, 'graphHash'> = {
+  const activeSystems = [
+    ...new Set([
+      ...activePluginList.map((p) => p.systemId),
+      ...sortedSteps.flatMap((step) =>
+        ['kernel', 'synthesis', 'overlay'].includes(step.systemId)
+          ? []
+          : [step.systemId as SystemId],
+      ),
+    ]),
+  ].sort();
+  const baseWithoutHash: Omit<DestinyGraph, 'graphHash' | 'query'> = {
     schemaVersion: '1.0',
     mode,
     profileId: profile.profileId,
@@ -386,7 +396,7 @@ export function executeDestinyDag(params: ExecuteDestinyDagParams): DestinyGraph
     }),
   };
 
-  let graph: DestinyGraph = Object.freeze({
+  let graph: DestinyGraph = bindGraphQuery({
     ...baseWithoutHash,
     graphHash: computeDestinyGraphHash(baseWithoutHash),
   });
