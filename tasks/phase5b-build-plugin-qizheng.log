@@ -1,0 +1,12 @@
+CLI Building entry: src/index.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: D:\AI\Github\mingli\destiny-core\packages\plugin-qizheng\tsup.config.ts
+CLI Target: es2022
+CLI Cleaning output folder
+ESM Build start
+ESM dist\index.js 59.73 KB
+ESM ⚡️ Build success in 173ms
+DTS Build start
+DTS ⚡️ Build success in 1675ms
+DTS dist\index.d.ts 86.29 KB

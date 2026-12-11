@@ -1,0 +1,49 @@
+{
+  "runtime": "browser-platform bundle in isolated VM without process/require/Buffer; not a real browser/Worker",
+  "comparisons": [
+    {
+      "mode": "lite",
+      "policy": "true_node",
+      "customEpoch": false,
+      "equal": true,
+      "invariantsPassed": true
+    },
+    {
+      "mode": "lite",
+      "policy": "mean_node",
+      "customEpoch": false,
+      "equal": true,
+      "invariantsPassed": true
+    },
+    {
+      "mode": "lite",
+      "policy": "true_node",
+      "customEpoch": true,
+      "equal": true,
+      "invariantsPassed": true
+    },
+    {
+      "mode": "full",
+      "policy": "true_node",
+      "customEpoch": false,
+      "equal": true,
+      "invariantsPassed": true
+    },
+    {
+      "mode": "full",
+      "policy": "mean_node",
+      "customEpoch": false,
+      "equal": true,
+      "invariantsPassed": true
+    },
+    {
+      "mode": "full",
+      "policy": "true_node",
+      "customEpoch": true,
+      "equal": true,
+      "invariantsPassed": true
+    }
+  ],
+  "legacyRows": 194,
+  "passed": true
+}

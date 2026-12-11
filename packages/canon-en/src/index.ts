@@ -1,4 +1,5 @@
 import type { ClauseKey } from 'destiny-core/types';
+import { QIZHENG_EN } from './registries/qizheng.registry.js';
 import { LIUREN_BIFA_EN } from './registries/liuren-bifa.registry.js';
 import { LIUREN_SYMBOLS_EN } from './registries/liuren-symbols.registry.js';
 import { PHASE3_EN } from './registries/phase3-en.registry.js';
@@ -64,6 +65,7 @@ const BUILTIN_BOUNDARY_CLAUSES_EN: Readonly<Record<string, CanonEntryEn>> = {
 };
 
 export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
+  ...QIZHENG_EN,
   ...LIUREN_BIFA_EN,
   ...LIUREN_SYMBOLS_EN,
   ...PHASE3_EN,

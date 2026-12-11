@@ -1,6 +1,7 @@
 import type { ClauseKey, SystemId } from './common.js';
 
 export type ObservabilityLimitationCode =
+  | 'QIZHENG_PENDING_COLLATION'
   | 'PRINTED_FACTS_NO_HISTORICAL_INSTANT'
   | 'LIUREN_INTERPRETIVE_BOUNDARY'
   | 'LIUREN_MISSING_PARTICIPANT'

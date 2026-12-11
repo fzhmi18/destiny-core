@@ -1,4 +1,5 @@
 export * from './astronomy-solar.js';
+export * from './astronomy-ephemeris.js';
 export * from './boundary-window.js';
 export * from './canonical-time.js';
 export * from './dst-china.js';

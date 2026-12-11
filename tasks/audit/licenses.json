@@ -54,12 +54,12 @@
       "allowed": true
     },
     {
-      "id": "@destiny-core/plugin-liuren@0.1.0",
+      "id": "@destiny-core/plugin-liuren@0.2.0",
       "license": "MIT",
       "allowed": true
     },
     {
-      "id": "@destiny-core/plugin-qizheng@0.1.0",
+      "id": "@destiny-core/plugin-qizheng@0.2.0",
       "license": "MIT",
       "allowed": true
     },

@@ -1,4 +1,5 @@
-import { Body, Ecliptic, GeoVector } from 'astronomy-engine';
+import { Body } from 'astronomy-engine';
+import { computeGeocentricEclipticCoordinates } from '../../kernel/astronomy-ephemeris.js';
 import {
   Engine,
   angles,
@@ -72,8 +73,7 @@ export function planetLongitude(
   profile: AstrologyRuleProfile = DEFAULT_ASTROLOGY_PROFILE,
 ): number {
   return mod360(
-    Ecliptic(GeoVector(PLANET_BODIES[name], new Date(utcMs), true)).elon -
-      zodiacShift(utcMs, profile),
+    computeGeocentricEclipticCoordinates(name, utcMs).longitudeDeg - zodiacShift(utcMs, profile),
   );
 }
 export function houseOf(longitude: number, cusps: readonly number[]): number {

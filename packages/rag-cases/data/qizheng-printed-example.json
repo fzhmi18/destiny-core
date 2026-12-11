@@ -1,0 +1,15 @@
+{
+  "caseId": "guolao:tang-xuanzong:printed-fragment",
+  "sourceWork": "Guolao Xingzong",
+  "sourceSection": "Bingfu Fenjin discussion of the Tang emperor chart",
+  "sourceUrl": "https://www.qiwentop.com/yizang/shu-shu/zhang-guo-xing-zong/1/",
+  "sourceExcerpt": "日躔室，月躔危。命坐室宿，亥宮室度。",
+  "rights": "public_domain_original_facts_only",
+  "calibrationStatus": "pending_collation",
+  "facts": [
+    { "subject": "sun", "field": "mansion", "value": "shi" },
+    { "subject": "moon", "field": "mansion", "value": "wei_north" },
+    { "subject": "life", "field": "mansion", "value": "shi" },
+    { "subject": "life", "field": "branch", "value": "hai" }
+  ]
+}

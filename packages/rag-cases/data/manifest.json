@@ -3,10 +3,10 @@
   "engine": {
     "name": "destiny-core",
     "version": "1.0.0",
-    "coreSourceSha256": "d87e5ce5c7ce436e61adf4ec0369fe5de651eb8389aba32384c1b1c13b12f946",
+    "coreSourceSha256": "e849fefbfbfdcc9f47a32dce637619eb92bdc0061c5e44de5093e90a31232879",
     "coreBuildConfigSha256": "951c80771c6a67eedebfd833ab5ae742e81450f730255cc2fb8cd60fd93f2ddb",
     "lockfileSha256": "b487223d775ae93412998ee5870c1cb9f7cd0da971d30f9afb06804055a164d5",
-    "compiledJsSha256": "65fed56212084e26b5b08097d2628ac7c80a872ac615d27698a9b894733886cf"
+    "compiledJsSha256": "85acada58dcc49f749bed7f2b27da43178285f8e6fe02616bb4933c163704a2c"
   },
   "inputSha256": "57edad500cda7c749dc188f9ead6dceb8c892c9f15f3ab02b9f955a591b68c27",
   "jsonlSha256": "f71157aa73a8e56a75080c418730a729857081970af925fedc9b504fc0fea7c6",

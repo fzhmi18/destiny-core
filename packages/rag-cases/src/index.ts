@@ -3,6 +3,7 @@ import type { ClauseKey, SystemId } from 'destiny-core/types';
 export * from './record.js';
 export * from './builder.js';
 export * from './liuren.js';
+export * from './qizheng.js';
 
 export interface RagCanonicalCase {
   readonly caseId: string;
