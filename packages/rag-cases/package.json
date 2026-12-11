@@ -1,6 +1,6 @@
 {
   "name": "@destiny-core/rag-cases",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Public-domain classical chart cases pre-indexed with deterministic RagFeatureSignatures for pgvector/RAG.",
   "license": "MIT",
   "type": "module",
@@ -8,7 +8,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "data"
   ],
   "exports": {
     ".": {
@@ -24,7 +25,7 @@
     "zod": "^3.24.1"
   },
   "peerDependencies": {
-    "destiny-core": "workspace:^"
+    "destiny-core": "1.0.0"
   },
   "devDependencies": {
     "destiny-core": "workspace:*"

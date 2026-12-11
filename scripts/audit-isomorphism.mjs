@@ -1,0 +1,99 @@
+import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const require = createRequire(import.meta.resolve('tsup'));
+const { build } = require('esbuild');
+const root = resolve(import.meta.dirname, '..');
+mkdirSync(resolve(root, 'tasks/audit'), { recursive: true });
+await build({
+  entryPoints: [resolve(root, 'packages/destiny-core/src/primitives/checked.ts')],
+  outfile: resolve(root, 'tasks/audit/checked.mjs'),
+  platform: 'neutral',
+  format: 'esm',
+});
+await build({
+  stdin: {
+    contents: `export * from './packages/destiny-core/dist/index.js';
+  export { required } from './packages/destiny-core/src/primitives/checked.ts';`,
+    resolveDir: root,
+  },
+  outfile: resolve(root, 'tasks/audit/browser-core.js'),
+  bundle: true,
+  platform: 'browser',
+  format: 'iife',
+  globalName: 'DestinyWorkerCore',
+  target: 'es2022',
+  logLevel: 'silent',
+});
+const runs = [];
+for (const mode of ['node', 'worker']) {
+  const result = spawnSync(
+    process.execPath,
+    [
+      'node_modules/vitest/vitest.mjs',
+      'run',
+      '--config',
+      'vitest.audit.config.ts',
+      '--reporter=json',
+      '--outputFile',
+      `tasks/audit/${mode}-tests.json`,
+    ],
+    {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, DESTINY_AUDIT_RUNTIME: mode },
+      maxBuffer: 20_000_000,
+    },
+  );
+  writeFileSync(resolve(root, `tasks/phase4-${mode}.log`), result.stdout + result.stderr);
+  runs.push({ mode, exitCode: result.status });
+}
+const nodeReport = JSON.parse(readFileSync(resolve(root, 'tasks/audit/node-tests.json')));
+const workerReport = JSON.parse(readFileSync(resolve(root, 'tasks/audit/worker-tests.json')));
+const files = readdirSync(resolve(root, 'tasks/audit/node'))
+  .filter((p) => p.endsWith('.hashes.json'))
+  .sort();
+const workerFiles = readdirSync(resolve(root, 'tasks/audit/worker'))
+  .filter((p) => p.endsWith('.hashes.json'))
+  .sort();
+const mismatches = [];
+if (JSON.stringify(files) !== JSON.stringify(workerFiles))
+  mismatches.push('suite inventory differs');
+const reported = nodeReport.testResults
+  .map((r) => r.name.replaceAll('\\', '/').split('/').at(-1) + '.hashes.json')
+  .sort();
+if (
+  JSON.stringify(files) !== JSON.stringify(reported) ||
+  nodeReport.numTotalTests !== workerReport.numTotalTests
+)
+  mismatches.push('test report and captured hash inventory differ');
+let count = 0;
+for (const file of files) {
+  const a = JSON.parse(readFileSync(resolve(root, 'tasks/audit/node', file)));
+  const b = JSON.parse(readFileSync(resolve(root, 'tasks/audit/worker', file)));
+  count += a.length;
+  if (JSON.stringify(a) !== JSON.stringify(b)) mismatches.push(file);
+}
+const passed = runs.every((r) => r.exitCode === 0) && !mismatches.length && count > 0;
+writeFileSync(
+  resolve(root, 'tasks/audit/isomorphism.json'),
+  JSON.stringify(
+    {
+      scope:
+        'Every test suite run against compiled Node ESM and browser-platform IIFE in a fresh VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.',
+      runs,
+      suites: files.length,
+      testsPerRuntime: nodeReport.numTotalTests,
+      graphComparisons: count,
+      mismatches,
+      passed,
+    },
+    null,
+    2,
+  ) + '\n',
+);
+console.log(
+  `Isomorphism: ${count} graph comparisons, ${mismatches.length} mismatched suites; passed=${passed}`,
+);
+if (!passed) process.exitCode = 1;

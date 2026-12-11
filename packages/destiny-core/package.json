@@ -1,6 +1,6 @@
 {
   "name": "destiny-core",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Isomorphic, deterministic DAG metaphysics computation engine for master analysis and commercial SaaS.",
   "license": "MIT",
   "type": "module",

@@ -1,0 +1,18 @@
+{
+  "scope": "Every test suite run against compiled Node ESM and browser-platform IIFE in a fresh VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.",
+  "runs": [
+    {
+      "mode": "node",
+      "exitCode": 0
+    },
+    {
+      "mode": "worker",
+      "exitCode": 0
+    }
+  ],
+  "suites": 27,
+  "testsPerRuntime": 848,
+  "graphComparisons": 502,
+  "mismatches": [],
+  "passed": true
+}

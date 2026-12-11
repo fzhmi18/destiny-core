@@ -1,42 +1,10 @@
-import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { isLicenseAllowed } from './license-policy.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
-const ALLOWED_TOKENS = new Set([
-  'MIT',
-  'ISC',
-  'Apache-2.0',
-  'BSD-2-Clause',
-  'BSD-3-Clause',
-  '0BSD',
-  'BlueOak-1.0.0',
-  'Unlicense',
-  'CC0-1.0',
-  'CC-BY-4.0',
-  'Python-2.0',
-]);
-
-const FORBIDDEN_PATTERN = /\b(AGPL|GPL|LGPL|SSPL|CPAL|OSL|EUPL)\b/i;
-
-function isLicenseAllowed(rawLicense) {
-  if (!rawLicense || typeof rawLicense !== 'string') {
-    return false;
-  }
-  if (FORBIDDEN_PATTERN.test(rawLicense)) {
-    return false;
-  }
-  const cleaned = rawLicense
-    .replace(/[()]/g, ' ')
-    .split(/\s+(?:OR|AND|\/)\s+|\s*,\s*/i)
-    .map((s) => s.trim())
-    .filter(Boolean);
-
-  if (cleaned.length === 0) {
-    return false;
-  }
-  return cleaned.some((token) => ALLOWED_TOKENS.has(token));
-}
+const inventory = [];
 
 function extractLicense(pkgJson) {
   if (typeof pkgJson.license === 'string') {
@@ -110,6 +78,7 @@ function inspectPackageDir(pkgDir, violations, checked, descendPnpm = true) {
     if (!checked.has(id)) {
       checked.add(id);
       const lic = extractLicense(raw);
+      inventory.push({ id, license: lic || 'MISSING', allowed: isLicenseAllowed(lic) });
       if (!isLicenseAllowed(lic)) {
         violations.push({ id, license: lic || 'MISSING', path: pkgFile });
       }
@@ -134,6 +103,24 @@ if (existsSync(pkgsDir)) {
   }
 }
 walkNodeModules(join(ROOT, 'node_modules'), violations, checked, true);
+
+mkdirSync(join(ROOT, 'tasks/audit'), { recursive: true });
+writeFileSync(
+  join(ROOT, 'tasks/audit/licenses.json'),
+  JSON.stringify(
+    {
+      policy: ['MIT', 'ISC', 'Apache-2.0'],
+      scope:
+        'All installed production, development and workspace packages; uninstalled optional platform binaries are not license-certified.',
+      checked: checked.size,
+      passed: violations.length === 0,
+      packages: inventory.sort((a, b) => (a.id < b.id ? -1 : 1)),
+      violations: violations.map(({ id, license }) => ({ id, license })),
+    },
+    null,
+    2,
+  ) + '\n',
+);
 
 if (violations.length > 0) {
   console.error('[LICENSE GATE FAILED] Disallowed or missing licenses detected:');

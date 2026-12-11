@@ -3,3 +3,6 @@ dist/
 coverage/
 *.tsbuildinfo
 .DS_Store
+tasks/audit/browser-core.js
+tasks/audit/checked.mjs
+tasks/audit/case-rebuild-*/

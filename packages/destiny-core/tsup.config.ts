@@ -1,7 +1,16 @@
 import { defineConfig } from 'tsup';
+import { execFileSync } from 'node:child_process';
+import process from 'node:process';
 
 export default defineConfig({
+  onSuccess: () => {
+    execFileSync(process.execPath, ['../../scripts/stamp-core-build.mjs']);
+  },
   entry: {
+    // Force hashing into its own chunk so selective imports cannot retain calendar side effects.
+    'internal/hash': 'src/kernel/hash-sha256.ts',
+    'internal/overlay': 'src/graph/overlay-engine.ts',
+    'internal/serializer': 'src/graph/serializer.ts',
     index: 'src/index.ts',
     'types/index': 'src/types/index.ts',
     'kernel/index': 'src/kernel/index.ts',

@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**'],
+    ignores: ['**/dist/**', '**/node_modules/**', '**/coverage/**', 'tasks/audit/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
@@ -74,6 +74,7 @@ export default tseslint.config(
       'packages/plugin-liuren/src/**/*.ts',
       'packages/plugin-qizheng/src/**/*.ts',
       'packages/plugin-taiyi/src/**/*.ts',
+      'packages/rag-cases/src/**/*.ts',
     ],
     rules: {
       'no-restricted-imports': [

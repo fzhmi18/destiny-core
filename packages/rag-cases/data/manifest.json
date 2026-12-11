@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "engine": {
+    "name": "destiny-core",
+    "version": "1.0.0",
+    "coreSourceSha256": "37fc15e1e373ae12d346b52f889b708572c12f809c869917a8cc8ad78fe70cbd",
+    "coreBuildConfigSha256": "951c80771c6a67eedebfd833ab5ae742e81450f730255cc2fb8cd60fd93f2ddb",
+    "lockfileSha256": "b487223d775ae93412998ee5870c1cb9f7cd0da971d30f9afb06804055a164d5",
+    "compiledJsSha256": "491e07be6f976a0f602bbf6438ed5f4d6490d90d72fe805c8ec7d8b9e05a6621"
+  },
+  "inputSha256": "57edad500cda7c749dc188f9ead6dceb8c892c9f15f3ab02b9f955a591b68c27",
+  "jsonlSha256": "f71157aa73a8e56a75080c418730a729857081970af925fedc9b504fc0fea7c6",
+  "count": 194,
+  "bySystem": {
+    "bazi": 4,
+    "liuyao": 186,
+    "astrology": 1,
+    "fengshui": 3
+  },
+  "scope": "Original printed facts, not independently verified historical outcomes."
+}

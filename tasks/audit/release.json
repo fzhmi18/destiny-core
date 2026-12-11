@@ -1,0 +1,132 @@
+{
+  "targetVersion": "1.0.0",
+  "published": false,
+  "passed": false,
+  "results": [
+    {
+      "name": "build-destiny-core",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-destiny-core",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "build-canon-en",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-canon-en",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "build-canon-zh",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-canon-zh",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "build-plugin-liuren",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-plugin-liuren",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "build-plugin-qizheng",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-plugin-qizheng",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "build-plugin-taiyi",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-plugin-taiyi",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "build-rag-cases",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "typecheck-rag-cases",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "licenses",
+      "exitCode": 1,
+      "passed": false
+    },
+    {
+      "name": "zero-cjk",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "zero-corpus",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "format",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "coverage",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "cases",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "case-reproducibility",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "bundles",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "isomorphism",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "name": "api",
+      "exitCode": 0,
+      "passed": true
+    }
+  ]
+}

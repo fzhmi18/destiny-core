@@ -1,0 +1,13 @@
+JSON report written to D:/AI/Github/mingli/destiny-core/tasks/audit/node-tests.json
+▲ [WARNING] Ignoring this import because "packages/destiny-core/dist/chunk-NXUICFD2.js" was marked as having no side effects [ignored-bare-import]
+
+    packages/destiny-core/dist/index.js:25:7:
+      25 │ import './chunk-NXUICFD2.js';
+         ╵        ~~~~~~~~~~~~~~~~~~~~~
+
+  "sideEffects" is false in the enclosing "package.json" file:
+
+    packages/destiny-core/package.json:7:2:
+      7 │   "sideEffects": false,
+        ╵   ~~~~~~~~~~~~~
+

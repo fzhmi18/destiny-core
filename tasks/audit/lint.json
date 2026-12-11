@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "maxLinesEscapes": [],
+  "generatedExclusions": [
+    "dist",
+    "node_modules",
+    "coverage",
+    "tasks/audit"
+  ]
+}

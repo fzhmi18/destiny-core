@@ -23,6 +23,12 @@ export type OverlayConditionAst =
 /** Safe declarative mutation actions applied onto a DestinyGraph */
 export type OverlayActionAst =
   | {
+      readonly kind: 'scale_theme_weight';
+      readonly theme: ThemeDomain;
+      readonly factor: number;
+      readonly reasonClauseKey: ClauseKey;
+    }
+  | {
       readonly kind: 'emit_derived_node';
       readonly nodeId: string;
       readonly nodeKind: string;
@@ -53,6 +59,12 @@ export interface OverlayRuleDefinition {
 }
 
 export interface RuleOverlay {
+  /** Version of the wire envelope; omitted means schema 1 for legacy callers. */
+  readonly schemaVersion?: '1.0';
+  /** Optional optimistic lock against the graph BEFORE this overlay. */
+  readonly targetGraphHash?: string;
+  /** Private prose stays outside the numeric engine, but enters the overlay content hash. */
+  readonly clauseDefinitions?: Readonly<Record<ClauseKey, string>>;
   readonly overlayId: string;
   readonly lineageName: string;
   readonly version: string;

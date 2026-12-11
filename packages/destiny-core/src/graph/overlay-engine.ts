@@ -12,6 +12,7 @@ import {
   sortNodesCanonically,
 } from './serializer.js';
 import type { DestinyGraph, GraphEdge, GraphNode, OverlayHitRecord } from './types.js';
+import { hashRuleOverlay, parseRuleOverlay } from './overlay-codec.js';
 
 function matchEdgeCondition(
   edges: readonly GraphEdge[],
@@ -77,6 +78,8 @@ function applySingleOverlayAction(
   },
 ): string | null {
   if (action.kind === 'emit_derived_node') {
+    if (state.nodesById.has(action.nodeId))
+      throw new Error(`Overlay conflict: node ${action.nodeId} already exists.`);
     const newNode: GraphNode = {
       nodeId: action.nodeId,
       systemId: 'overlay',
@@ -106,7 +109,7 @@ function applySingleOverlayAction(
   if (action.kind === 'override_edge_state') {
     const existing = state.edgesById.get(action.edgeId);
     if (!existing) {
-      return null;
+      throw new Error(`Overlay missing edge: ${action.edgeId}`);
     }
     state.edgesById.set(action.edgeId, {
       ...existing,
@@ -116,9 +119,15 @@ function applySingleOverlayAction(
     return action.edgeId;
   }
 
+  const previous = state.themeWeights[action.theme] ?? 0;
   state.themeWeights[action.theme] = Number(
-    ((state.themeWeights[action.theme] ?? 0) + action.delta).toFixed(6),
+    (action.kind === 'scale_theme_weight'
+      ? previous * action.factor
+      : previous + action.delta
+    ).toFixed(6),
   );
+  if (!Number.isFinite(state.themeWeights[action.theme]))
+    throw new RangeError('Overlay weight overflow.');
   return `theme:${action.theme}`;
 }
 
@@ -127,6 +136,8 @@ function applySingleOverlayAction(
  * a new canonically sorted and re-hashed `DestinyGraph` with full `overlayHitTrace`.
  */
 export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): DestinyGraph {
+  overlay = parseRuleOverlay(overlay);
+  checkOverlayBinding(graph, overlay);
   const nodesById = new Map<string, GraphNode>(graph.nodes.map((n) => [n.nodeId, n]));
   const edgesById = new Map<string, GraphEdge>(graph.edges.map((e) => [e.edgeId, e]));
   const themeWeights: Record<ThemeDomain, number> = { ...graph.themeWeights };
@@ -136,7 +147,9 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
   const activeSet = new Set(graph.activeSystems);
   const orderedRules = [...overlay.rules]
     .filter((r) => activeSet.has(r.targetSystem) || graph.activeSystems.length === 0)
-    .sort((a, b) => b.priority - a.priority || a.customRuleId.localeCompare(b.customRuleId));
+    .sort((a, b) => b.priority - a.priority || (a.customRuleId < b.customRuleId ? -1 : 1));
+
+  const edgeWrites = new Set<string>();
 
   for (const rule of orderedRules) {
     const currentEdges = Array.from(edgesById.values());
@@ -145,6 +158,14 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
     }
     const affected: string[] = [];
     for (const act of rule.then) {
+      if (act.kind === 'override_edge_state') {
+        if (
+          edgeWrites.has(act.edgeId) ||
+          graph.overlayHitTrace.some((h) => h.affectedIds.includes(act.edgeId))
+        )
+          throw new Error(`Overlay conflict: multiple writes to edge ${act.edgeId}`);
+        edgeWrites.add(act.edgeId);
+      }
       const hitId = applySingleOverlayAction(
         act,
         rule.customRuleId,
@@ -182,6 +203,15 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
     edges: nextEdges,
     themeWeights,
     overlayHitTrace: hitRecords,
+    overlayBindings: [
+      ...(graph.overlayBindings ?? []),
+      {
+        overlayId: overlay.overlayId,
+        version: overlay.version,
+        overlayHash: hashRuleOverlay(overlay),
+        baseGraphHash: graph.graphHash,
+      },
+    ],
     ragSignature: nextRag,
   };
 
@@ -189,4 +219,11 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
     ...withoutHash,
     graphHash: computeDestinyGraphHash(withoutHash),
   });
+}
+
+function checkOverlayBinding(graph: DestinyGraph, overlay: RuleOverlay): void {
+  if (overlay.targetGraphHash && overlay.targetGraphHash !== graph.graphHash)
+    throw new Error('Overlay graph binding mismatch.');
+  if (graph.overlayBindings?.some((b) => b.overlayId === overlay.overlayId))
+    throw new Error(`Duplicate overlay: ${overlay.overlayId}`);
 }

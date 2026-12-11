@@ -56,6 +56,12 @@ export interface OverlayHitRecord {
 }
 
 export interface DestinyGraph {
+  readonly overlayBindings?: readonly {
+    readonly overlayId: string;
+    readonly version: string;
+    readonly overlayHash: string;
+    readonly baseGraphHash: string;
+  }[];
   query(predicate: GraphPredicate): GraphQueryResult;
   readonly schemaVersion: '1.0';
   readonly mode: DagExecutionMode;

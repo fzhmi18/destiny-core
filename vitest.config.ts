@@ -4,6 +4,14 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
+      'destiny-core/systems/liuyao': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/liuyao/index.ts',
+      ),
+      'destiny-core/systems/astrology': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/astrology/index.ts',
+      ),
       'destiny-core/types': resolve(__dirname, 'packages/destiny-core/src/types/index.ts'),
       'destiny-core/kernel': resolve(__dirname, 'packages/destiny-core/src/kernel/index.ts'),
       'destiny-core/primitives': resolve(

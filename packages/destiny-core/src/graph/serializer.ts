@@ -62,6 +62,9 @@ export function computeDestinyGraphHash(
     themeWeights: graphWithoutHash.themeWeights,
     observabilityLimitations: graphWithoutHash.observabilityLimitations,
     overlayHitTrace: graphWithoutHash.overlayHitTrace,
+    ...(graphWithoutHash.overlayBindings
+      ? { overlayBindings: graphWithoutHash.overlayBindings }
+      : {}),
     ragSignatureHash: graphWithoutHash.ragSignature.signatureHash,
   };
   return hashCanonical(hashPayload);
@@ -94,6 +97,7 @@ export function serializeDestinyGraph(graph: DestinyGraph): string {
     observabilityLimitations: graph.observabilityLimitations,
     deductionLedger: graph.deductionLedger,
     overlayHitTrace: graph.overlayHitTrace,
+    ...(graph.overlayBindings ? { overlayBindings: graph.overlayBindings } : {}),
     ragSignature: graph.ragSignature,
   });
 }

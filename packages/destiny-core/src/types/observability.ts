@@ -1,6 +1,7 @@
 import type { ClauseKey, SystemId } from './common.js';
 
 export type ObservabilityLimitationCode =
+  | 'PRINTED_FACTS_NO_HISTORICAL_INSTANT'
   | 'UNOBSERVABLE_EXTERNAL_LUANTOU'
   | 'UNOBSERVABLE_MEIHUA_OMEN'
   | 'MEDICAL_DIAGNOSIS_PROHIBITED'
