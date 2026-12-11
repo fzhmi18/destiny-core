@@ -1,10 +1,9 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
-export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
+export const TAIYI_EN: Readonly<Record<string, RawCanonEntryEn>> = {
   'taiyi:boundary.modern_empirical_scope': {
     clauseKey: 'taiyi:boundary.modern_empirical_scope',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Modern empirical boundary',
     summaryEn:
@@ -13,7 +12,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.host': {
     clauseKey: 'taiyi:count.host',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Host count',
     summaryEn:
@@ -22,7 +20,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.guest': {
     clauseKey: 'taiyi:count.guest',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Guest count',
     summaryEn: 'Ledger from Shiji to Taiyi; count magnitude alone cannot decide classical victory.',
@@ -30,7 +27,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.fixed': {
     clauseKey: 'taiyi:count.fixed',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Fixed count',
     summaryEn:
@@ -39,7 +35,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.long_short': {
     clauseKey: 'taiyi:count.long_short',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Long and short counts',
     summaryEn:
@@ -48,7 +43,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.no_heaven': {
     clauseKey: 'taiyi:count.no_heaven',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'No heaven',
     summaryEn:
@@ -57,7 +51,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.no_earth': {
     clauseKey: 'taiyi:count.no_earth',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'No earth',
     summaryEn:
@@ -66,7 +59,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:count.no_human': {
     clauseKey: 'taiyi:count.no_human',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'No human',
     summaryEn: 'One and exact tens are the recorded no-human counts.',
@@ -74,7 +66,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.yan': {
     clauseKey: 'taiyi:pattern.yan',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Masking',
     summaryEn:
@@ -83,7 +74,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.po': {
     clauseKey: 'taiyi:pattern.po',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Pressure',
     summaryEn:
@@ -92,7 +82,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.guan': {
     clauseKey: 'taiyi:pattern.guan',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Obstruction',
     summaryEn:
@@ -101,7 +90,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.qiu': {
     clauseKey: 'taiyi:pattern.qiu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Imprisonment',
     summaryEn:
@@ -110,7 +98,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.ji': {
     clauseKey: 'taiyi:pattern.ji',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Striking',
     summaryEn:
@@ -119,7 +106,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.ge': {
     clauseKey: 'taiyi:pattern.ge',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Opposition of guest',
     summaryEn: 'Guest eye or generals oppose Taiyi by half the spatial ring.',
@@ -127,7 +113,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.dui': {
     clauseKey: 'taiyi:pattern.dui',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Opposition of host eye',
     summaryEn: 'Wenchang directly opposes Taiyi.',
@@ -135,7 +120,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.siguogu': {
     clauseKey: 'taiyi:pattern.siguogu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Four-wall enclosure',
     summaryEn: 'Wenchang is confined at Taiyi with general obstruction or the guest eye present.',
@@ -143,7 +127,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.siguodu': {
     clauseKey: 'taiyi:pattern.siguodu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Four-wall closure',
     summaryEn:
@@ -152,7 +135,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:pattern.tixie': {
     clauseKey: 'taiyi:pattern.tixie',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'pending_collation',
     termEn: 'Clamping',
     summaryEn:
@@ -161,7 +143,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.junji': {
     clauseKey: 'taiyi:general.junji',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Sovereign foundation',
     summaryEn: 'Jinjing volume five uses its separate Jiayin epoch and thirty years per branch.',
@@ -169,7 +150,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.chenji': {
     clauseKey: 'taiyi:general.chenji',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Minister foundation',
     summaryEn: 'Three years per branch using the independent Jiayin epoch.',
@@ -177,7 +157,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.minji': {
     clauseKey: 'taiyi:general.minji',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'People foundation',
     summaryEn: 'One year per branch using the independent Jiayin epoch.',
@@ -185,7 +164,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.sishen': {
     clauseKey: 'taiyi:general.sishen',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Water spirit',
     summaryEn:
@@ -194,7 +172,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.tianyi': {
     clauseKey: 'taiyi:general.tianyi',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Metal spirit',
     summaryEn: 'Starts at palace six; three years per station using the volume-five epoch.',
@@ -202,7 +179,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.diyi': {
     clauseKey: 'taiyi:general.diyi',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Earth spirit',
     summaryEn:
@@ -211,7 +187,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.zhifu': {
     clauseKey: 'taiyi:general.zhifu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Fire emissary',
     summaryEn: 'Starts at palace five; three years per station, distinct from Feifu.',
@@ -219,7 +194,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:general.feifu': {
     clauseKey: 'taiyi:general.feifu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Flying emissary',
     summaryEn:
@@ -228,7 +202,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:life.classical': {
     clauseKey: 'taiyi:life.classical',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'Classical Taiyi natal method',
     summaryEn:
@@ -237,7 +210,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.dizhu': {
     clauseKey: 'taiyi:deity.dizhu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'dizhu',
     summaryEn:
@@ -246,7 +218,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.yangde': {
     clauseKey: 'taiyi:deity.yangde',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'yangde',
     summaryEn:
@@ -255,7 +226,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.hede': {
     clauseKey: 'taiyi:deity.hede',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'hede',
     summaryEn:
@@ -264,7 +234,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.lvshen': {
     clauseKey: 'taiyi:deity.lvshen',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'lvshen',
     summaryEn:
@@ -273,7 +242,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.gaocong': {
     clauseKey: 'taiyi:deity.gaocong',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'gaocong',
     summaryEn:
@@ -282,7 +250,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.taiyang': {
     clauseKey: 'taiyi:deity.taiyang',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'taiyang',
     summaryEn:
@@ -291,7 +258,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.taijiong': {
     clauseKey: 'taiyi:deity.taijiong',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'taijiong',
     summaryEn:
@@ -300,7 +266,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.dashen': {
     clauseKey: 'taiyi:deity.dashen',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'dashen',
     summaryEn:
@@ -309,7 +274,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.dawei': {
     clauseKey: 'taiyi:deity.dawei',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'dawei',
     summaryEn:
@@ -318,7 +282,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.tiandao': {
     clauseKey: 'taiyi:deity.tiandao',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'tiandao',
     summaryEn:
@@ -327,7 +290,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.dawu': {
     clauseKey: 'taiyi:deity.dawu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'dawu',
     summaryEn:
@@ -336,7 +298,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.wude': {
     clauseKey: 'taiyi:deity.wude',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'wude',
     summaryEn:
@@ -345,7 +306,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.taicu': {
     clauseKey: 'taiyi:deity.taicu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'taicu',
     summaryEn:
@@ -354,7 +314,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.yinzhu': {
     clauseKey: 'taiyi:deity.yinzhu',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'yinzhu',
     summaryEn:
@@ -363,7 +322,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.yinde': {
     clauseKey: 'taiyi:deity.yinde',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'yinde',
     summaryEn:
@@ -372,7 +330,6 @@ export const TAIYI_EN: Readonly<Record<string, CanonEntryEn>> = {
   'taiyi:deity.dayi': {
     clauseKey: 'taiyi:deity.dayi',
     sourceWorkEn: 'Jinjing volumes 1–6; Tongzong 2/7; Jicheng Arts 698',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     termEn: 'dayi',
     summaryEn:

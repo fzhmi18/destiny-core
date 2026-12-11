@@ -10,14 +10,14 @@
       "exitCode": 0
     }
   ],
-  "suites": 59,
-  "reportedSuites": 59,
+  "suites": 71,
+  "reportedSuites": 71,
   "capturedSuites": {
-    "node": 59,
-    "worker": 59
+    "node": 71,
+    "worker": 71
   },
-  "testsPerRuntime": 1351,
-  "graphComparisons": 540,
+  "testsPerRuntime": 1645,
+  "graphComparisons": 547,
   "mismatches": [],
   "passed": true
 }

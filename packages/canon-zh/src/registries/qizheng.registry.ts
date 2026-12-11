@@ -1,5 +1,5 @@
 import { MANSIONS_28 } from 'destiny-core/primitives';
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 const stars = [
   'sun',
   'moon',
@@ -79,18 +79,17 @@ const patternLabels = [
 function entry(
   key: `${string}:${string}`,
   summary: string,
-  status: CanonEntryZh['interpretationStatus'] = 'structural_only',
-): CanonEntryZh {
+  status: RawCanonEntryZh['interpretationStatus'] = 'structural_only',
+): RawCanonEntryZh {
   return {
     clauseKey: key,
     canonTitle: '果老星宗·十一曜定格／诸星起例',
-    publicDomainVerified: true,
     interpretationStatus: status,
     modernSummaryZh: summary,
   };
 }
 /** Landing keys are a complete index; uncollated prose is explicitly unavailable. */
-export const QIZHENG_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries([
+export const QIZHENG_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries([
   ...stars.flatMap((s, i) =>
     palaces.map((p, j) => {
       const key = `qizheng:placement.${s}.${p}` as const;

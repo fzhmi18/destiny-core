@@ -1,21 +1,20 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
-function qtEn(key: string, termEn: string, summaryEn: string): readonly [string, CanonEntryEn] {
+function qtEn(key: string, termEn: string, summaryEn: string): readonly [string, RawCanonEntryEn] {
   const clauseKey = `bazi:qiongtong.${key}` as ClauseKey;
   return [
     clauseKey,
     {
       clauseKey,
       sourceWorkEn: 'Exhaustive Treasury of Elemental Mastery (Qiongtong Baojian)',
-      publicDomainVerified: true,
       termEn,
       summaryEn,
     },
   ];
 }
 
-export const QIONGTONG_WOOD_FIRE_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries([
+export const QIONGTONG_WOOD_FIRE_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries([
   // Jia Wood (12 months)
   qtEn(
     'jia_yin',

@@ -1,21 +1,20 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
-function jzEn(key: string, labelEn: string, summaryEn: string): readonly [string, CanonEntryEn] {
+function jzEn(key: string, labelEn: string, summaryEn: string): readonly [string, RawCanonEntryEn] {
   const clauseKey = `bazi:sanming.jiazi.${key}` as ClauseKey;
   return [
     clauseKey,
     {
       clauseKey,
       sourceWorkEn: 'Compendium of Three Destinies (Sanming Tonghui)',
-      publicDomainVerified: true,
       termEn: `${labelEn} Day Pillar`,
       summaryEn,
     },
   ];
 }
 
-export const SANMING_JIAZI_60_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries([
+export const SANMING_JIAZI_60_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries([
   jzEn(
     'jia_zi',
     'Jia-Zi',

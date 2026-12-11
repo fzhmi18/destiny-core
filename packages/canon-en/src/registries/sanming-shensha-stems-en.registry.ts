@@ -1,18 +1,17 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
 function smEn(
   clauseKey: ClauseKey,
   sourceWorkEn: string,
   termEn: string,
   summaryEn: string,
-): readonly [string, CanonEntryEn] {
+): readonly [string, RawCanonEntryEn] {
   return [
     clauseKey,
     {
       clauseKey,
       sourceWorkEn,
-      publicDomainVerified: true,
       termEn,
       summaryEn,
     },
@@ -24,7 +23,7 @@ const ZP = 'True Principles of Ziping (Ziping Zhenquan)';
 const DT = 'Essence of Dripping Heaven (Ditiansui)';
 const YH = 'Deep Ocean of Ziping (Yuanhai Ziping)';
 
-export const SANMING_SHENSHA_AND_SYSTEM_EN: Readonly<Record<string, CanonEntryEn>> =
+export const SANMING_SHENSHA_AND_SYSTEM_EN: Readonly<Record<string, RawCanonEntryEn>> =
   Object.fromEntries([
     // Ten Heavenly Stems Archetypes
     smEn(

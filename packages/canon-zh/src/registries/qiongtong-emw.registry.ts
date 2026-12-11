@@ -1,21 +1,20 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 
-function qtZh(key: string, excerpt: string, summary: string): readonly [string, CanonEntryZh] {
+function qtZh(key: string, excerpt: string, summary: string): readonly [string, RawCanonEntryZh] {
   const clauseKey = `bazi:qiongtong.${key}` as ClauseKey;
   return [
     clauseKey,
     {
       clauseKey,
       canonTitle: '穷通宝鉴（栏江网）',
-      publicDomainVerified: true,
       classicalExcerpt: excerpt,
       modernSummaryZh: summary,
     },
   ];
 }
 
-export const QIONGTONG_EARTH_METAL_WATER_ZH: Readonly<Record<string, CanonEntryZh>> =
+export const QIONGTONG_EARTH_METAL_WATER_ZH: Readonly<Record<string, RawCanonEntryZh>> =
   Object.fromEntries([
     // 戊土十二月
     qtZh(

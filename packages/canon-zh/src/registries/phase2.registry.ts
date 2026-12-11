@@ -1,4 +1,4 @@
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 const TOPICS: readonly (readonly [string, string, string])[] = [
   [
     'ziwei:ziwei_topology',
@@ -82,38 +82,34 @@ const TOPICS: readonly (readonly [string, string, string])[] = [
   ['verifier:graph_mismatch', '项目自编证据协议', '图谱未找到满足该断言的事实。'],
   ['verifier:confidence_inflation', '项目自编证据协议', '声明置信度超过所引用证据的置信度。'],
 ];
-export const PHASE2_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries(
+export const PHASE2_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries(
   TOPICS.map(([clauseKey, canonTitle, modernSummaryZh]) => [
     clauseKey,
     {
-      clauseKey: clauseKey as CanonEntryZh['clauseKey'],
+      clauseKey: clauseKey as RawCanonEntryZh['clauseKey'],
       canonTitle,
       modernSummaryZh,
-      publicDomainVerified: true,
     },
   ]),
 );
-export const ZIWEI_CLASSICAL_ZH: Readonly<Record<string, CanonEntryZh>> = {
+export const ZIWEI_CLASSICAL_ZH: Readonly<Record<string, RawCanonEntryZh>> = {
   'ziwei:canon.lu_ma': {
     clauseKey: 'ziwei:canon.lu_ma',
     canonTitle: '紫微斗数全书·卷一·太微赋',
     classicalExcerpt: '日月最嫌反背，禄马最喜交驰。',
     modernSummaryZh: '先核对日月宫位及禄马实际拓扑，再检查空亡与破局条件。',
-    publicDomainVerified: true,
   },
   'ziwei:canon.fu_bi': {
     clauseKey: 'ziwei:canon.fu_bi',
     canonTitle: '紫微斗数全书·卷一·太微赋',
     classicalExcerpt: '辅弼夹帝为上品。',
     modernSummaryZh: '要求紫微本位及左右两邻宫夹辅结构，保留煞忌破局证据。',
-    publicDomainVerified: true,
   },
   'ziwei:canon.miao_wang': {
     clauseKey: 'ziwei:canon.miao_wang',
     canonTitle: '紫微斗数全书·卷一·太微赋',
     classicalExcerpt: '星临庙旺，再观生克之机。',
     modernSummaryZh: '亮度不能替代组合、四化和制化条件。',
-    publicDomainVerified: true,
   },
 };
 const ASPECT_NAMES = [
@@ -143,7 +139,7 @@ const HOUSE_NAMES = [
   '盟友',
   '隐退',
 ];
-export const ASTROLOGY_GEOMETRY_LABELS_ZH: Readonly<Record<string, CanonEntryZh>> =
+export const ASTROLOGY_GEOMETRY_LABELS_ZH: Readonly<Record<string, RawCanonEntryZh>> =
   Object.fromEntries([
     ...HOUSE_NAMES.map((name, i) => [
       `astrology:house.${i + 1}`,
@@ -151,7 +147,6 @@ export const ASTROLOGY_GEOMETRY_LABELS_ZH: Readonly<Record<string, CanonEntryZh>
         clauseKey: `astrology:house.${i + 1}` as const,
         canonTitle: 'Christian Astrology (1647)·项目自编标签',
         modernSummaryZh: `第${i + 1}宫：${name}。保留宫头与宫主星事实。`,
-        publicDomainVerified: true,
       },
     ]),
     ...ASPECT_NAMES.map((name) => [
@@ -160,7 +155,6 @@ export const ASTROLOGY_GEOMETRY_LABELS_ZH: Readonly<Record<string, CanonEntryZh>
         clauseKey: `astrology:aspect.${name}` as const,
         canonTitle: '项目自编相位几何标签',
         modernSummaryZh: `${name}：保留精确误差角与相对运动。`,
-        publicDomainVerified: true,
       },
     ]),
   ]);
@@ -180,14 +174,13 @@ const BODIES = [
   ['south_node', '南交点'],
   ['lilith', '莉莉丝'],
 ] as const;
-export const ASTROLOGY_LABELS_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries(
+export const ASTROLOGY_LABELS_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries(
   BODIES.map(([id, label]) => [
     `astrology:body.${id}`,
     {
       clauseKey: `astrology:body.${id}` as const,
       canonTitle: '项目自编星体位置标签',
       modernSummaryZh: `${label}的计算黄经、落座与落宫。`,
-      publicDomainVerified: true,
     },
   ]),
 );

@@ -16,6 +16,11 @@ export interface PrintedTaiyiCase {
   readonly facts: Readonly<Record<string, number>>;
   readonly disagreement?: Readonly<Record<string, unknown>>;
 }
+const TAIYI_BOOK_META = {
+  taiyi_jinjing_shijing: { sourceBook: '太乙金镜式经', eraOrAuthor: '唐·王希明' },
+  taiyi_tongzong_baojian: { sourceBook: '太乙统宗宝鉴', eraOrAuthor: '元·晓山老人' },
+} as const;
+
 /** Preserve printed facts and disagreements; never manufacture a historical UTC instant. */
 export function indexPrintedTaiyiCase(seed: PrintedTaiyiCase): RagCanonicalCase & {
   readonly provenance: PrintedTaiyiCase;
@@ -49,11 +54,15 @@ export function indexPrintedTaiyiCase(seed: PrintedTaiyiCase): RagCanonicalCase 
       ALL_THEME_DOMAINS.map((t) => [t, 0]),
     ) as RagFeatureSignature['themeVector'],
   };
+  const meta = TAIYI_BOOK_META[seed.canonSourceId];
   return {
     caseId: seed.caseId,
     systemId: 'taiyi',
     canonSourceId: seed.canonSourceId,
-    publicDomainVerified: true,
+    sourceBook: meta.sourceBook,
+    eraOrAuthor: meta.eraOrAuthor,
+    editionNote: `${seed.sourceSection}; ${seed.collationStatus}`,
+    licenseBasis: 'public_domain',
     signature: { ...base, signatureHash: hashCanonical(base) },
     verdictClauseKeys: [],
     provenance: seed,

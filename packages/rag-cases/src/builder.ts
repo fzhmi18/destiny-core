@@ -18,7 +18,12 @@ import {
 } from 'destiny-core/primitives';
 import { evaluateLiuyao } from 'destiny-core/systems/liuyao';
 import { buildAstrologySteps, DEFAULT_ASTROLOGY_PROFILE } from 'destiny-core/systems/astrology';
-import type { CanonCaseRecord, CanonCaseSeed, CaseBuildResult } from './record.js';
+import {
+  CanonCaseProvenanceSchema,
+  type CanonCaseRecord,
+  type CanonCaseSeed,
+  type CaseBuildResult,
+} from './record.js';
 
 function integer(value: number, max: number): void {
   if (!Number.isInteger(value) || value < 0 || value > max)
@@ -177,14 +182,9 @@ function computeCaseGraph(seed: CanonCaseSeed): DestinyGraph {
 }
 
 export function buildCanonCase(seed: CanonCaseSeed): CaseBuildResult {
-  if (
-    !seed.caseId ||
-    !seed.sourceBook ||
-    !seed.sourceSection ||
-    !seed.provenance.locator ||
-    seed.provenance.rights !== 'public_domain_original'
-  )
+  if (!seed.caseId || !seed.sourceBook || !seed.sourceSection)
     throw new TypeError('Case provenance required.');
+  CanonCaseProvenanceSchema.parse(seed.provenance);
   const graph = computeCaseGraph(seed);
   if (!runInvariantChecks(graph).passed) throw new Error(`Invalid case graph: ${seed.caseId}`);
   return {

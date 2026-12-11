@@ -1,4 +1,4 @@
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 /** Public-domain formation facts; summaries independently authored. */
 const ROWS = [
   [1, 1, '日奇伏吟', '宜守身，求名不利。须结合星门、墓迫与问事，不等同现实结果。'],
@@ -83,12 +83,11 @@ const ROWS = [
   [9, 8, '复见螣蛇', '婚事反复与不安。须结合星门、墓迫与问事，不等同现实结果。'],
   [9, 9, '天网四张', '行旅失伴，病讼不利。须结合星门、墓迫与问事，不等同现实结果。'],
 ] as const;
-const entries: Record<string, CanonEntryZh> = {};
+const entries: Record<string, RawCanonEntryZh> = {};
 for (const [h, e, title, summary] of ROWS) {
   const clauseKey = `qimen:stem.${h}_${e}` as const;
   entries[clauseKey] = {
     clauseKey,
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '奇门旨归卷五·十干克应；统宗卷一及烟波歌互证主要格局',
     classicalExcerpt: title,
@@ -101,11 +100,10 @@ for (let h = 0; h < 10; h++)
     const clauseKey = `qimen:stem.${h}_${e}` as const;
     entries[clauseKey] = {
       clauseKey,
-      publicDomainVerified: true,
       interpretationStatus: 'structural_only',
       canonTitle: '奇门遁甲统宗卷一·三奇六仪',
       modernSummaryZh:
         '甲不另立固定克应。按本旬甲子戊、甲戌己、甲申庚、甲午辛、甲辰壬、甲寅癸转换天地盘甲，再查有效九干矩阵；返回原始键、遁仪及有效条文键。',
     };
   }
-export const QIMEN_STEMS_ZH: Readonly<Record<string, CanonEntryZh>> = entries;
+export const QIMEN_STEMS_ZH: Readonly<Record<string, RawCanonEntryZh>> = entries;

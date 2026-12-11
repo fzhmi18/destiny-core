@@ -1,4 +1,4 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 /** Public-domain formation facts; summaries independently authored. */
 const ROWS = [
   [
@@ -488,12 +488,11 @@ const ROWS = [
     'lost companion; illness and litigation harm. Interpret with gates, stars and context; not an observed outcome.',
   ],
 ] as const;
-const entries: Record<string, CanonEntryEn> = {};
+const entries: Record<string, RawCanonEntryEn> = {};
 for (const [h, e, title, summary] of ROWS) {
   const clauseKey = `qimen:stem.${h}_${e}` as const;
   entries[clauseKey] = {
     clauseKey,
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Qimen Zhigui v5, Shigan Keying; Tongzong v1 and Yanbo cross-witnesses',
     termEn: title,
@@ -506,7 +505,6 @@ for (let h = 0; h < 10; h++)
     const clauseKey = `qimen:stem.${h}_${e}` as const;
     entries[clauseKey] = {
       clauseKey,
-      publicDomainVerified: true,
       interpretationStatus: 'structural_only',
       sourceWorkEn: 'Qimen Tongzong v1, six instruments',
       termEn: 'Jia resolved by the current xun instrument',
@@ -514,4 +512,4 @@ for (let h = 0; h < 10; h++)
         'Resolve Jia to Wu, Ji, Geng, Xin, Ren or Gui for the six xun. Look up the effective pair, retaining the requested pair, instrument and effective clause key.',
     };
   }
-export const QIMEN_STEMS_EN: Readonly<Record<string, CanonEntryEn>> = entries;
+export const QIMEN_STEMS_EN: Readonly<Record<string, RawCanonEntryEn>> = entries;

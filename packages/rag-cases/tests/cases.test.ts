@@ -26,6 +26,9 @@ const seed: CanonCaseSeed = {
     sourceUrl: 'https://zh.wikisource.org/w/index.php?oldid=2572918',
     edition: '2572918',
     locator: 'line 1043',
+    eraOrAuthor: '清·野鹤老人（李文辉辑）',
+    editionNote: '维基文库公版通行本原文排盘记录',
+    licenseBasis: 'public_domain',
     transcriptionStatus: 'printed_plate_only',
     rights: 'public_domain_original',
     limitations: ['No full historical date.'],
@@ -42,10 +45,25 @@ it('rebuilds deterministic features without inventing dates; exports sorted uniq
   expect(exportCasesJsonl([a.record])).toBe(JSON.stringify(a.record) + '\n');
   expect(() => exportCasesJsonl([a.record, b.record])).toThrow(/duplicate/i);
 });
-it('rejects system/input mismatch and invalid integer facts', () => {
+it('rejects system/input mismatch, invalid integer facts, and invalid provenance schema', () => {
   expect(() => buildCanonCase({ ...seed, system: 'bazi' })).toThrow(/system/i);
   expect(() =>
     buildCanonCase({ ...seed, input: { ...seed.input, monthBranch: 12 } } as CanonCaseSeed),
+  ).toThrow();
+  expect(() =>
+    buildCanonCase({
+      ...seed,
+      provenance: { ...seed.provenance, eraOrAuthor: '' },
+    }),
+  ).toThrow();
+  expect(() =>
+    buildCanonCase({
+      ...seed,
+      provenance: {
+        ...seed.provenance,
+        licenseBasis: 'unknown_license' as 'public_domain',
+      },
+    }),
   ).toThrow();
 });
 it.each(seeds)('replays frozen source facts for $caseId', (row) => {

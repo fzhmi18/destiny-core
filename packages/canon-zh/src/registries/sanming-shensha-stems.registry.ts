@@ -1,25 +1,24 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 
 function smZh(
   clauseKey: ClauseKey,
   canonTitle: string,
   modernSummaryZh: string,
   classicalExcerpt?: string,
-): readonly [string, CanonEntryZh] {
+): readonly [string, RawCanonEntryZh] {
   return [
     clauseKey,
     {
       clauseKey,
       canonTitle,
-      publicDomainVerified: true,
       ...(classicalExcerpt !== undefined ? { classicalExcerpt } : {}),
       modernSummaryZh,
     },
   ];
 }
 
-export const SANMING_SHENSHA_AND_SYSTEM_ZH: Readonly<Record<string, CanonEntryZh>> =
+export const SANMING_SHENSHA_AND_SYSTEM_ZH: Readonly<Record<string, RawCanonEntryZh>> =
   Object.fromEntries([
     // 《三命通会》十干体象
     smZh(

@@ -324,8 +324,15 @@ describe('Phase 1 Bazi DAG (B1-B7), Static/Dynamic Engines, Projectors & Canon P
     for (const k of zhKeys) {
       const eZh = zh.lookup(k as `${string}:${string}`);
       const eEn = en.lookup(k as `${string}:${string}`);
-      expect(eZh?.publicDomainVerified).toBe(true);
-      expect(eEn?.publicDomainVerified).toBe(true);
+      expect(eZh).toBeDefined();
+      expect(eEn).toBeDefined();
+      for (const entry of [eZh, eEn]) {
+        if (!entry) continue;
+        expect(['public_domain', 'original_synthesis']).toContain(entry.licenseBasis);
+        expect(entry.sourceBook.length).toBeGreaterThan(0);
+        expect(entry.eraOrAuthor.length).toBeGreaterThan(0);
+        expect(entry.editionNote.length).toBeGreaterThan(0);
+      }
       expect(eZh?.modernSummaryZh.length).toBeGreaterThan(5);
       expect(eEn?.summaryEn.length).toBeGreaterThan(10);
     }

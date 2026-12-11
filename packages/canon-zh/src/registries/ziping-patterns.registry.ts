@@ -1,5 +1,5 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 
 function zpGroup(
   code: string,
@@ -8,18 +8,17 @@ function zpGroup(
   formedZh: string,
   brokenZh: string,
   rescuedZh: string,
-): readonly (readonly [string, CanonEntryZh])[] {
+): readonly (readonly [string, RawCanonEntryZh])[] {
   const mk = (
     suffix: 'formed' | 'broken' | 'rescued',
     summary: string,
-  ): readonly [string, CanonEntryZh] => {
+  ): readonly [string, RawCanonEntryZh] => {
     const clauseKey = `bazi:pattern.${code}.${suffix}` as ClauseKey;
     return [
       clauseKey,
       {
         clauseKey,
         canonTitle: `子平真诠·论${nameZh}`,
-        publicDomainVerified: true,
         classicalExcerpt: excerpt,
         modernSummaryZh: summary,
       },
@@ -28,7 +27,7 @@ function zpGroup(
   return [mk('formed', formedZh), mk('broken', brokenZh), mk('rescued', rescuedZh)];
 }
 
-export const ZIPING_PATTERNS_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries([
+export const ZIPING_PATTERNS_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries([
   ...zpGroup(
     'zhengguan',
     '正官',

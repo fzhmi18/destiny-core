@@ -1,5 +1,5 @@
-import type { CanonEntryEn } from '../index.js';
-const entries: Record<string, CanonEntryEn> = {};
+import type { RawCanonEntryEn } from '../index.js';
+const entries: Record<string, RawCanonEntryEn> = {};
 function add(
   key: `${string}:${string}`,
   source: string,
@@ -10,7 +10,6 @@ function add(
   entries[key] = {
     clauseKey: key,
     sourceWorkEn: source,
-    publicDomainVerified: true,
     termEn: title,
     summaryEn: summary,
     interpretationStatus: status,
@@ -128,4 +127,4 @@ for (const activity of ['marriage', 'opening', 'earthwork', 'moving', 'contract'
     activity,
     'Recommended and avoided activity indices are retained independently; participant taboos and signed score items remain visible.',
   );
-export const PHASE3_EN: Readonly<Record<string, CanonEntryEn>> = entries;
+export const PHASE3_EN: Readonly<Record<string, RawCanonEntryEn>> = entries;

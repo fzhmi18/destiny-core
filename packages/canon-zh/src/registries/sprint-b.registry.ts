@@ -1,9 +1,8 @@
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 /** Classical facts and independently authored conversion-policy notes. */
-export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
+export const SPRINT_B_ZH: Readonly<Record<string, RawCanonEntryZh>> = {
   'qimen:calendar.zhirun': {
     clauseKey: 'qimen:calendar.zhirun',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '奇门遁甲统宗卷一·置闰',
     modernSummaryZh:
@@ -11,7 +10,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qimen:plate.feipan': {
     clauseKey: 'qimen:plate.feipan',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '御定奇门宝鉴陶氏例；项目飞盘约定',
     modernSummaryZh:
@@ -19,7 +17,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:baseline.mansions': {
     clauseKey: 'qizheng:baseline.mansions',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '皇朝通志卷十九·乾隆九年测二十八宿宫度',
     modernSummaryZh:
@@ -27,7 +24,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:baseline.ziqi': {
     clauseKey: 'qizheng:baseline.ziqi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '清史稿卷四十八、五十；时宪志二',
     modernSummaryZh:
@@ -35,7 +31,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:limits.project': {
     clauseKey: 'qizheng:limits.project',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '星学大成诸限歌；用户确认项目约定',
     modernSummaryZh:
@@ -43,7 +38,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'taiyi:epoch.day': {
     clauseKey: 'taiyi:epoch.day',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '太乙金镜式经卷一；古今律历考卷六十五',
     modernSummaryZh:
@@ -51,7 +45,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'taiyi:strategy.classical_advantage': {
     clauseKey: 'taiyi:strategy.classical_advantage',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '太乙金镜式经卷三、卷六',
     modernSummaryZh:
@@ -59,7 +52,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'taiyi:huayao.year_stem': {
     clauseKey: 'taiyi:huayao.year_stem',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '古今图书集成艺术典六九八·年干化曜表',
     modernSummaryZh:
@@ -67,7 +59,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.sun.shengdian': {
     clauseKey: 'qizheng:dignity.sun.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -75,7 +66,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.sun.rumiao': {
     clauseKey: 'qizheng:dignity.sun.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -83,7 +73,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.sun.wang': {
     clauseKey: 'qizheng:dignity.sun.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -91,7 +80,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.sun.xi': {
     clauseKey: 'qizheng:dignity.sun.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -99,7 +87,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.sun.le': {
     clauseKey: 'qizheng:dignity.sun.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -107,7 +94,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.sun.xian': {
     clauseKey: 'qizheng:dignity.sun.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -115,7 +101,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.moon.shengdian': {
     clauseKey: 'qizheng:dignity.moon.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -123,7 +108,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.moon.rumiao': {
     clauseKey: 'qizheng:dignity.moon.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -131,7 +115,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.moon.wang': {
     clauseKey: 'qizheng:dignity.moon.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -139,7 +122,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.moon.xi': {
     clauseKey: 'qizheng:dignity.moon.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -147,7 +129,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.moon.le': {
     clauseKey: 'qizheng:dignity.moon.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -155,7 +136,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.moon.xian': {
     clauseKey: 'qizheng:dignity.moon.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -163,7 +143,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.jupiter.shengdian': {
     clauseKey: 'qizheng:dignity.jupiter.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -171,7 +150,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.jupiter.rumiao': {
     clauseKey: 'qizheng:dignity.jupiter.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -179,7 +157,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.jupiter.wang': {
     clauseKey: 'qizheng:dignity.jupiter.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -187,7 +164,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.jupiter.xi': {
     clauseKey: 'qizheng:dignity.jupiter.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -195,7 +171,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.jupiter.le': {
     clauseKey: 'qizheng:dignity.jupiter.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -203,7 +178,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.jupiter.xian': {
     clauseKey: 'qizheng:dignity.jupiter.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -211,7 +185,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mars.shengdian': {
     clauseKey: 'qizheng:dignity.mars.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -219,7 +192,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mars.rumiao': {
     clauseKey: 'qizheng:dignity.mars.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -227,7 +199,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mars.wang': {
     clauseKey: 'qizheng:dignity.mars.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -235,7 +206,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mars.xi': {
     clauseKey: 'qizheng:dignity.mars.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -243,7 +213,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mars.le': {
     clauseKey: 'qizheng:dignity.mars.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -251,7 +220,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mars.xian': {
     clauseKey: 'qizheng:dignity.mars.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -259,7 +227,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.saturn.shengdian': {
     clauseKey: 'qizheng:dignity.saturn.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -267,7 +234,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.saturn.rumiao': {
     clauseKey: 'qizheng:dignity.saturn.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -275,7 +241,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.saturn.wang': {
     clauseKey: 'qizheng:dignity.saturn.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -283,7 +248,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.saturn.xi': {
     clauseKey: 'qizheng:dignity.saturn.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -291,7 +255,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.saturn.le': {
     clauseKey: 'qizheng:dignity.saturn.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -299,7 +262,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.saturn.xian': {
     clauseKey: 'qizheng:dignity.saturn.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -307,7 +269,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.venus.shengdian': {
     clauseKey: 'qizheng:dignity.venus.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -315,7 +276,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.venus.rumiao': {
     clauseKey: 'qizheng:dignity.venus.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -323,7 +283,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.venus.wang': {
     clauseKey: 'qizheng:dignity.venus.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -331,7 +290,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.venus.xi': {
     clauseKey: 'qizheng:dignity.venus.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -339,7 +297,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.venus.le': {
     clauseKey: 'qizheng:dignity.venus.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -347,7 +304,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.venus.xian': {
     clauseKey: 'qizheng:dignity.venus.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -355,7 +311,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mercury.shengdian': {
     clauseKey: 'qizheng:dignity.mercury.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -363,7 +318,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mercury.rumiao': {
     clauseKey: 'qizheng:dignity.mercury.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -371,7 +325,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mercury.wang': {
     clauseKey: 'qizheng:dignity.mercury.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -379,7 +332,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mercury.xi': {
     clauseKey: 'qizheng:dignity.mercury.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -387,7 +339,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mercury.le': {
     clauseKey: 'qizheng:dignity.mercury.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -395,7 +346,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.mercury.xian': {
     clauseKey: 'qizheng:dignity.mercury.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -403,7 +353,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.rahu.shengdian': {
     clauseKey: 'qizheng:dignity.rahu.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -411,7 +360,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.rahu.rumiao': {
     clauseKey: 'qizheng:dignity.rahu.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -419,7 +367,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.rahu.wang': {
     clauseKey: 'qizheng:dignity.rahu.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -427,7 +374,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.rahu.xi': {
     clauseKey: 'qizheng:dignity.rahu.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -435,7 +381,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.rahu.le': {
     clauseKey: 'qizheng:dignity.rahu.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -443,7 +388,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.rahu.xian': {
     clauseKey: 'qizheng:dignity.rahu.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -451,7 +395,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ketu.shengdian': {
     clauseKey: 'qizheng:dignity.ketu.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -459,7 +402,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ketu.rumiao': {
     clauseKey: 'qizheng:dignity.ketu.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -467,7 +409,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ketu.wang': {
     clauseKey: 'qizheng:dignity.ketu.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -475,7 +416,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ketu.xi': {
     clauseKey: 'qizheng:dignity.ketu.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -483,7 +423,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ketu.le': {
     clauseKey: 'qizheng:dignity.ketu.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -491,7 +430,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ketu.xian': {
     clauseKey: 'qizheng:dignity.ketu.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -499,7 +437,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.yuebei.shengdian': {
     clauseKey: 'qizheng:dignity.yuebei.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -507,7 +444,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.yuebei.rumiao': {
     clauseKey: 'qizheng:dignity.yuebei.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -515,7 +451,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.yuebei.wang': {
     clauseKey: 'qizheng:dignity.yuebei.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -523,7 +458,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.yuebei.xi': {
     clauseKey: 'qizheng:dignity.yuebei.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -531,7 +465,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.yuebei.le': {
     clauseKey: 'qizheng:dignity.yuebei.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -539,7 +472,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.yuebei.xian': {
     clauseKey: 'qizheng:dignity.yuebei.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -547,7 +479,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ziqi.shengdian': {
     clauseKey: 'qizheng:dignity.ziqi.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -555,7 +486,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ziqi.rumiao': {
     clauseKey: 'qizheng:dignity.ziqi.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -563,7 +493,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ziqi.wang': {
     clauseKey: 'qizheng:dignity.ziqi.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -571,7 +500,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ziqi.xi': {
     clauseKey: 'qizheng:dignity.ziqi.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -579,7 +507,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ziqi.le': {
     clauseKey: 'qizheng:dignity.ziqi.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:
@@ -587,7 +514,6 @@ export const SPRINT_B_ZH: Readonly<Record<string, CanonEntryZh>> = {
   },
   'qizheng:dignity.ziqi.xian': {
     clauseKey: 'qizheng:dignity.ziqi.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     canonTitle: '果老星宗卷五·升殿；卷十五·入庙旺喜乐殿垣忌躔诸歌',
     modernSummaryZh:

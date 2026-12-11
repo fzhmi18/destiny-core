@@ -1,20 +1,19 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 
-function jzZh(key: string, titleGz: string, summary: string): readonly [string, CanonEntryZh] {
+function jzZh(key: string, titleGz: string, summary: string): readonly [string, RawCanonEntryZh] {
   const clauseKey = `bazi:sanming.jiazi.${key}` as ClauseKey;
   return [
     clauseKey,
     {
       clauseKey,
       canonTitle: `三命通会·论${titleGz}日断`,
-      publicDomainVerified: true,
       modernSummaryZh: summary,
     },
   ];
 }
 
-export const SANMING_JIAZI_60_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries([
+export const SANMING_JIAZI_60_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries([
   jzZh(
     'jia_zi',
     '甲子',

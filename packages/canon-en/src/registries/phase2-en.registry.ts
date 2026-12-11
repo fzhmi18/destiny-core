@@ -1,4 +1,4 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
 const TOPICS: readonly (readonly [string, string, string, string])[] = [
   [
@@ -152,26 +152,24 @@ const TOPICS: readonly (readonly [string, string, string, string])[] = [
     'The claimed confidence exceeds the confidence of its supporting graph evidence.',
   ],
 ];
-export const PHASE2_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries(
+export const PHASE2_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries(
   TOPICS.map(([clauseKey, sourceWorkEn, termEn, summaryEn]) => [
     clauseKey,
     {
-      clauseKey: clauseKey as CanonEntryEn['clauseKey'],
+      clauseKey: clauseKey as RawCanonEntryEn['clauseKey'],
       sourceWorkEn,
       termEn,
       summaryEn,
-      publicDomainVerified: true,
     },
   ]),
 );
-export const ZIWEI_CLASSICAL_EN: Readonly<Record<string, CanonEntryEn>> = {
+export const ZIWEI_CLASSICAL_EN: Readonly<Record<string, RawCanonEntryEn>> = {
   'ziwei:canon.lu_ma': {
     clauseKey: 'ziwei:canon.lu_ma',
     sourceWorkEn: 'Ziwei Doushu Quanshu, volume 1, Taiwei Fu',
     termEn: 'Resource and horse interaction',
     summaryEn:
       'Check the native resource and horse positions and their geometry before considering adverse modifiers.',
-    publicDomainVerified: true,
   },
   'ziwei:canon.fu_bi': {
     clauseKey: 'ziwei:canon.fu_bi',
@@ -179,7 +177,6 @@ export const ZIWEI_CLASSICAL_EN: Readonly<Record<string, CanonEntryEn>> = {
     termEn: 'Assistant stars flank the emperor',
     summaryEn:
       'The emperor star occupies the native life palace while the two assistant stars flank it in the adjacent palaces; breakers remain separate.',
-    publicDomainVerified: true,
   },
   'ziwei:canon.miao_wang': {
     clauseKey: 'ziwei:canon.miao_wang',
@@ -187,7 +184,6 @@ export const ZIWEI_CLASSICAL_EN: Readonly<Record<string, CanonEntryEn>> = {
     termEn: 'Brightness with relational context',
     summaryEn:
       'Brightness is evaluated together with relationships and transformations rather than treated as a complete judgment.',
-    publicDomainVerified: true,
   },
 };
 const ASPECT_NAMES = [
@@ -217,7 +213,7 @@ const HOUSE_NAMES = [
   'Allies',
   'Retreat',
 ];
-export const ASTROLOGY_GEOMETRY_LABELS_EN: Readonly<Record<string, CanonEntryEn>> =
+export const ASTROLOGY_GEOMETRY_LABELS_EN: Readonly<Record<string, RawCanonEntryEn>> =
   Object.fromEntries([
     ...HOUSE_NAMES.map((name, i) => [
       `astrology:house.${i + 1}`,
@@ -226,7 +222,6 @@ export const ASTROLOGY_GEOMETRY_LABELS_EN: Readonly<Record<string, CanonEntryEn>
         sourceWorkEn: 'Christian Astrology (1647); project-authored labels',
         termEn: `House ${i + 1}: ${name}`,
         summaryEn: `Cusp and ruler facts for house ${i + 1}.`,
-        publicDomainVerified: true,
       },
     ]),
     ...ASPECT_NAMES.map((name) => [
@@ -236,7 +231,6 @@ export const ASTROLOGY_GEOMETRY_LABELS_EN: Readonly<Record<string, CanonEntryEn>
         sourceWorkEn: 'Project-authored geometric vocabulary',
         termEn: name,
         summaryEn: `Angular relation ${name}, with measured orb and relative motion.`,
-        publicDomainVerified: true,
       },
     ]),
   ]);
@@ -256,7 +250,7 @@ const BODIES = [
   'south_node',
   'lilith',
 ];
-export const ASTROLOGY_LABELS_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries(
+export const ASTROLOGY_LABELS_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries(
   BODIES.flatMap((name) => [
     [
       `astrology:body.${name}`,
@@ -265,7 +259,6 @@ export const ASTROLOGY_LABELS_EN: Readonly<Record<string, CanonEntryEn>> = Objec
         sourceWorkEn: 'Public-domain astronomical terminology; project-authored labels',
         termEn: name,
         summaryEn: `Computed chart position of ${name}.`,
-        publicDomainVerified: true,
       },
     ],
   ]),

@@ -234,15 +234,26 @@ describe('DAG Dual-Mode Executor, Isomorphic Hash, L5 Invariants & Plugin Protoc
     // Verify canon-zh, canon-en, and rag-cases interoperability
     const zh = createCanonZhLoader();
     const en = createCanonEnLoader();
-    expect(zh.lookup('kernel:boundary.solar_term_crossing')?.publicDomainVerified).toBe(true);
+    const boundaryZh = zh.lookup('kernel:boundary.solar_term_crossing');
+    expect(boundaryZh?.licenseBasis).toBe('public_domain');
+    expect(boundaryZh?.sourceBook).toBeTruthy();
+    expect(boundaryZh?.eraOrAuthor).toBeTruthy();
+    expect(boundaryZh?.editionNote).toBeTruthy();
+    expect(en.lookup('kernel:boundary.solar_term_crossing')?.licenseBasis).toBe('public_domain');
     expect(en.lookup('kernel:boundary.solar_term_crossing')?.termEn).toContain('Solar Term');
+    expect(zh.lookup('ethics:medical_diagnosis_prohibited')?.licenseBasis).toBe(
+      'original_synthesis',
+    );
 
     const sampleCorpus: RagCanonicalCase[] = [
       {
         caseId: 'case-001',
         systemId: 'liuren',
         canonSourceId: 'liuren_zhinan',
-        publicDomainVerified: true,
+        sourceBook: '大六壬指南',
+        eraOrAuthor: '明·陈公献',
+        editionNote: '公版通行本案例测试',
+        licenseBasis: 'public_domain',
         signature: graph.ragSignature,
         verdictClauseKeys: ['liuren:zhinan.career_01'],
       },

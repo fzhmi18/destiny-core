@@ -1,5 +1,5 @@
 import type { ClauseKey } from 'destiny-core/types';
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
 function zpGroupEn(
   code: string,
@@ -7,19 +7,18 @@ function zpGroupEn(
   formedEn: string,
   brokenEn: string,
   rescuedEn: string,
-): readonly (readonly [string, CanonEntryEn])[] {
+): readonly (readonly [string, RawCanonEntryEn])[] {
   const mk = (
     suffix: 'formed' | 'broken' | 'rescued',
     label: string,
     summaryEn: string,
-  ): readonly [string, CanonEntryEn] => {
+  ): readonly [string, RawCanonEntryEn] => {
     const clauseKey = `bazi:pattern.${code}.${suffix}` as ClauseKey;
     return [
       clauseKey,
       {
         clauseKey,
         sourceWorkEn: 'True Principles of Ziping (Ziping Zhenquan)',
-        publicDomainVerified: true,
         termEn: `${titleEn} (${label})`,
         summaryEn,
       },
@@ -32,7 +31,7 @@ function zpGroupEn(
   ];
 }
 
-export const ZIPING_PATTERNS_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries([
+export const ZIPING_PATTERNS_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries([
   ...zpGroupEn(
     'zhengguan',
     'Direct Officer Pattern',

@@ -1,4 +1,4 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 const SYMBOLS = [
   ['Tanlang', 'rank and learning', 'drifting and loss'],
   ['Jumen', 'land and accumulation', 'illness and stagnation'],
@@ -10,7 +10,7 @@ const SYMBOLS = [
   ['Zuofu', 'property and wealth', 'obstruction and youth harm'],
   ['Youbi', 'celebration and recognition', 'fire and eye harm'],
 ] as const;
-const entries: Record<string, CanonEntryEn> = {};
+const entries: Record<string, RawCanonEntryEn> = {};
 for (let m = 1; m <= 9; m++)
   for (let w = 1; w <= 9; w++) {
     const mountain = SYMBOLS[m - 1];
@@ -19,7 +19,6 @@ for (let m = 1; m <= 9; m++)
     const clauseKey = `fengshui:pair.${m}_${w}` as const;
     entries[clauseKey] = {
       clauseKey,
-      publicDomainVerified: true,
       interpretationStatus: 'structural_only',
       sourceWorkEn:
         'Shenshi Xuankong Xue: Purple-White, shared One-Four palace and dwelling principles',
@@ -27,4 +26,4 @@ for (let m = 1; m <= 9; m++)
       summaryEn: `Timely mountain: ${mountain[1]}; retired mountain: ${mountain[2]}. Timely water: ${water[1]}; retired water: ${water[2]}. Use the observation period: current, next and second future periods are timely; others retired. Mountain and water retain household and wealth roles. This is a composition of principles, not 81 literal ancient aphorisms. Landform remains unobserved.`,
     };
   }
-export const FENGSHUI_PAIRS_EN: Readonly<Record<string, CanonEntryEn>> = entries;
+export const FENGSHUI_PAIRS_EN: Readonly<Record<string, RawCanonEntryEn>> = entries;

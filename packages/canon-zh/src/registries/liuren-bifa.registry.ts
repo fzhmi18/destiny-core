@@ -1,4 +1,4 @@
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 
 /** Public-domain original titles, Daquan vol.11, Bifa main text. Number 52
  * is restored from the exposition; the online contents repeat number 53.
@@ -105,7 +105,7 @@ const TITLES = [
   '常问不应逢吉象',
   '已灾凶逃返无疑',
 ] as const;
-export const LIUREN_BIFA_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries(
+export const LIUREN_BIFA_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries(
   TITLES.map((title, i) => {
     const clauseKey = `liuren:bifa.${String(i + 1).padStart(3, '0')}` as const;
     return [
@@ -113,7 +113,6 @@ export const LIUREN_BIFA_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fro
       {
         clauseKey,
         canonTitle: `六壬大全·毕法赋·第${i + 1}法`,
-        publicDomainVerified: true,
         interpretationStatus: 'structural_only',
         classicalExcerpt: title,
         modernSummaryZh: `${title}。结构命中仅表示相应格局，须结合问题、类神、年命与空墓救应；不据此断言现实结果。`,

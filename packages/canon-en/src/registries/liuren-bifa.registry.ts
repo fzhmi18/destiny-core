@@ -1,4 +1,4 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 
 /** Original English labels for public-domain Bifa headings, not a modern translation edition. */
 const TITLES = [
@@ -103,7 +103,7 @@ const TITLES = [
   'Repeated questions need context despite auspices',
   'Past danger and flight need context',
 ] as const;
-export const LIUREN_BIFA_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries(
+export const LIUREN_BIFA_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries(
   TITLES.map((termEn, i) => {
     const clauseKey = `liuren:bifa.${String(i + 1).padStart(3, '0')}` as const;
     return [
@@ -111,7 +111,6 @@ export const LIUREN_BIFA_EN: Readonly<Record<string, CanonEntryEn>> = Object.fro
       {
         clauseKey,
         sourceWorkEn: `Liuren Daquan, Bifa Fu, clause ${i + 1}`,
-        publicDomainVerified: true,
         interpretationStatus: 'structural_only',
         termEn,
         summaryEn: `${termEn}. A structural match requires contextual interpretation; it does not establish a real-world outcome.`,

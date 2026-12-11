@@ -1,5 +1,5 @@
-import type { CanonEntryZh } from '../index.js';
-const entries: Record<string, CanonEntryZh> = {};
+import type { RawCanonEntryZh } from '../index.js';
+const entries: Record<string, RawCanonEntryZh> = {};
 function add(
   key: `${string}:${string}`,
   source: string,
@@ -9,7 +9,6 @@ function add(
   entries[key] = {
     clauseKey: key,
     canonTitle: source,
-    publicDomainVerified: true,
     modernSummaryZh: summary,
     interpretationStatus: status,
   };
@@ -86,4 +85,4 @@ for (const activity of ['marriage', 'opening', 'earthwork', 'moving', 'contract'
     SOURCES.almanac as string,
     '宜忌各自保留；参与者喜忌交集、剔除原因与逐项加减分不隐去。',
   );
-export const PHASE3_ZH: Readonly<Record<string, CanonEntryZh>> = entries;
+export const PHASE3_ZH: Readonly<Record<string, RawCanonEntryZh>> = entries;

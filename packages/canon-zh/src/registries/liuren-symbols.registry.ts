@@ -1,4 +1,4 @@
-import type { CanonEntryZh } from '../index.js';
+import type { RawCanonEntryZh } from '../index.js';
 import { LIUREN_GENERAL_IMAGES_ZH } from './liuren-matrix.registry.js';
 import { LIUREN_PATTERN_NOTES_ZH } from './liuren-pattern-notes.registry.js';
 
@@ -84,19 +84,18 @@ function entry(
   key: `liuren:${string}`,
   title: string,
   summary: string,
-): readonly [string, CanonEntryZh] {
+): readonly [string, RawCanonEntryZh] {
   return [
     key,
     {
       clauseKey: key,
       canonTitle: '六壬大全·起例与课经',
-      publicDomainVerified: true,
       interpretationStatus: 'structural_only',
       modernSummaryZh: `${title}：${summary}`,
     },
   ];
 }
-export const LIUREN_SYMBOLS_ZH: Readonly<Record<string, CanonEntryZh>> = Object.fromEntries([
+export const LIUREN_SYMBOLS_ZH: Readonly<Record<string, RawCanonEntryZh>> = Object.fromEntries([
   ...GENERALS.flatMap(([g, name, meaning]) =>
     BRANCHES.map(([b, label, image], index) =>
       entry(

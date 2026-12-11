@@ -1,5 +1,5 @@
 import { MANSIONS_28 } from 'destiny-core/primitives';
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 const stars = [
   'sun',
   'moon',
@@ -66,18 +66,17 @@ function entry(
   key: `${string}:${string}`,
   term: string,
   summary: string,
-  status: CanonEntryEn['interpretationStatus'] = 'structural_only',
-): CanonEntryEn {
+  status: RawCanonEntryEn['interpretationStatus'] = 'structural_only',
+): RawCanonEntryEn {
   return {
     clauseKey: key,
     sourceWorkEn: 'Guolao Xingzong: Eleven Luminaries and Star Rules',
-    publicDomainVerified: true,
     termEn: term,
     summaryEn: summary,
     interpretationStatus: status,
   };
 }
-export const QIZHENG_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries([
+export const QIZHENG_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries([
   ...stars.flatMap((s) =>
     palaces.map((p) => {
       const key = `qizheng:placement.${s}.${p}` as const;

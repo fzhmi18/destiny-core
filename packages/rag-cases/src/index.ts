@@ -6,11 +6,16 @@ export * from './liuren.js';
 export * from './qizheng.js';
 export * from './taiyi.js';
 
+import type { CaseLicenseBasis } from './record.js';
+
 export interface RagCanonicalCase {
   readonly caseId: string;
   readonly systemId: SystemId;
   readonly canonSourceId: string;
-  readonly publicDomainVerified: true;
+  readonly sourceBook: string;
+  readonly eraOrAuthor: string;
+  readonly editionNote: string;
+  readonly licenseBasis: CaseLicenseBasis;
   readonly signature: RagFeatureSignature;
   readonly verdictClauseKeys: readonly ClauseKey[];
 }

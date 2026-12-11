@@ -1,4 +1,4 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 import { LIUREN_GENERAL_IMAGES_EN } from './liuren-matrix.registry.js';
 import { LIUREN_PATTERN_NOTES_EN } from './liuren-pattern-notes.registry.js';
 
@@ -84,20 +84,19 @@ function entry(
   clauseKey: `liuren:${string}`,
   termEn: string,
   summaryEn: string,
-): readonly [string, CanonEntryEn] {
+): readonly [string, RawCanonEntryEn] {
   return [
     clauseKey,
     {
       clauseKey,
       sourceWorkEn: 'Liuren Daquan, foundation and pattern chapters',
-      publicDomainVerified: true,
       interpretationStatus: 'structural_only',
       termEn,
       summaryEn,
     },
   ];
 }
-export const LIUREN_SYMBOLS_EN: Readonly<Record<string, CanonEntryEn>> = Object.fromEntries([
+export const LIUREN_SYMBOLS_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries([
   ...GENERALS.flatMap(([g, name, meaning]) =>
     BRANCHES.map(([b, image], index) =>
       entry(

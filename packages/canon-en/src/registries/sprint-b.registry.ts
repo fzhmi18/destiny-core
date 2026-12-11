@@ -1,9 +1,8 @@
-import type { CanonEntryEn } from '../index.js';
+import type { RawCanonEntryEn } from '../index.js';
 /** Classical facts and independently authored conversion-policy notes. */
-export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
+export const SPRINT_B_EN: Readonly<Record<string, RawCanonEntryEn>> = {
   'qimen:calendar.zhirun': {
     clauseKey: 'qimen:calendar.zhirun',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Qimen Tongzong v1, intercalation',
     termEn: 'calendar.zhirun',
@@ -12,7 +11,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qimen:plate.feipan': {
     clauseKey: 'qimen:plate.feipan',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Qimen Baojian Tao witness; explicit project flying convention',
     termEn: 'plate.feipan',
@@ -21,7 +19,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:baseline.mansions': {
     clauseKey: 'qizheng:baseline.mansions',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Huangchao Tongzhi v19, Qianlong 9 mansion degrees',
     termEn: 'baseline.mansions',
@@ -30,7 +27,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:baseline.ziqi': {
     clauseKey: 'qizheng:baseline.ziqi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Qing Shi Gao v48/v50; Shixian astronomical units',
     termEn: 'baseline.ziqi',
@@ -39,7 +35,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:limits.project': {
     clauseKey: 'qizheng:limits.project',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Xingxue Dacheng limit verse; user-authorized project convention',
     termEn: 'limits.project',
@@ -48,7 +43,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'taiyi:epoch.day': {
     clauseKey: 'taiyi:epoch.day',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Taiyi Jinjing v1; Gujin Lvli Kao v65',
     termEn: 'epoch.day',
@@ -57,7 +51,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'taiyi:strategy.classical_advantage': {
     clauseKey: 'taiyi:strategy.classical_advantage',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Taiyi Jinjing v3/v6',
     termEn: 'strategy.classical_advantage',
@@ -66,7 +59,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'taiyi:huayao.year_stem': {
     clauseKey: 'taiyi:huayao.year_stem',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Arts collection v698, year-stem transformation table',
     termEn: 'huayao.year_stem',
@@ -75,7 +67,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.sun.shengdian': {
     clauseKey: 'qizheng:dignity.sun.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'sun shengdian',
@@ -84,7 +75,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.sun.rumiao': {
     clauseKey: 'qizheng:dignity.sun.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'sun rumiao',
@@ -93,7 +83,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.sun.wang': {
     clauseKey: 'qizheng:dignity.sun.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'sun wang',
@@ -102,7 +91,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.sun.xi': {
     clauseKey: 'qizheng:dignity.sun.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'sun xi',
@@ -111,7 +99,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.sun.le': {
     clauseKey: 'qizheng:dignity.sun.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'sun le',
@@ -120,7 +107,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.sun.xian': {
     clauseKey: 'qizheng:dignity.sun.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'sun xian',
@@ -129,7 +115,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.moon.shengdian': {
     clauseKey: 'qizheng:dignity.moon.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'moon shengdian',
@@ -138,7 +123,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.moon.rumiao': {
     clauseKey: 'qizheng:dignity.moon.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'moon rumiao',
@@ -147,7 +131,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.moon.wang': {
     clauseKey: 'qizheng:dignity.moon.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'moon wang',
@@ -156,7 +139,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.moon.xi': {
     clauseKey: 'qizheng:dignity.moon.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'moon xi',
@@ -165,7 +147,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.moon.le': {
     clauseKey: 'qizheng:dignity.moon.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'moon le',
@@ -174,7 +155,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.moon.xian': {
     clauseKey: 'qizheng:dignity.moon.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'moon xian',
@@ -183,7 +163,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.jupiter.shengdian': {
     clauseKey: 'qizheng:dignity.jupiter.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'jupiter shengdian',
@@ -192,7 +171,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.jupiter.rumiao': {
     clauseKey: 'qizheng:dignity.jupiter.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'jupiter rumiao',
@@ -201,7 +179,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.jupiter.wang': {
     clauseKey: 'qizheng:dignity.jupiter.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'jupiter wang',
@@ -210,7 +187,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.jupiter.xi': {
     clauseKey: 'qizheng:dignity.jupiter.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'jupiter xi',
@@ -219,7 +195,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.jupiter.le': {
     clauseKey: 'qizheng:dignity.jupiter.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'jupiter le',
@@ -228,7 +203,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.jupiter.xian': {
     clauseKey: 'qizheng:dignity.jupiter.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'jupiter xian',
@@ -237,7 +211,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mars.shengdian': {
     clauseKey: 'qizheng:dignity.mars.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mars shengdian',
@@ -246,7 +219,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mars.rumiao': {
     clauseKey: 'qizheng:dignity.mars.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mars rumiao',
@@ -255,7 +227,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mars.wang': {
     clauseKey: 'qizheng:dignity.mars.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mars wang',
@@ -264,7 +235,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mars.xi': {
     clauseKey: 'qizheng:dignity.mars.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mars xi',
@@ -273,7 +243,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mars.le': {
     clauseKey: 'qizheng:dignity.mars.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mars le',
@@ -282,7 +251,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mars.xian': {
     clauseKey: 'qizheng:dignity.mars.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mars xian',
@@ -291,7 +259,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.saturn.shengdian': {
     clauseKey: 'qizheng:dignity.saturn.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'saturn shengdian',
@@ -300,7 +267,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.saturn.rumiao': {
     clauseKey: 'qizheng:dignity.saturn.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'saturn rumiao',
@@ -309,7 +275,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.saturn.wang': {
     clauseKey: 'qizheng:dignity.saturn.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'saturn wang',
@@ -318,7 +283,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.saturn.xi': {
     clauseKey: 'qizheng:dignity.saturn.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'saturn xi',
@@ -327,7 +291,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.saturn.le': {
     clauseKey: 'qizheng:dignity.saturn.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'saturn le',
@@ -336,7 +299,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.saturn.xian': {
     clauseKey: 'qizheng:dignity.saturn.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'saturn xian',
@@ -345,7 +307,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.venus.shengdian': {
     clauseKey: 'qizheng:dignity.venus.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'venus shengdian',
@@ -354,7 +315,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.venus.rumiao': {
     clauseKey: 'qizheng:dignity.venus.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'venus rumiao',
@@ -363,7 +323,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.venus.wang': {
     clauseKey: 'qizheng:dignity.venus.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'venus wang',
@@ -372,7 +331,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.venus.xi': {
     clauseKey: 'qizheng:dignity.venus.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'venus xi',
@@ -381,7 +339,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.venus.le': {
     clauseKey: 'qizheng:dignity.venus.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'venus le',
@@ -390,7 +347,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.venus.xian': {
     clauseKey: 'qizheng:dignity.venus.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'venus xian',
@@ -399,7 +355,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mercury.shengdian': {
     clauseKey: 'qizheng:dignity.mercury.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mercury shengdian',
@@ -408,7 +363,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mercury.rumiao': {
     clauseKey: 'qizheng:dignity.mercury.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mercury rumiao',
@@ -417,7 +371,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mercury.wang': {
     clauseKey: 'qizheng:dignity.mercury.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mercury wang',
@@ -426,7 +379,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mercury.xi': {
     clauseKey: 'qizheng:dignity.mercury.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mercury xi',
@@ -435,7 +387,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mercury.le': {
     clauseKey: 'qizheng:dignity.mercury.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mercury le',
@@ -444,7 +395,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.mercury.xian': {
     clauseKey: 'qizheng:dignity.mercury.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'mercury xian',
@@ -453,7 +403,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.rahu.shengdian': {
     clauseKey: 'qizheng:dignity.rahu.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'rahu shengdian',
@@ -462,7 +411,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.rahu.rumiao': {
     clauseKey: 'qizheng:dignity.rahu.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'rahu rumiao',
@@ -471,7 +419,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.rahu.wang': {
     clauseKey: 'qizheng:dignity.rahu.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'rahu wang',
@@ -480,7 +427,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.rahu.xi': {
     clauseKey: 'qizheng:dignity.rahu.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'rahu xi',
@@ -489,7 +435,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.rahu.le': {
     clauseKey: 'qizheng:dignity.rahu.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'rahu le',
@@ -498,7 +443,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.rahu.xian': {
     clauseKey: 'qizheng:dignity.rahu.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'rahu xian',
@@ -507,7 +451,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ketu.shengdian': {
     clauseKey: 'qizheng:dignity.ketu.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ketu shengdian',
@@ -516,7 +459,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ketu.rumiao': {
     clauseKey: 'qizheng:dignity.ketu.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ketu rumiao',
@@ -525,7 +467,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ketu.wang': {
     clauseKey: 'qizheng:dignity.ketu.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ketu wang',
@@ -534,7 +475,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ketu.xi': {
     clauseKey: 'qizheng:dignity.ketu.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ketu xi',
@@ -543,7 +483,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ketu.le': {
     clauseKey: 'qizheng:dignity.ketu.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ketu le',
@@ -552,7 +491,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ketu.xian': {
     clauseKey: 'qizheng:dignity.ketu.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ketu xian',
@@ -561,7 +499,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.yuebei.shengdian': {
     clauseKey: 'qizheng:dignity.yuebei.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'yuebei shengdian',
@@ -570,7 +507,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.yuebei.rumiao': {
     clauseKey: 'qizheng:dignity.yuebei.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'yuebei rumiao',
@@ -579,7 +515,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.yuebei.wang': {
     clauseKey: 'qizheng:dignity.yuebei.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'yuebei wang',
@@ -588,7 +523,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.yuebei.xi': {
     clauseKey: 'qizheng:dignity.yuebei.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'yuebei xi',
@@ -597,7 +531,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.yuebei.le': {
     clauseKey: 'qizheng:dignity.yuebei.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'yuebei le',
@@ -606,7 +539,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.yuebei.xian': {
     clauseKey: 'qizheng:dignity.yuebei.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'yuebei xian',
@@ -615,7 +547,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ziqi.shengdian': {
     clauseKey: 'qizheng:dignity.ziqi.shengdian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ziqi shengdian',
@@ -624,7 +555,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ziqi.rumiao': {
     clauseKey: 'qizheng:dignity.ziqi.rumiao',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ziqi rumiao',
@@ -633,7 +563,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ziqi.wang': {
     clauseKey: 'qizheng:dignity.ziqi.wang',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ziqi wang',
@@ -642,7 +571,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ziqi.xi': {
     clauseKey: 'qizheng:dignity.ziqi.xi',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ziqi xi',
@@ -651,7 +579,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ziqi.le': {
     clauseKey: 'qizheng:dignity.ziqi.le',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ziqi le',
@@ -660,7 +587,6 @@ export const SPRINT_B_EN: Readonly<Record<string, CanonEntryEn>> = {
   },
   'qizheng:dignity.ziqi.xian': {
     clauseKey: 'qizheng:dignity.ziqi.xian',
-    publicDomainVerified: true,
     interpretationStatus: 'structural_only',
     sourceWorkEn: 'Guolao Xingzong v5 mansion ascent; v15 palace-state verses',
     termEn: 'ziqi xian',
