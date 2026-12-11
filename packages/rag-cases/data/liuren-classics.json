@@ -1,0 +1,2695 @@
+[
+  {
+    "caseId": "zhinan-001",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、戊寅三月己巳日乙丑时天气亢旱，莱阳台中迟父师因思宗祈雨，占何日有雨，遥克、玄胎，戌亥空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 831,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 5,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [2, 11, 8],
+      "lessonUppers": [4, 1, 2, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-002",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、庚寅正月甲戌日辛未时途中一人因天气亢旱问何日有雨，口报未时，比用、连茹，申酉空，酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 839,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 10,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [4, 5, 6],
+      "lessonUppers": [3, 4, 11, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-003",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、甲申十二月甲申日癸酉时，予往淮阴时，凤阳施指挥使相召守岁，见天气昏沉，占元旦有雪否，午未空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 846,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 20,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [8, 11, 2],
+      "lessonUppers": [5, 8, 11, 2]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-004",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、丁丑十二月丁酉日癸卯时，江西前刑部兵长垣讳应遴曾先生，因雪后天气昏沉，自将会数断云：明日必雪，予以六壬断，别责，辰巳空、寅卯落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 854,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 33,
+      "heavenOffset": 10
+    },
+    "expected": {
+      "transmissions": [1, 5, 5],
+      "lessonUppers": [5, 3, 7, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-005",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验五、庚寅五月甲寅日丁卯时，因天气亢旱，闻鸠鸣，占一课，看有雨否，绝嗣、八专，子丑空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 865,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 50,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [0, 5, 10],
+      "lessonUppers": [7, 0, 7, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-006",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、甲申五月己丑日庚午时，偶见有大晕围绕，众皆曰此祥瑞之气，应于福济，予袖传一课，元首、迎阳，午未空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 874,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 25,
+      "heavenOffset": 2
+    },
+    "expected": {
+      "transmissions": [3, 5, 7],
+      "lessonUppers": [9, 11, 3, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-007",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、庚寅五月乙酉日戊寅时，庠友刘二兄占风水吉凶，乱首、涉害、不备，午未空、亥子落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 910,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 21,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [7, 0, 5],
+      "lessonUppers": [9, 2, 2, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-008",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、己丑五月癸酉日辛酉时，相知友人李庚自占：续弦婚姻成否，蒿矢、退茹，戌亥空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 941,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 9,
+      "heavenOffset": 11
+    },
+    "expected": {
+      "transmissions": [7, 6, 5],
+      "lessonUppers": [0, 11, 8, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-009",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、丁丑十月癸丑日辛酉时，大司理讳化淳曹公奉上传令灵台牌子太监陈国用占东宫田妃六甲。元首、反吟，寅卯空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 991,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 49,
+      "heavenOffset": 6
+    },
+    "expected": {
+      "transmissions": [7, 1, 7],
+      "lessonUppers": [7, 1, 7, 1]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-010",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、庚辰三月辛卯日丙戌时，予寓埂子街，邻人江右傅姓者求占六甲，伏吟、龙虎，午未空，午未落空勾     勾青",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1001,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 27,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [3, 0, 3],
+      "lessonUppers": [10, 10, 3, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-011",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、丁丑年四月乙酉日乙酉时，嘉兴冯尔忠占六甲，重审、斩关、伏吟，午未空、午未落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1011,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 21,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [4, 9, 3],
+      "lessonUppers": [4, 4, 9, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-012",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、己丑二月辛丑日己亥时，偶有一回子烦庠友孙石渠占生育，将所占课与予断看吉凶，天狱、重审、退茹，辰巳空、卯辰落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1018,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 37,
+      "heavenOffset": 11
+    },
+    "expected": {
+      "transmissions": [0, 11, 10],
+      "lessonUppers": [9, 8, 0, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-013",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验五、甲子四月癸卯日戊午时，予同公明长兄访徽州戴羲宇占课，蒿矢、不备，辰巳空，午未落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1026,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 39,
+      "heavenOffset": 2
+    },
+    "expected": {
+      "transmissions": [7, 9, 11],
+      "lessonUppers": [3, 5, 5, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-014",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、辛巳九月丁亥辛丑时，庠友张奉初为乃弟观初占病，予袖传一课答之，重审、铸印。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1045,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 23,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [5, 10, 3],
+      "lessonUppers": [0, 5, 4, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-015",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、己卯六月己酉日戊辰时，维扬埂子街六如斋扇店浙江张澹宁相会占病，蒿矢、三交。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1053,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 45,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [3, 6, 9],
+      "lessonUppers": [10, 1, 0, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-016",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、乙酉正月己亥己巳时，总漕漂官、召贤参将卢承山盟兄占病吉凶，重审、交车。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1061,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 35,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [6, 1, 8],
+      "lessonUppers": [2, 9, 6, 1]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-017",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、辛卯二月丁未癸卯时，偶有楠姓者，为董晋侯占病，八专。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1069,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 43,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [9, 4, 11],
+      "lessonUppers": [2, 9, 2, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-018",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验五、乙丑十月辛亥甲午时，予往金陵成贤街会六壬王养吾索占之课，元首、玄胎。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1077,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 47,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [5, 2, 11],
+      "lessonUppers": [7, 4, 8, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-019",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、辛未正月戊申己未时，同乡彭城卫幕刘一纯占病，元首、润下。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1085,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 44,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [4, 8, 0],
+      "lessonUppers": [9, 1, 0, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-020",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验七、己丑八月庚戌日壬午时，陈惟一占扬州道台陈公祖病，伏吟、玄胎。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1097,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 46,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [8, 2, 5],
+      "lessonUppers": [8, 8, 10, 10]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-021",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验八、己丑八月乙未日辛巳时徽友程孝延为同乡郑姓占病，蒿矢、连茹。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1105,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [9, 10, 11],
+      "lessonUppers": [5, 6, 8, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-022",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、庚寅五月庚申日丁丑时，徐盟鹿占得此课问远行，携有妻子同往，看吉凶，八专、绝嗣。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1141,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 56,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [10, 5, 0],
+      "lessonUppers": [3, 10, 3, 10]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-023",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、乙酉七月庚子日甲申时，扬州兵盐道讳汉式刘公祖占，不言某事，涉害、顾祖。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1200,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 36,
+      "heavenOffset": 10
+    },
+    "expected": {
+      "transmissions": [6, 4, 2],
+      "lessonUppers": [6, 4, 10, 8]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-024",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、戊辰十一月壬戌乙巳时，余在上京，江都倪子玄占女何日到京，路途平安否，元首、玄胎。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1210,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 58,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [5, 2, 11],
+      "lessonUppers": [8, 5, 7, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-025",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、庚寅七月丁丑午将巳时，江西吉水少司马李梅公先生住扬时占行人，重审、连茹。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1218,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 13,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [8, 9, 10],
+      "lessonUppers": [8, 9, 2, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-026",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、辛卯九月辛巳日辛卯时，庄公远在江宁，占看东翁程翔云先生何日到省，蒿矢。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1226,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 17,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [6, 7, 8],
+      "lessonUppers": [11, 0, 6, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-027",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、庚寅七月甲申日丙寅时，宜陵景兄占府院试可入泮否，交车、重审、玄胎，午未空，酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1265,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 20,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [8, 11, 2],
+      "lessonUppers": [5, 8, 11, 2]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-028",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、壬子五月丙戌日己丑时，予住淮安都府前，有江阴六壬袁友，为宿迁陆庠友讳夺翼者占考试，不备、知一、度厄，午未空，丑寅落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1272,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 22,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [0, 7, 2],
+      "lessonUppers": [0, 7, 5, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-029",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、戊子八月丙辰日，余住金陵时右方伯东省孙兴功老师写本日辰时，又写酉时，占两人乡试。 虎 常 ",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1292,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 52,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [5, 8, 2],
+      "lessonUppers": [5, 5, 4, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-030",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、丁卯八月乙巳日甲申时，浙江金华何伴鹤来扬相访，予老母求占：汝兄弟乡场中否？蒿矢、从革，寅卯空、戌亥落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1306,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 41,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [9, 5, 1],
+      "lessonUppers": [0, 8, 1, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-031",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、丁丑正月己巳日己巳时子将，滕县讳盛美张公祖有八门生会试，请六壬诸友所断之课持出与余占，无禄，戌亥空、午未落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1314,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 5,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [9, 4, 11],
+      "lessonUppers": [2, 9, 0, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-033",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、癸未二月乙丑日己卯时，何九叙为泰州孝廉宫子玄占会试，从革、周遍，戌亥空，午未落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1330,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 1,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [5, 1, 9],
+      "lessonUppers": [0, 8, 9, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-034",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验七、丁丑二月癸未日戊午时，同乡孝廉孙大宜先生口报午时，占会试中否，予袖传一课，涉害、从革，申酉空、子丑落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1336,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 19,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [9, 1, 5],
+      "lessonUppers": [5, 9, 11, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-035",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验八、丁丑二月乙未日丙戌时，安庆保举明经，阮实夫代刘若宜先生占会试，蒿矢、连茹，辰巳空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1343,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [9, 10, 11],
+      "lessonUppers": [5, 6, 8, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-036",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验九、丁丑二月乙未日辛巳时，太仓吴孝廉讳克孝者，偶至安庆阮实夫寓中，相晤间占会试，稼穑、反吟、斩关，辰巳空、戌亥落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1351,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 6
+    },
+    "expected": {
+      "transmissions": [10, 4, 10],
+      "lessonUppers": [10, 4, 1, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-037",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、戊辰八月甲戌日丁亥时，占长兄公明进京会试，炎上、重审、斩关，申酉空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1363,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 10,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [10, 6, 2],
+      "lessonUppers": [10, 6, 6, 2]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-038",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、辛未三月甲申日辛未时，莱阳运芝莱、吉安王旋官两父师代占升迁，重审、玄胎，午未空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1385,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 20,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [8, 11, 2],
+      "lessonUppers": [5, 8, 11, 2]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-039",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、丁丑七月戊辰日丁巳时，淮阴蔡熙阳任汉中府时，占楚省杨大司马何日罢官，连茹、别责，戌亥空、亥子落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1393,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 4,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [2, 6, 6],
+      "lessonUppers": [6, 7, 5, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-040",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、戊辰十二月庚寅日庚辰时，徽州汪仙民、邵无奇在京，占少宗伯马康庄能入相否，涉害、顾祖，午未空、寅卯落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1403,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 26,
+      "heavenOffset": 10
+    },
+    "expected": {
+      "transmissions": [6, 4, 2],
+      "lessonUppers": [6, 4, 0, 10]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-041",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、丁丑十一月甲子日己巳时，云间杨方壶太史自燕京抵扬索占，三交、元首、高盖，戌亥空、未申落空。       ",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1412,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 0,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [6, 3, 0],
+      "lessonUppers": [11, 8, 9, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-042",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验五、庚午十二月丁未日庚戌时迟王两父师偕予入觐，行到东门索占，八专、斩关，寅卯空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1421,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 43,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [11, 10, 10],
+      "lessonUppers": [10, 1, 10, 1]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-043",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、丁丑四月丙申日丁酉时，安庆阮实夫在燕京索占，不言所事，伏吟、玄胎，辰巳空、辰巳落空。六朱",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1430,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 32,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [5, 8, 2],
+      "lessonUppers": [5, 5, 8, 8]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-044",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验七、丙子二月辛巳日辛卯时，湖州陆金吾占总镇陈东明奉命出师江东，元首、炎上，申酉空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1438,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 17,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [6, 2, 10],
+      "lessonUppers": [6, 2, 1, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-045",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验八、丁丑八月己未日戊辰时，经筵讲官阮胤平曰：先日吴门申相公以八年讲官拜相，吾今亦八年，枚卜如何，八专，子丑空、丑寅落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1448,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 55,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [7, 8, 8],
+      "lessonUppers": [8, 9, 8, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-046",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验九、辛未四月己未日戊辰时，东省兵长垣仇庸足先生占，八专、曲直，子丑空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1478,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 55,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [11, 3, 7],
+      "lessonUppers": [11, 3, 11, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-047",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十、癸酉七月甲寅日壬申时，浙嘉善讳龙正陈先生在京会试时，占同乡少宗伯讳士升钱太史可能入相否，元首，子丑空、戌亥落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1486,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 50,
+      "heavenOffset": 10
+    },
+    "expected": {
+      "transmissions": [10, 8, 6],
+      "lessonUppers": [0, 10, 0, 10]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-048",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十一、癸酉二月甲子日己巳时，丹阳贺中怜先生居大寅台时请占，反吟、玄胎、见机，戌亥空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1495,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 0,
+      "heavenOffset": 6
+    },
+    "expected": {
+      "transmissions": [2, 8, 2],
+      "lessonUppers": [8, 2, 6, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-049",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十二、戊子四月丙子日壬辰时，予住金陵时，东省孙兴功老师占左方伯赵福星公祖何日升迁，知一、反吟，申酉空、寅卯落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1509,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 12,
+      "heavenOffset": 6
+    },
+    "expected": {
+      "transmissions": [6, 0, 6],
+      "lessonUppers": [11, 5, 6, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-050",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十三、丁丑七月甲戌日己巳时，浣中阮胤平太史占经筵讲官曲沃李括苍太史枚卜如何，重审、升阶，申酉空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1522,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 10,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [4, 5, 6],
+      "lessonUppers": [3, 4, 11, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-051",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十四、丁丑八月丙申日癸巳时，浣中阮胤平太史占楚省袁副鲸及同乡大司空郑玄岳两先生枚卜如何，伏吟、玄胎，辰巳空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1531,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 32,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [5, 8, 2],
+      "lessonUppers": [5, 5, 8, 8]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-052",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十五、甲申十月辛亥日丁亥时，予在无为州时，长兄公明占藩镇黄虎山功名，知一、曲直，子丑空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1541,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 47,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [7, 11, 3],
+      "lessonUppers": [2, 6, 3, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-053",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十六、辛未四月丁酉日癸卯时，同乡彭城卫经历刘一纯占梁大司马推冢宰可允否，重审、斩关，辰巳空、亥子落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1553,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 33,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [11, 6, 1],
+      "lessonUppers": [2, 9, 4, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-054",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十七、戊寅三月丙寅日辛卯时，东省沂州讳昌时王大行来燕京寓中索占，知一、涉害、周遍，戌亥空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1565,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 2,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [0, 7, 2],
+      "lessonUppers": [0, 7, 9, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-055",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十八、壬午九月丁亥日丁未时，予住埂子街，一僧人偕十余人相顾，丙午命人索占，元首、玄胎，午未空、卯辰落空。     ",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1574,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 23,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [5, 2, 11],
+      "lessonUppers": [4, 1, 8, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-056",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十九、壬午十二月甲午日辛未时，江西南大司马熊潭石先生因河北声息紧迫，急聘予上金陵，随占一课，知一、铸印，辰巳空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1583,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 30,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [0, 5, 10],
+      "lessonUppers": [7, 0, 11, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-057",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十、戊寅二月辛丑日癸巳时，东省刘太史讳正宗者相召，座间索占，余袖传答之，重审、周遍，辰巳空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1592,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 37,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [3, 8, 1],
+      "lessonUppers": [3, 8, 6, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-058",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十一、癸酉八月壬戌日戊申时，丹阳贺中令先生任大寅台时，占升迁吉凶，元首、玄胎，子丑空、酉戌落空。     ",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1602,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 58,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [5, 2, 11],
+      "lessonUppers": [8, 5, 7, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-059",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十二、戊子六月乙未日癸未时，山右司化南在淮阴占得此课；己丑正月写出，求断何官所占，重审、曲直，辰巳空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1610,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [11, 3, 7],
+      "lessonUppers": [8, 0, 11, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-060",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十三、丁卯正月丁巳日癸卯时，京营参将涂松亭先生为彭南溟占升迁，蒿矢、玄胎，子丑空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1618,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 53,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [11, 8, 5],
+      "lessonUppers": [4, 1, 2, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-061",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十四、庚辰正月丁丑日癸卯时，同乡潘云从占安庆抚台郑潜奄公祖升迁，元首、从革，申酉空、辰巳落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1626,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 13,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [5, 1, 9],
+      "lessonUppers": [3, 11, 9, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-062",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十五、庚寅二月癸卯日壬子时，偶会徽友程孝延程翔云，因引部孙杨二公京师议论未定，占看来否，重审、乱首、回环，辰巳空、寅卯落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1640,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 39,
+      "heavenOffset": 10
+    },
+    "expected": {
+      "transmissions": [1, 11, 9],
+      "lessonUppers": [11, 9, 1, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "mengzhongji_direct",
+    "schoolNote": "The printed transmission is reproducible with the direct seasonal-position policy; the heading does not explicitly designate this school."
+  },
+  {
+    "caseId": "zhinan-063",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十六、辛未四月己未日戊辰时，东省吏科宋太斗先生，在仇兵科宅中占功名，八专、绝嗣、铸印，子丑空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1649,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 55,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [5, 10, 3],
+      "lessonUppers": [0, 5, 0, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-064",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十七、辛巳十月己未日癸酉时，东省莘县孙兴功父师仕扬刻文时占功名，八专、铸印、绝嗣，子丑空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1658,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 55,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [5, 10, 3],
+      "lessonUppers": [0, 5, 0, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-065",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十八、戊子七月丙寅日己亥时，扬州兵盐道胡公祖相召未去，随令乔中军来占，指一晚字算十二笔，用亥时，涉害、周遍，戌亥空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1673,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 2,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [0, 7, 2],
+      "lessonUppers": [0, 7, 9, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-066",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十九、戊寅二月丙午日戊戌时，淮阴蔡熙阳任汉中府时占推吴淞总戎可得否，涉害、斩关，寅卯空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1682,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 42,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [4, 9, 2],
+      "lessonUppers": [10, 3, 11, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-067",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十、丁丑六月己未日甲戌时，浣中阮胤平太史占推皖抚成否，日后结局如何，曲直、八专，子丑空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1690,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 55,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [3, 11, 7],
+      "lessonUppers": [3, 11, 3, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-068",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十一、辛卯三月癸酉日乙卯时，扬州府粮厅周公祖相召占课，涉害、斩关，戌亥空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1700,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 9,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [3, 10, 5],
+      "lessonUppers": [8, 3, 4, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "mengzhongji_direct",
+    "schoolNote": "The printed transmission is reproducible with the direct seasonal-position policy; the heading does not explicitly designate this school."
+  },
+  {
+    "caseId": "zhinan-069",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十二、癸未正月己亥日辛未时，予在金陵卞圣瑞书房，偶有两客进坐索占，涉害、曲直、回环，辰巳空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1711,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 35,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [7, 11, 3],
+      "lessonUppers": [11, 3, 3, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-070",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十三、壬午十月辛未日甲午时，桐城大中丞方潜夫先生奉诏进京，住杨柳巷罗宅索占，无路、无禄，戌亥空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1720,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 7,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [9, 4, 11],
+      "lessonUppers": [5, 0, 2, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-071",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十四、庚午十一月己丑日辛未时寅将，予谒山阳父师富平朱酉昆，占入觐考选何官，重审、斫轮，午未空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1729,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 25,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [3, 10, 5],
+      "lessonUppers": [2, 9, 8, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-072",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十五、壬午十月己亥日辛未时，徽友程孝延与沂州明经、任秦中州首王米山先生到埂子街访顾，涉害、回环、曲直，辰巳空、子丑落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1738,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 35,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [7, 3, 11],
+      "lessonUppers": [3, 11, 7, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-073",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十六、甲申二月乙丑日亥将申时，如皋铨部季大生先生，持丹阳孙友所占进京课与余看，重审、稼穑、不备，戌亥空、丑寅落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1746,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 1,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [7, 10, 1],
+      "lessonUppers": [7, 10, 4, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-074",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三十七、癸酉六月戊寅日巳未时，余往昌平会陈东明总镇府时，寇道台闻东明言及六壬故索占，伏吟、玄胎，申酉空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1758,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 14,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [5, 8, 2],
+      "lessonUppers": [5, 5, 2, 2]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-075",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、辛未四月丙辰甲午时，莱阳运芝莱父师在京考选相会时偶占。重审、玄胎。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1852,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 52,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [8, 11, 2],
+      "lessonUppers": [8, 11, 7, 10]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-076",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、丙子三月乙未日己卯时，御马监太监冯允升被逮，刑部已定重辟，求占。重审。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1860,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [6, 1, 8],
+      "lessonUppers": [11, 6, 2, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-077",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、丙子三月己酉丁卯时，粤东少伯陈秋桃太史，为宗藩建言被逮刑部，占出狱。蓦越、重审。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1869,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 45,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [11, 6, 1],
+      "lessonUppers": [2, 9, 4, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-078",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、壬午七月甲午日庚午时偶有一客至埂子街寓中，坐定时余为袖传课。退茹。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1879,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 30,
+      "heavenOffset": 11
+    },
+    "expected": {
+      "transmissions": [0, 11, 10],
+      "lessonUppers": [1, 0, 5, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-079",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验五、癸酉四月癸亥丙辰时，宜兴周首辅因陈科长弹论，命医者周诚生来占，重审。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1887,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 59,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [6, 11, 4],
+      "lessonUppers": [6, 11, 4, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-080",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、丙子二月乙未日己卯时，东省登州戚都司讳司宗者因失机已定重辟八载，占吉凶若何。重审。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1896,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [6, 1, 8],
+      "lessonUppers": [11, 6, 2, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-081",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十五、辛未四月戊午辛酉时，山东吏垣宋太斗先生相召占课，云非己占、代占，玄胎、伏吟。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1904,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 54,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [5, 8, 2],
+      "lessonUppers": [5, 5, 6, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-082",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十六、丙子二月乙酉日辛巳时，淮阳巡抚讳振缨浙湖吴公祖，因贼焚凤灵被逮，刑部已定重辟索占，涉害、天狱，午未空、亥子落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1913,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 21,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [7, 0, 5],
+      "lessonUppers": [9, 2, 2, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-083",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十七、癸未七月丁未丁未时，丹阳葺村盛顺因逮进京，舟泊邦关请占，八专、斩关。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1926,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 43,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [11, 4, 4],
+      "lessonUppers": [4, 1, 4, 1]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-084",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十八、丁丑五月甲子日巳时申将，浙上虞顾友与徽友吴子达为人代占吉凶，重审、玄胎，戌亥空、丑寅落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1936,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 0,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [8, 11, 2],
+      "lessonUppers": [5, 8, 3, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-085",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十九、丁丑七月丁亥日甲辰时，太仓中翰钱是奄占常熟陈南洲逮问事，重审、进茹，午未空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1945,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 23,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [8, 9, 10],
+      "lessonUppers": [8, 9, 0, 1]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-086",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十、丁丑十一月癸未日日丙辰时，山东抚台讳懋芳与兴化李父母被总镇刘泽清参劾逮问，占何日脱难，元首，申酉空空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1953,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 19,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [10, 7, 4],
+      "lessonUppers": [10, 7, 4, 1]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-087",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二十一、辛未四月癸亥日戊午时，商城讳奋渭熊兵长垣为戊寅命人代占，斩关、稼穑，子丑空、卯辰落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1961,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 59,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [4, 7, 10],
+      "lessonUppers": [4, 7, 2, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-088",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、甲申五月乙未癸未时，东省费县讳四知张相公因高镇兵马屯北城外，借住府河厅公署，占进退行，蒿矢、连茹，辰巳空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1977,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [9, 10, 11],
+      "lessonUppers": [5, 6, 8, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-089",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、乙酉四月癸亥戊午时，予住淮阴，欲回扬州搬家眷，田百原恩师占课看该城住乡住，元首、斩关。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1986,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 59,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [4, 7, 10],
+      "lessonUppers": [4, 7, 2, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-090",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、庚寅四月乙酉辛巳时，弯子街二人来占子逃看何方找寻、何日得见，元首、九丑、润下。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 1999,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 21,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [8, 0, 4],
+      "lessonUppers": [8, 0, 1, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-092",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、庚寅十月癸卯庚申时，同乡王怀荫问失马向何方、何日得，知一、斫轮。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2045,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 39,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [3, 10, 5],
+      "lessonUppers": [8, 3, 10, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-093",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、己巳十一月丁酉日庚戌时偶有扣门声，随占一课，蒿矢，辰巳空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2054,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 33,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [0, 3, 6],
+      "lessonUppers": [10, 1, 0, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-094",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、己丑三月乙丑日丁亥时，广储门外普贤庵僧敏若半夜亥时因鸦鸣占得此课，来问主何吉凶，重审、退茹，戌亥空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2062,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 1,
+      "heavenOffset": 11
+    },
+    "expected": {
+      "transmissions": [0, 11, 10],
+      "lessonUppers": [3, 2, 0, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-096",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、庚寅十月辛巳朔甲午时，日有食之，庄公远占当主何应，弹射、病胎、励德。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2085,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 17,
+      "heavenOffset": 9
+    },
+    "expected": {
+      "transmissions": [2, 11, 8],
+      "lessonUppers": [7, 4, 2, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-097",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、辛巳正月乙酉癸未时，程翔云在新安，见雪寒极甚，途中冻馁甚多，因有感而占，知一、不备、乱首。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2101,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 21,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [7, 0, 5],
+      "lessonUppers": [9, 2, 2, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-098",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、己卯亥月乙亥日未时卯将，有不速之女客来，坐下不言所事。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2110,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 11,
+      "heavenOffset": 8
+    },
+    "expected": {
+      "transmissions": [7, 3, 11],
+      "lessonUppers": [0, 8, 7, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-100",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、丙寅丑月甲申癸酉时，南京陈开子、山右司化南相顾间，相问彼袖中是何物件，予袖传一课以射之，涉害、顾祖。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2129,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 20,
+      "heavenOffset": 10
+    },
+    "expected": {
+      "transmissions": [6, 4, 2],
+      "lessonUppers": [0, 10, 6, 4]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-104",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、辛卯二月戊子日戊午时，同乡亲友胡尹二兄：占淮阳巡抚差可复否，吏书缺可照旧否？重审、铸印，午未空、亥子落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2164,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 24,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [5, 10, 3],
+      "lessonUppers": [10, 3, 5, 10]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-105",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、己巳正月己未日庚午时，闽中张少司空讳维枢者索占，无禄、无路，子丑空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2173,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 55,
+      "heavenOffset": 7
+    },
+    "expected": {
+      "transmissions": [9, 4, 11],
+      "lessonUppers": [2, 9, 2, 9]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-107",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、丁丑八月壬寅日癸卯时，浣中刘退斋太史索占：汝看此是何如人？重审、斩关，辰巳空、午未空。 ",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2192,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 38,
+      "heavenOffset": 2
+    },
+    "expected": {
+      "transmissions": [4, 6, 8],
+      "lessonUppers": [1, 3, 4, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-109",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、丁丑六月乙未日甲申时，安庆张痒友占九江职方赵光汴先生请缨行边，昴星、周遍，辰巳空、卯辰落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2208,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 31,
+      "heavenOffset": 11
+    },
+    "expected": {
+      "transmissions": [10, 3, 6],
+      "lessonUppers": [3, 2, 6, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-110",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验五、辛未六月癸卯日乙卯时，台中王旋官父师占上疏，从革、绝嗣，辰巳空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2219,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 39,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [9, 1, 5],
+      "lessonUppers": [5, 9, 7, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-111",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、丁丑四月丁酉日乙巳时，浣中刘退斋先生请假省亲占，元首、九丑、曲直，辰巳空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2227,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 33,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [11, 3, 7],
+      "lessonUppers": [11, 3, 1, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-112",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验七、癸酉二月丁丑丙午时，松江太仆沈云生先生被京营曹大司礼参劾占回奏吉凶。重审、铸印",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2235,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 13,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [5, 10, 3],
+      "lessonUppers": [0, 5, 6, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-113",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验八、丁丑十一月丁亥戊申时，东省户垣讳三杰孙科长代同乡丁科长占守科失红本回奏。重审、反吟。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2243,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 23,
+      "heavenOffset": 6
+    },
+    "expected": {
+      "transmissions": [5, 11, 5],
+      "lessonUppers": [1, 7, 5, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-114",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验九、戊辰十二月戊申庚申时，予在燕京会高仁斋、夏客还、张环玉邀，蜀中礼部李载溪先生座索占。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2251,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 44,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [3, 8, 1],
+      "lessonUppers": [10, 3, 1, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-115",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验一、甲申四月庚申日庚辰时，如皋铨部李大生先生占燕京安危，八专，子丑空，巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2260,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 56,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [3, 1, 1],
+      "lessonUppers": [1, 6, 1, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-116",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验二、乙酉正月丙午日丙申时，总漕部院田百原老师住淮清江闻高镇睢州被许定国围困，占吉凶，重审、从革，寅卯空、午未落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2268,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 42,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [9, 1, 5],
+      "lessonUppers": [9, 1, 10, 2]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-117",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验三、乙酉四月丁丑日辰时，大兵用铳攻扬州，守西门将士索占吉凶，重审、铸印，申酉空、丑寅落空。     ",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2277,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 13,
+      "heavenOffset": 5
+    },
+    "expected": {
+      "transmissions": [5, 10, 3],
+      "lessonUppers": [0, 5, 6, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-118",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验四、戊子二月乙亥日癸未时，兴化台中李少文先生相召汪宁牛湾园虑金兵东下占，重审、曲直，申酉空、子丑落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2295,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 11,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [7, 11, 3],
+      "lessonUppers": [8, 0, 3, 7]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-120",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验六、己丑三月偶有六壬诸友相晤，持有丁亥日寅将子时课与余断，云：有贼兵攻武昌，看城池安危，重审、极阴，午未空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2313,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 23,
+      "heavenOffset": 2
+    },
+    "expected": {
+      "transmissions": [9, 11, 1],
+      "lessonUppers": [9, 11, 1, 3]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-121",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验七、甲申五月庚子日辛巳时，高兵自黄河北来，围困扬城近半月，江都令讳日成李父师占城池安危，蒿矢、三交，辰巳空、未申落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2322,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 36,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [6, 9, 0],
+      "lessonUppers": [11, 2, 3, 6]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-122",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验八、甲申三月丙午日甲午时，卞孟井闻真定被围，占城安否，知一、玄胎，寅卯空、巳午落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2332,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 42,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [8, 11, 2],
+      "lessonUppers": [8, 11, 9, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-123",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验九、乙酉四月辛酉日丙申时，左藩南侵，总漕田百原恩师奉命勤王，已进发矣，诸将士索占吉凶，重审、进茹，子丑空、丑寅落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2340,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 57,
+      "heavenOffset": 1
+    },
+    "expected": {
+      "transmissions": [11, 0, 1],
+      "lessonUppers": [11, 0, 10, 11]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-124",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十、己丑十一月戊辰日甲戌时，山西同化南占得此时课，持来问予看地方有事否，弹射、润下，戌亥空，寅卯落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2350,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 4,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [0, 4, 8],
+      "lessonUppers": [9, 1, 8, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-125",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十一、乙酉五月乙酉日庚辰时，予避难于福终庵，同盟副师杨九苞督舟师随征时，修书差官相召同事，予因幼儿随身固辞，乃占一课寄之，元首、九丑、润下，午未空、戌亥落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2358,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 21,
+      "heavenOffset": 4
+    },
+    "expected": {
+      "transmissions": [8, 0, 4],
+      "lessonUppers": [8, 0, 1, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-126",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十二、辛未四月丙子日丁酉时，莱阳迟父师与同乡宋氏昆弟相召，占东省地方安否，伏吟、玄胎，申酉空、申酉落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2370,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 12,
+      "heavenOffset": 0
+    },
+    "expected": {
+      "transmissions": [5, 8, 2],
+      "lessonUppers": [5, 5, 0, 0]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  },
+  {
+    "caseId": "zhinan-127",
+    "sourceBook": "大六壬指南",
+    "sourceSection": "占验十三、甲申正月丁亥己酉时，程翔云居广陵，闻兵警，占岁内吉凶，昴星、炎上，午未空、酉戌落空。",
+    "sourceUrl": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/六壬指南注解.txt",
+    "sourceLine": 2383,
+    "sourceBlobSha": "d9d5fdac107e6cda8e2746718d2e88531667d91b",
+    "rights": "public_domain_original_facts_only",
+    "transcriptionStatus": "printed_plate_only",
+    "input": {
+      "dayGanzhiIndex": 23,
+      "heavenOffset": 3
+    },
+    "expected": {
+      "transmissions": [6, 10, 2],
+      "lessonUppers": [10, 1, 2, 5]
+    },
+    "limitations": [
+      "Only historical chart facts are transcribed; modern commentary and added cases are excluded.",
+      "No Gregorian casting instant or independently verified outcome is inferred."
+    ],
+    "shehaiPolicy": "depth_then_mengzhongji"
+  }
+]

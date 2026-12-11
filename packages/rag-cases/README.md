@@ -1,5 +1,7 @@
 # @destiny-core/rag-cases
 
+Phase 5A adds [117 independent Zhinan printed plates](data/liuren-classics.json), their [indexed JSONL](data/liuren-cases.jsonl), a [hash manifest](data/liuren-manifest.json), and [four pending collation records](data/liuren-collation-pending.json). `indexLiurenClassicalCase` accepts a structural chart result and rejects input or printed-fact drift before producing a `RagFeatureSignature`; it has no runtime dependency on the optional Liuren plugin. Run `node scripts/build-liuren-cases.mjs` after building the plugin and this package. Historical casting instants and verified outcomes are not inferred. See the plugin's [source ledger](../plugin-liuren/SOURCES.md).
+
 Deterministic public-domain case features, separate from the zero-corpus numeric engine.
 The standard contract is `CanonCaseRecord` (see [API](../../docs/API.md)).
 `buildCanonCase(seed)` returns both the graph and the export row; `exportCasesJsonl(rows)`

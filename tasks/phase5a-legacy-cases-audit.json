@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "frozen": {
+    "jsonl": "f71157aa73a8e56a75080c418730a729857081970af925fedc9b504fc0fea7c6",
+    "manifest": "867c1c1aa2977f382003ce5c0903dcdc1f2d97004b187204e232baf092f9f399"
+  },
+  "rebuilds": [
+    {
+      "jsonl": "f71157aa73a8e56a75080c418730a729857081970af925fedc9b504fc0fea7c6",
+      "manifest": "867c1c1aa2977f382003ce5c0903dcdc1f2d97004b187204e232baf092f9f399"
+    },
+    {
+      "jsonl": "f71157aa73a8e56a75080c418730a729857081970af925fedc9b504fc0fea7c6",
+      "manifest": "867c1c1aa2977f382003ce5c0903dcdc1f2d97004b187204e232baf092f9f399"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts (122 tests | 8 failed) 18ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > contains at least eighty distinct attributed charts 1ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-001 占验一、戊寅三月己巳日乙丑时天气亢旱，莱阳台中迟父师因思宗祈雨，占何日有雨，遥克、玄胎，戌亥空、未申落空。 1ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-002 占验二、庚寅正月甲戌日辛未时途中一人因天气亢旱问何日有雨，口报未时，比用、连茹，申酉空，酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-003 占验三、甲申十二月甲申日癸酉时，予往淮阴时，凤阳施指挥使相召守岁，见天气昏沉，占元旦有雪否，午未空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-004 占验四、丁丑十二月丁酉日癸卯时，江西前刑部兵长垣讳应遴曾先生，因雪后天气昏沉，自将会数断云：明日必雪，予以六壬断，别责，辰巳空、寅卯落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-005 占验五、庚寅五月甲寅日丁卯时，因天气亢旱，闻鸠鸣，占一课，看有雨否，绝嗣、八专，子丑空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-006 占验六、甲申五月己丑日庚午时，偶见有大晕围绕，众皆曰此祥瑞之气，应于福济，予袖传一课，元首、迎阳，午未空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-007 占验一、庚寅五月乙酉日戊寅时，庠友刘二兄占风水吉凶，乱首、涉害、不备，午未空、亥子落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-008 占验一、己丑五月癸酉日辛酉时，相知友人李庚自占：续弦婚姻成否，蒿矢、退茹，戌亥空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-009 占验一、丁丑十月癸丑日辛酉时，大司理讳化淳曹公奉上传令灵台牌子太监陈国用占东宫田妃六甲。元首、反吟，寅卯空、申酉落空。 0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-010 占验二、庚辰三月辛卯日丙戌时，予寓埂子街，邻人江右傅姓者求占六甲，伏吟、龙虎，午未空，午未落空勾     勾青 6ms
+     → expected [ 3, +0, 6 ] to deeply equal [ 3, +0, 3 ]
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-011 占验三、丁丑年四月乙酉日乙酉时，嘉兴冯尔忠占六甲，重审、斩关、伏吟，午未空、午未落空。 1ms
+     → expected [ 4, 4, 10 ] to deeply equal [ 4, 9, 3 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-012 占验四、己丑二月辛丑日己亥时，偶有一回子烦庠友孙石渠占生育，将所占课与予断看吉凶，天狱、重审、退茹，辰巳空、卯辰落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-013 占验五、甲子四月癸卯日戊午时，予同公明长兄访徽州戴羲宇占课，蒿矢、不备，辰巳空，午未落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-014 占验一、辛巳九月丁亥辛丑时，庠友张奉初为乃弟观初占病，予袖传一课答之，重审、铸印。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-015 占验二、己卯六月己酉日戊辰时，维扬埂子街六如斋扇店浙江张澹宁相会占病，蒿矢、三交。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-016 占验三、乙酉正月己亥己巳时，总漕漂官、召贤参将卢承山盟兄占病吉凶，重审、交车。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-017 占验四、辛卯二月丁未癸卯时，偶有楠姓者，为董晋侯占病，八专。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-018 占验五、乙丑十月辛亥甲午时，予往金陵成贤街会六壬王养吾索占之课，元首、玄胎。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-019 占验六、辛未正月戊申己未时，同乡彭城卫幕刘一纯占病，元首、润下。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-020 占验七、己丑八月庚戌日壬午时，陈惟一占扬州道台陈公祖病，伏吟、玄胎。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-021 占验八、己丑八月乙未日辛巳时徽友程孝延为同乡郑姓占病，蒿矢、连茹。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-022 占验一、庚寅五月庚申日丁丑时，徐盟鹿占得此课问远行，携有妻子同往，看吉凶，八专、绝嗣。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-023 占验一、乙酉七月庚子日甲申时，扬州兵盐道讳汉式刘公祖占，不言某事，涉害、顾祖。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-024 占验二、戊辰十一月壬戌乙巳时，余在上京，江都倪子玄占女何日到京，路途平安否，元首、玄胎。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-025 占验三、庚寅七月丁丑午将巳时，江西吉水少司马李梅公先生住扬时占行人，重审、连茹。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-026 占验四、辛卯九月辛巳日辛卯时，庄公远在江宁，占看东翁程翔云先生何日到省，蒿矢。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-027 占验一、庚寅七月甲申日丙寅时，宜陵景兄占府院试可入泮否，交车、重审、玄胎，午未空，酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-028 占验二、壬子五月丙戌日己丑时，予住淮安都府前，有江阴六壬袁友，为宿迁陆庠友讳夺翼者占考试，不备、知一、度厄，午未空，丑寅落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-029 占验二、戊子八月丙辰日，余住金陵时右方伯东省孙兴功老师写本日辰时，又写酉时，占两人乡试。 虎 常  0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-030 占验三、丁卯八月乙巳日甲申时，浙江金华何伴鹤来扬相访，予老母求占：汝兄弟乡场中否？蒿矢、从革，寅卯空、戌亥落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-031 占验四、丁丑正月己巳日己巳时子将，滕县讳盛美张公祖有八门生会试，请六壬诸友所断之课持出与余占，无禄，戌亥空、午未落空。 0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-032 占验五、甲戌二月戊辰日丙辰时，长兴前刑垣礼部讳继廉王公祖，令小童持字来占，反吟、玄胎，戌戌亥空、辰巳落空。 0ms
+     → expected [ 11, 5, 11 ] to deeply equal [ 5, 11, 5 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-033 占验六、癸未二月乙丑日己卯时，何九叙为泰州孝廉宫子玄占会试，从革、周遍，戌亥空，午未落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-034 占验七、丁丑二月癸未日戊午时，同乡孝廉孙大宜先生口报午时，占会试中否，予袖传一课，涉害、从革，申酉空、子丑落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-035 占验八、丁丑二月乙未日丙戌时，安庆保举明经，阮实夫代刘若宜先生占会试，蒿矢、连茹，辰巳空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-036 占验九、丁丑二月乙未日辛巳时，太仓吴孝廉讳克孝者，偶至安庆阮实夫寓中，相晤间占会试，稼穑、反吟、斩关，辰巳空、戌亥落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-037 占验一、戊辰八月甲戌日丁亥时，占长兄公明进京会试，炎上、重审、斩关，申酉空、辰巳落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-038 占验一、辛未三月甲申日辛未时，莱阳运芝莱、吉安王旋官两父师代占升迁，重审、玄胎，午未空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-039 占验二、丁丑七月戊辰日丁巳时，淮阴蔡熙阳任汉中府时，占楚省杨大司马何日罢官，连茹、别责，戌亥空、亥子落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-040 占验三、戊辰十二月庚寅日庚辰时，徽州汪仙民、邵无奇在京，占少宗伯马康庄能入相否，涉害、顾祖，午未空、寅卯落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-041 占验四、丁丑十一月甲子日己巳时，云间杨方壶太史自燕京抵扬索占，三交、元首、高盖，戌亥空、未申落空。        0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-042 占验五、庚午十二月丁未日庚戌时迟王两父师偕予入觐，行到东门索占，八专、斩关，寅卯空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-043 占验六、丁丑四月丙申日丁酉时，安庆阮实夫在燕京索占，不言所事，伏吟、玄胎，辰巳空、辰巳落空。六朱 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-044 占验七、丙子二月辛巳日辛卯时，湖州陆金吾占总镇陈东明奉命出师江东，元首、炎上，申酉空、辰巳落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-045 占验八、丁丑八月己未日戊辰时，经筵讲官阮胤平曰：先日吴门申相公以八年讲官拜相，吾今亦八年，枚卜如何，八专，子丑空、丑寅落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-046 占验九、辛未四月己未日戊辰时，东省兵长垣仇庸足先生占，八专、曲直，子丑空、辰巳落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-047 占验十、癸酉七月甲寅日壬申时，浙嘉善讳龙正陈先生在京会试时，占同乡少宗伯讳士升钱太史可能入相否，元首，子丑空、戌亥落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-048 占验十一、癸酉二月甲子日己巳时，丹阳贺中怜先生居大寅台时请占，反吟、玄胎、见机，戌亥空、辰巳落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-049 占验十二、戊子四月丙子日壬辰时，予住金陵时，东省孙兴功老师占左方伯赵福星公祖何日升迁，知一、反吟，申酉空、寅卯落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-050 占验十三、丁丑七月甲戌日己巳时，浣中阮胤平太史占经筵讲官曲沃李括苍太史枚卜如何，重审、升阶，申酉空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-051 占验十四、丁丑八月丙申日癸巳时，浣中阮胤平太史占楚省袁副鲸及同乡大司空郑玄岳两先生枚卜如何，伏吟、玄胎，辰巳空、辰巳落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-052 占验十五、甲申十月辛亥日丁亥时，予在无为州时，长兄公明占藩镇黄虎山功名，知一、曲直，子丑空、辰巳落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-053 占验十六、辛未四月丁酉日癸卯时，同乡彭城卫经历刘一纯占梁大司马推冢宰可允否，重审、斩关，辰巳空、亥子落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-054 占验十七、戊寅三月丙寅日辛卯时，东省沂州讳昌时王大行来燕京寓中索占，知一、涉害、周遍，戌亥空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-055 占验十八、壬午九月丁亥日丁未时，予住埂子街，一僧人偕十余人相顾，丙午命人索占，元首、玄胎，午未空、卯辰落空。      0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-056 占验十九、壬午十二月甲午日辛未时，江西南大司马熊潭石先生因河北声息紧迫，急聘予上金陵，随占一课，知一、铸印，辰巳空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-057 占验二十、戊寅二月辛丑日癸巳时，东省刘太史讳正宗者相召，座间索占，余袖传答之，重审、周遍，辰巳空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-058 占验二十一、癸酉八月壬戌日戊申时，丹阳贺中令先生任大寅台时，占升迁吉凶，元首、玄胎，子丑空、酉戌落空。      0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-059 占验二十二、戊子六月乙未日癸未时，山右司化南在淮阴占得此课；己丑正月写出，求断何官所占，重审、曲直，辰巳空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-060 占验二十三、丁卯正月丁巳日癸卯时，京营参将涂松亭先生为彭南溟占升迁，蒿矢、玄胎，子丑空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-061 占验二十四、庚辰正月丁丑日癸卯时，同乡潘云从占安庆抚台郑潜奄公祖升迁，元首、从革，申酉空、辰巳落空。 0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-062 占验二十五、庚寅二月癸卯日壬子时，偶会徽友程孝延程翔云，因引部孙杨二公京师议论未定，占看来否，重审、乱首、回环，辰巳空、寅卯落空。 0ms
+     → expected [ 11, 9, 7 ] to deeply equal [ 1, 11, 9 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-063 占验二十六、辛未四月己未日戊辰时，东省吏科宋太斗先生，在仇兵科宅中占功名，八专、绝嗣、铸印，子丑空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-064 占验二十七、辛巳十月己未日癸酉时，东省莘县孙兴功父师仕扬刻文时占功名，八专、铸印、绝嗣，子丑空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-065 占验二十八、戊子七月丙寅日己亥时，扬州兵盐道胡公祖相召未去，随令乔中军来占，指一晚字算十二笔，用亥时，涉害、周遍，戌亥空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-066 占验二十九、戊寅二月丙午日戊戌时，淮阴蔡熙阳任汉中府时占推吴淞总戎可得否，涉害、斩关，寅卯空、未申落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-067 占验三十、丁丑六月己未日甲戌时，浣中阮胤平太史占推皖抚成否，日后结局如何，曲直、八专，子丑空、申酉落空。 0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-068 占验三十一、辛卯三月癸酉日乙卯时，扬州府粮厅周公祖相召占课，涉害、斩关，戌亥空、巳午落空。 0ms
+     → expected [ 11, 6, 1 ] to deeply equal [ 3, 10, 5 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-069 占验三十二、癸未正月己亥日辛未时，予在金陵卞圣瑞书房，偶有两客进坐索占，涉害、曲直、回环，辰巳空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-070 占验三十三、壬午十月辛未日甲午时，桐城大中丞方潜夫先生奉诏进京，住杨柳巷罗宅索占，无路、无禄，戌亥空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-071 占验三十四、庚午十一月己丑日辛未时寅将，予谒山阳父师富平朱酉昆，占入觐考选何官，重审、斫轮，午未空、未申落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-072 占验三十五、壬午十月己亥日辛未时，徽友程孝延与沂州明经、任秦中州首王米山先生到埂子街访顾，涉害、回环、曲直，辰巳空、子丑落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-073 占验三十六、甲申二月乙丑日亥将申时，如皋铨部季大生先生，持丹阳孙友所占进京课与余看，重审、稼穑、不备，戌亥空、丑寅落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-074 占验三十七、癸酉六月戊寅日巳未时，余往昌平会陈东明总镇府时，寇道台闻东明言及六壬故索占，伏吟、玄胎，申酉空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-075 占验一、辛未四月丙辰甲午时，莱阳运芝莱父师在京考选相会时偶占。重审、玄胎。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-076 占验二、丙子三月乙未日己卯时，御马监太监冯允升被逮，刑部已定重辟，求占。重审。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-077 占验三、丙子三月己酉丁卯时，粤东少伯陈秋桃太史，为宗藩建言被逮刑部，占出狱。蓦越、重审。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-078 占验四、壬午七月甲午日庚午时偶有一客至埂子街寓中，坐定时余为袖传课。退茹。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-079 占验五、癸酉四月癸亥丙辰时，宜兴周首辅因陈科长弹论，命医者周诚生来占，重审。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-080 占验六、丙子二月乙未日己卯时，东省登州戚都司讳司宗者因失机已定重辟八载，占吉凶若何。重审。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-081 占验十五、辛未四月戊午辛酉时，山东吏垣宋太斗先生相召占课，云非己占、代占，玄胎、伏吟。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-082 占验十六、丙子二月乙酉日辛巳时，淮阳巡抚讳振缨浙湖吴公祖，因贼焚凤灵被逮，刑部已定重辟索占，涉害、天狱，午未空、亥子落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-083 占验十七、癸未七月丁未丁未时，丹阳葺村盛顺因逮进京，舟泊邦关请占，八专、斩关。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-084 占验十八、丁丑五月甲子日巳时申将，浙上虞顾友与徽友吴子达为人代占吉凶，重审、玄胎，戌亥空、丑寅落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-085 占验十九、丁丑七月丁亥日甲辰时，太仓中翰钱是奄占常熟陈南洲逮问事，重审、进茹，午未空、未申落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-086 占验二十、丁丑十一月癸未日日丙辰时，山东抚台讳懋芳与兴化李父母被总镇刘泽清参劾逮问，占何日脱难，元首，申酉空空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-087 占验二十一、辛未四月癸亥日戊午时，商城讳奋渭熊兵长垣为戊寅命人代占，斩关、稼穑，子丑空、卯辰落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-088 占验一、甲申五月乙未癸未时，东省费县讳四知张相公因高镇兵马屯北城外，借住府河厅公署，占进退行，蒿矢、连茹，辰巳空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-089 占验二、乙酉四月癸亥戊午时，予住淮阴，欲回扬州搬家眷，田百原恩师占课看该城住乡住，元首、斩关。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-090 占验一、庚寅四月乙酉辛巳时，弯子街二人来占子逃看何方找寻、何日得见，元首、九丑、润下。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-092 占验一、庚寅十月癸卯庚申时，同乡王怀荫问失马向何方、何日得，知一、斫轮。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-093 占验一、己巳十一月丁酉日庚戌时偶有扣门声，随占一课，蒿矢，辰巳空、未申落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-094 占验二、己丑三月乙丑日丁亥时，广储门外普贤庵僧敏若半夜亥时因鸦鸣占得此课，来问主何吉凶，重审、退茹，戌亥空、酉戌落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-096 占验四、庚寅十月辛巳朔甲午时，日有食之，庄公远占当主何应，弹射、病胎、励德。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-097 占验一、辛巳正月乙酉癸未时，程翔云在新安，见雪寒极甚，途中冻馁甚多，因有感而占，知一、不备、乱首。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-098 占验二、己卯亥月乙亥日未时卯将，有不速之女客来，坐下不言所事。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-100 占验二、丙寅丑月甲申癸酉时，南京陈开子、山右司化南相顾间，相问彼袖中是何物件，予袖传一课以射之，涉害、顾祖。 0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-103 占验一、己巳二月乙巳日辛巳时，楚黄江半石先生占差出，一成课已为何姓者批定大同饷部，重审、斩关，寅卯空、未申落空。 0ms
+     → expected [ 9, 2, 10, 3 ] to deeply equal [ 9, 5, 10, 3 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-104 占验二、辛卯二月戊子日戊午时，同乡亲友胡尹二兄：占淮阳巡抚差可复否，吏书缺可照旧否？重审、铸印，午未空、亥子落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-105 占验一、己巳正月己未日庚午时，闽中张少司空讳维枢者索占，无禄、无路，子丑空、未申落空。 0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-106 占验二、癸酉七月庚子日丙戌时，云间董兑之为乃祖董玄宰太史辞大宗伯课，重审、润下，辰巳空、子丑落空。 0ms
+     → expected [ +0, 4, 4, 8 ] to deeply equal [ +0, 8, 8, 4 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-107 占验三、丁丑八月壬寅日癸卯时，浣中刘退斋太史索占：汝看此是何如人？重审、斩关，辰巳空、午未空。  0ms
+   × Public-domain Zhinan printed classical plates, independent expectations > zhinan-108 占验三、戊寅三月丙寅日丙申时，予谒兵垣孙鲁山先生，有工垣姚永言先生、户垣讳朝荐辜父母在座，鲁山先生占请告，重审、登天，戌亥空、子丑落空。 0ms
+     → expected [ 6, 7, 3, 4 ] to deeply equal [ 6, 9, 4, 6 ]
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-109 占验四、丁丑六月乙未日甲申时，安庆张痒友占九江职方赵光汴先生请缨行边，昴星、周遍，辰巳空、卯辰落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-110 占验五、辛未六月癸卯日乙卯时，台中王旋官父师占上疏，从革、绝嗣，辰巳空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-111 占验六、丁丑四月丁酉日乙巳时，浣中刘退斋先生请假省亲占，元首、九丑、曲直，辰巳空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-112 占验七、癸酉二月丁丑丙午时，松江太仆沈云生先生被京营曹大司礼参劾占回奏吉凶。重审、铸印 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-113 占验八、丁丑十一月丁亥戊申时，东省户垣讳三杰孙科长代同乡丁科长占守科失红本回奏。重审、反吟。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-114 占验九、戊辰十二月戊申庚申时，予在燕京会高仁斋、夏客还、张环玉邀，蜀中礼部李载溪先生座索占。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-115 占验一、甲申四月庚申日庚辰时，如皋铨部李大生先生占燕京安危，八专，子丑空，巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-116 占验二、乙酉正月丙午日丙申时，总漕部院田百原老师住淮清江闻高镇睢州被许定国围困，占吉凶，重审、从革，寅卯空、午未落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-117 占验三、乙酉四月丁丑日辰时，大兵用铳攻扬州，守西门将士索占吉凶，重审、铸印，申酉空、丑寅落空。      0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-118 占验四、戊子二月乙亥日癸未时，兴化台中李少文先生相召汪宁牛湾园虑金兵东下占，重审、曲直，申酉空、子丑落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-120 占验六、己丑三月偶有六壬诸友相晤，持有丁亥日寅将子时课与余断，云：有贼兵攻武昌，看城池安危，重审、极阴，午未空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-121 占验七、甲申五月庚子日辛巳时，高兵自黄河北来，围困扬城近半月，江都令讳日成李父师占城池安危，蒿矢、三交，辰巳空、未申落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-122 占验八、甲申三月丙午日甲午时，卞孟井闻真定被围，占城安否，知一、玄胎，寅卯空、巳午落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-123 占验九、乙酉四月辛酉日丙申时，左藩南侵，总漕田百原恩师奉命勤王，已进发矣，诸将士索占吉凶，重审、进茹，子丑空、丑寅落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-124 占验十、己丑十一月戊辰日甲戌时，山西同化南占得此时课，持来问予看地方有事否，弹射、润下，戌亥空，寅卯落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-125 占验十一、乙酉五月乙酉日庚辰时，予避难于福终庵，同盟副师杨九苞督舟师随征时，修书差官相召同事，予因幼儿随身固辞，乃占一课寄之，元首、九丑、润下，午未空、戌亥落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-126 占验十二、辛未四月丙子日丁酉时，莱阳迟父师与同乡宋氏昆弟相召，占东省地方安否，伏吟、玄胎，申酉空、申酉落空。 0ms
+   ✓ Public-domain Zhinan printed classical plates, independent expectations > zhinan-127 占验十三、甲申正月丁亥己酉时，程翔云居广陵，闻兵警，占岁内吉凶，昴星、炎上，午未空、酉戌落空。 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-010 占验二、庚辰三月辛卯日丙戌时，予寓埂子街，邻人江右傅姓者求占六甲，伏吟、龙虎，午未空，午未落空勾     勾青
+AssertionError: expected [ 3, +0, 6 ] to deeply equal [ 3, +0, 3 ]
+
+- Expected
++ Received
+
+  [
+    3,
+    0,
+-   3,
++   6,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:14:37
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+       |                                     ^
+     15|   });
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-011 占验三、丁丑年四月乙酉日乙酉时，嘉兴冯尔忠占六甲，重审、斩关、伏吟，午未空、午未落空。
+AssertionError: expected [ 4, 4, 10 ] to deeply equal [ 4, 9, 3 ]
+
+- Expected
++ Received
+
+  [
+    4,
+-   9,
+-   3,
++   4,
++   10,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:14:37
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+       |                                     ^
+     15|   });
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-032 占验五、甲戌二月戊辰日丙辰时，长兴前刑垣礼部讳继廉王公祖，令小童持字来占，反吟、玄胎，戌戌亥空、辰巳落空。
+AssertionError: expected [ 11, 5, 11 ] to deeply equal [ 5, 11, 5 ]
+
+- Expected
++ Received
+
+  [
+-   5,
+    11,
+    5,
++   11,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:14:37
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+       |                                     ^
+     15|   });
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-062 占验二十五、庚寅二月癸卯日壬子时，偶会徽友程孝延程翔云，因引部孙杨二公京师议论未定，占看来否，重审、乱首、回环，辰巳空、寅卯落空。
+AssertionError: expected [ 11, 9, 7 ] to deeply equal [ 1, 11, 9 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    11,
+    9,
++   7,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:14:37
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+       |                                     ^
+     15|   });
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-068 占验三十一、辛卯三月癸酉日乙卯时，扬州府粮厅周公祖相召占课，涉害、斩关，戌亥空、巳午落空。
+AssertionError: expected [ 11, 6, 1 ] to deeply equal [ 3, 10, 5 ]
+
+- Expected
++ Received
+
+  [
+-   3,
+-   10,
+-   5,
++   11,
++   6,
++   1,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:14:37
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+       |                                     ^
+     15|   });
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-103 占验一、己巳二月乙巳日辛巳时，楚黄江半石先生占差出，一成课已为何姓者批定大同饷部，重审、斩关，寅卯空、未申落空。
+AssertionError: expected [ 9, 2, 10, 3 ] to deeply equal [ 9, 5, 10, 3 ]
+
+- Expected
++ Received
+
+  [
+    9,
+-   5,
++   2,
+    10,
+    3,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:13:43
+     11|   for (const example of classics) it(`${example.caseId} ${example.sour…
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+       |                                           ^
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-106 占验二、癸酉七月庚子日丙戌时，云间董兑之为乃祖董玄宰太史辞大宗伯课，重审、润下，辰巳空、子丑落空。
+AssertionError: expected [ +0, 4, 4, 8 ] to deeply equal [ +0, 8, 8, 4 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   8,
+-   8,
++   4,
+    4,
++   8,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:13:43
+     11|   for (const example of classics) it(`${example.caseId} ${example.sour…
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+       |                                           ^
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  packages/plugin-liuren/tests/classical.test.ts > Public-domain Zhinan printed classical plates, independent expectations > zhinan-108 占验三、戊寅三月丙寅日丙申时，予谒兵垣孙鲁山先生，有工垣姚永言先生、户垣讳朝荐辜父母在座，鲁山先生占请告，重审、登天，戌亥空、子丑落空。
+AssertionError: expected [ 6, 7, 3, 4 ] to deeply equal [ 6, 9, 4, 6 ]
+
+- Expected
++ Received
+
+  [
+    6,
+-   9,
++   7,
++   3,
+    4,
+-   6,
+  ]
+
+ ❯ packages/plugin-liuren/tests/classical.test.ts:13:43
+     11|   for (const example of classics) it(`${example.caseId} ${example.sour…
+     12|     const c = buildLiurenChart(example.input.dayGanzhiIndex, example.i…
+     13|     expect(c.lessons.map((l) => l.upper)).toEqual(example.expected.les…
+       |                                           ^
+     14|     expect(c.transmission.branches).toEqual(example.expected.transmiss…
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 114 passed (122)
+   Start at  11:10:42
+   Duration  3.87s (transform 786ms, setup 0ms, collect 3.39s, tests 18ms, environment 0ms, prepare 189ms)

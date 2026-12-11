@@ -1,4 +1,6 @@
 import type { ClauseKey } from 'destiny-core/types';
+import { LIUREN_BIFA_ZH } from './registries/liuren-bifa.registry.js';
+import { LIUREN_SYMBOLS_ZH } from './registries/liuren-symbols.registry.js';
 import { PHASE3_ZH } from './registries/phase3.registry.js';
 import {
   PHASE2_ZH,
@@ -54,6 +56,8 @@ const BUILTIN_BOUNDARY_CLAUSES_ZH: Readonly<Record<string, CanonEntryZh>> = {
 };
 
 export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
+  ...LIUREN_BIFA_ZH,
+  ...LIUREN_SYMBOLS_ZH,
   ...PHASE3_ZH,
   ...PHASE2_ZH,
   ...ZIWEI_CLASSICAL_ZH,

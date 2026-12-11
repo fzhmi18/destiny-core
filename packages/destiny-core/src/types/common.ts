@@ -40,7 +40,8 @@ export type QuestionDomain =
   | 'travel_relocation'
   | 'lost_property'
   | 'academic_exam'
-  | 'general_inquiry';
+  | 'general_inquiry'
+  | 'cooperation_partnership';
 export const ALL_QUESTION_DOMAINS: readonly QuestionDomain[] = [
   'career_official',
   'wealth_investment',
@@ -51,6 +52,7 @@ export const ALL_QUESTION_DOMAINS: readonly QuestionDomain[] = [
   'lost_property',
   'academic_exam',
   'general_inquiry',
+  'cooperation_partnership',
 ];
 
 /** Unified 8-domain ontology for L3 cross-system synthesis */

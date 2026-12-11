@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ✓ packages/rag-cases/tests/cases.test.ts (196 tests) 342ms
+ ✓ packages/plugin-liuren/tests/rag.test.ts (2 tests) 19ms
+
+ Test Files  2 passed (2)
+      Tests  198 passed (198)
+   Start at  11:40:49
+   Duration  4.27s (transform 993ms, setup 0ms, collect 6.20s, tests 361ms, environment 0ms, prepare 575ms)

@@ -218,7 +218,9 @@ describe('DAG Dual-Mode Executor, Isomorphic Hash, L5 Invariants & Plugin Protoc
     });
 
     expect(graph.activeSystems).toEqual(['liuren', 'qizheng', 'taiyi']);
-    expect(graph.ragSignature.discreteTokens).toContain('liuren:stub:phase0');
+    expect(graph.ragSignature.discreteTokens.some((t) => t.startsWith('liuren:method:'))).toBe(
+      true,
+    );
     expect(graph.ragSignature.discreteTokens).toContain('qizheng:stub:phase0');
     expect(graph.ragSignature.discreteTokens).toContain('taiyi:stub:phase0');
     expect(
@@ -244,7 +246,10 @@ describe('DAG Dual-Mode Executor, Isomorphic Hash, L5 Invariants & Plugin Protoc
         verdictClauseKeys: ['liuren:zhinan.career_01'],
       },
     ];
-    const ragHits = matchCasesByDiscreteTokens(['liuren:stub:phase0'], sampleCorpus);
+    const ragHits = matchCasesByDiscreteTokens(
+      graph.ragSignature.discreteTokens.filter((t) => t.startsWith('liuren:')),
+      sampleCorpus,
+    );
     expect(ragHits).toHaveLength(1);
     expect(ragHits[0]?.jaccardScore).toBeGreaterThan(0);
   });

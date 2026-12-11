@@ -26,6 +26,7 @@
     "check:zero-corpus": "node scripts/check-zero-corpus.mjs",
     "gate": "corepack pnpm run check:licenses && corepack pnpm run check:zero-cjk && corepack pnpm run check:zero-corpus && corepack pnpm run lint && corepack pnpm run typecheck && corepack pnpm run build && corepack pnpm run test:coverage",
     "build:cases": "node scripts/build-rag-cases.mjs",
+    "build:liuren-cases": "node scripts/build-liuren-cases.mjs",
     "audit:bundles": "node scripts/audit-bundles.mjs",
     "audit:isomorphism": "node scripts/audit-isomorphism.mjs",
     "audit:lint": "node scripts/audit-lint.mjs",

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "policies": [
+    {
+      "shehaiPolicy": "depth_then_mengzhongji",
+      "charts": 720,
+      "methodCounts": {
+        "fuyin": 60,
+        "zeike": 337,
+        "biyong": 81,
+        "fanyin": 60,
+        "yaoke": 65,
+        "shehai": 76,
+        "bieze": 9,
+        "maoxing": 16,
+        "bazhuan": 16
+      },
+      "passed": true
+    },
+    {
+      "shehaiPolicy": "mengzhongji_direct",
+      "charts": 720,
+      "methodCounts": {
+        "fuyin": 60,
+        "zeike": 337,
+        "biyong": 81,
+        "fanyin": 60,
+        "yaoke": 65,
+        "shehai": 76,
+        "bieze": 9,
+        "maoxing": 16,
+        "bazhuan": 16
+      },
+      "passed": true
+    }
+  ],
+  "bifa": {
+    "registered": 100,
+    "structuralPredicates": 93,
+    "contextRequired": [
+      93,
+      94,
+      95,
+      97,
+      98,
+      99,
+      100
+    ]
+  },
+  "derivativePatterns": 37,
+  "scope": "Exhaustive structural checks are not an independent historical oracle. See the independently transcribed Zhinan regression tests."
+}

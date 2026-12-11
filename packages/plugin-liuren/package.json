@@ -1,6 +1,6 @@
 {
   "name": "@destiny-core/plugin-liuren",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Master-grade Da Liu Ren MetaphysicsSystemPlugin: Nine Zongmen, Twelve Generals, and Bifa Fu patterns.",
   "license": "MIT",
   "type": "module",
@@ -8,6 +8,7 @@
   "files": [
     "dist",
     "README.md",
+    "SOURCES.md",
     "LICENSE"
   ],
   "exports": {

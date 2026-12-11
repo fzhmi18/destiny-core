@@ -58,6 +58,7 @@ export const DOMAIN: Record<QuestionDomain, SixRelative | 'self'> = {
   lost_property: 'wealth',
   academic_exam: 'parents',
   general_inquiry: 'self',
+  cooperation_partnership: 'siblings',
 };
 export const GRAVE: Record<Wuxing, number> = { wood: 7, fire: 10, earth: 4, metal: 1, water: 4 };
 export const ADVANCE = [

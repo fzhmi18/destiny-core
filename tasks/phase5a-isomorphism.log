@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","passed":true,"comparisons":32,"nodeGlobalsAbsent":true,"browserBundleSha256":"625749e5e82fc65bf467ac9ca7622fd87c08e318f73a03a201db0a3201c0cc13","scope":"Compiled Node ESM vs browser-platform IIFE in an isolated VM with no Node globals. Not an actual browser or worker-thread claim."}

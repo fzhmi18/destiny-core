@@ -1,0 +1,41 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ✓ packages/destiny-core/tests/astrology-phase2.test.ts (4 tests) 53ms
+ ✓ packages/destiny-core/tests/kernel-invariants.test.ts (7 tests) 98ms
+ ✓ packages/destiny-core/tests/astrology-topology.test.ts (14 tests) 14ms
+ ✓ packages/destiny-core/tests/phase3-boundaries.test.ts (134 tests) 411ms
+ ✓ packages/destiny-core/tests/phase3-audit.test.ts (6 tests) 62ms
+ ✓ packages/destiny-core/tests/integration-phase3.test.ts (2 tests) 70ms
+ ✓ packages/plugin-liuren/tests/integration.test.ts (3 tests) 91ms
+ ✓ packages/destiny-core/tests/dag-graph-plugin.test.ts (5 tests) 90ms
+ ✓ packages/destiny-core/tests/bazi-dag-projectors-canon.test.ts (5 tests) 245ms
+ ✓ packages/destiny-core/tests/golden-extreme-cases.test.ts (69 tests) 298ms
+ ✓ packages/destiny-core/tests/ziwei-phase2.test.ts (3 tests) 297ms
+ ✓ packages/rag-cases/tests/cases.test.ts (196 tests) 564ms
+ ✓ packages/plugin-liuren/tests/liuren.test.ts (6 tests) 308ms
+ ✓ packages/destiny-core/tests/phase2-integration.test.ts (3 tests) 474ms
+ ✓ packages/destiny-core/tests/phase2-reference-160.test.ts (160 tests) 2723ms
+ ✓ packages/destiny-core/tests/phase3-classical-reference.test.ts (186 tests) 75ms
+ ✓ packages/destiny-core/tests/primitives-algebra.test.ts (6 tests) 32ms
+ ✓ packages/destiny-core/tests/environment-phase3.test.ts (5 tests) 43ms
+ ✓ packages/destiny-core/tests/phase2-dynamic-contracts.test.ts (8 tests) 1283ms
+   ✓ Phase 2 temporal and relationship contracts > evaluates progressions, solar arcs, annual lords, eclipses and election criteria  680ms
+ ✓ packages/destiny-core/tests/casting-phase3.test.ts (3 tests) 13ms
+ ✓ packages/destiny-core/tests/bazi-golden-200.test.ts (3 tests) 1424ms
+   ✓ Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part A (120 Cases): exhaustively covers all 120 Qiongtong (10 Day Masters x 12 Month Branches) grids  719ms
+   ✓ Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part B (60 Cases): exhaustively covers all 60 Jiazi Day Pillars, Shensha sets, Canon Jiazi verdicts, and 101-year Kline OHLC  547ms
+ ✓ packages/destiny-core/tests/auspicious-phase3.test.ts (3 tests) 27ms
+ ✓ packages/destiny-core/tests/qimen-phase3.test.ts (3 tests) 6ms
+ ✓ packages/destiny-core/tests/liuyao-phase3.test.ts (9 tests) 13ms
+ ✓ packages/destiny-core/tests/overlay-phase4.test.ts (5 tests) 46ms
+ ✓ packages/destiny-core/tests/synthesis-phase2.test.ts (2 tests) 4ms
+ ✓ packages/destiny-core/tests/license-policy.test.ts (1 test) 2ms
+ ✓ packages/destiny-core/tests/verifier-phase2.test.ts (3 tests) 26ms
+ ✓ packages/plugin-liuren/tests/classical.test.ts (118 tests) 11ms
+ ✓ packages/destiny-core/tests/verifier-semantic-facts.test.ts (3 tests) 4ms
+
+ Test Files  30 passed (30)
+      Tests  975 passed (975)
+   Start at  11:14:01
+   Duration  5.72s (transform 2.93s, setup 0ms, collect 34.67s, tests 8.81s, environment 5ms, prepare 7.95s)
