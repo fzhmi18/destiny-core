@@ -41,6 +41,17 @@ export type QuestionDomain =
   | 'lost_property'
   | 'academic_exam'
   | 'general_inquiry';
+export const ALL_QUESTION_DOMAINS: readonly QuestionDomain[] = [
+  'career_official',
+  'wealth_investment',
+  'marriage_romance',
+  'health_safety',
+  'litigation_compete',
+  'travel_relocation',
+  'lost_property',
+  'academic_exam',
+  'general_inquiry',
+];
 
 /** Unified 8-domain ontology for L3 cross-system synthesis */
 export type ThemeDomain =

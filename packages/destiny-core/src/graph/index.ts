@@ -6,3 +6,4 @@ export * from './profile-diff.js';
 export * from './serializer.js';
 export * from './types.js';
 export * from './phase2.js';
+export * from './phase3.js';

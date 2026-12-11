@@ -1,4 +1,5 @@
 import type { ClauseKey } from 'destiny-core/types';
+import { PHASE3_ZH } from './registries/phase3.registry.js';
 import {
   PHASE2_ZH,
   ZIWEI_CLASSICAL_ZH,
@@ -12,6 +13,7 @@ import { SANMING_SHENSHA_AND_SYSTEM_ZH } from './registries/sanming-shensha-stem
 import { ZIPING_PATTERNS_ZH } from './registries/ziping-patterns.registry.js';
 
 export interface CanonEntryZh {
+  readonly interpretationStatus?: 'structural_only' | 'source_verified' | 'pending_collation';
   readonly clauseKey: ClauseKey;
   readonly canonTitle: string;
   readonly publicDomainVerified: true;
@@ -52,6 +54,7 @@ const BUILTIN_BOUNDARY_CLAUSES_ZH: Readonly<Record<string, CanonEntryZh>> = {
 };
 
 export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
+  ...PHASE3_ZH,
   ...PHASE2_ZH,
   ...ZIWEI_CLASSICAL_ZH,
   ...ASTROLOGY_LABELS_ZH,

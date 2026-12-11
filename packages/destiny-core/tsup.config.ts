@@ -24,6 +24,7 @@ export default defineConfig({
     'projectors/kline/index': 'src/projectors/kline/index.ts',
     'projectors/synastry/index': 'src/projectors/synastry/index.ts',
     'projectors/naming/index': 'src/projectors/naming/index.ts',
+    'projectors/auspicious/index': 'src/projectors/auspicious/index.ts',
     'verifier/index': 'src/verifier/index.ts',
   },
   format: ['esm'],

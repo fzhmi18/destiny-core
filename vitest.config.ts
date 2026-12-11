@@ -64,12 +64,6 @@ export default defineConfig({
         'packages/destiny-core/src/**/types.ts',
         'packages/destiny-core/src/**/*.types.ts',
         'packages/destiny-core/src/types/**/*.ts',
-        'packages/destiny-core/src/systems/liuyao/**/*.ts',
-        'packages/destiny-core/src/systems/qimen/**/*.ts',
-        'packages/destiny-core/src/systems/meihua/**/*.ts',
-        'packages/destiny-core/src/systems/cards/**/*.ts',
-        'packages/destiny-core/src/systems/almanac/**/*.ts',
-        'packages/destiny-core/src/systems/fengshui/**/*.ts',
       ],
       thresholds: {
         lines: 90,

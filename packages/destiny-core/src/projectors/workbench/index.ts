@@ -70,6 +70,9 @@ export interface BaziMasterInspection {
 }
 
 export interface MasterWorkbenchView {
+  readonly phase3Inspections?: Partial<
+    Record<'liuyao' | 'qimen' | 'meihua' | 'cards' | 'almanac' | 'fengshui', readonly GraphNode[]>
+  >;
   readonly ziweiInspection?: readonly GraphNode[];
   readonly astrologyInspection?: readonly GraphNode[];
   readonly graphHash: string;
@@ -237,6 +240,11 @@ export function projectMasterWorkbench(params: ProjectMasterWorkbenchParams): Ma
 
   return {
     graphHash: graph.graphHash,
+    phase3Inspections: Object.fromEntries(
+      (['liuyao', 'qimen', 'meihua', 'cards', 'almanac', 'fengshui'] as const)
+        .filter((system) => graph.activeSystems.includes(system))
+        .map((system) => [system, graph.nodes.filter((n) => n.systemId === system)]),
+    ),
     ...extractPhase2Inspections(graph),
     timeAudit: graph.timeContext,
     ...(params.temporalAlignment !== undefined

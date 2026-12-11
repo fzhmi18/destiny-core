@@ -6,6 +6,8 @@ import {
 import type { AnyMetaphysicsPlugin } from '../../plugin/index.js';
 import { CONFIDENCE_RANK } from '../../types/index.js';
 import { computeDestinyGraphHash } from '../serializer.js';
+import { checkPhase3Invariants } from './phase3.js';
+export { checkPhase3Invariants } from './phase3.js';
 import type {
   DestinyGraph,
   GraphNode,
@@ -219,11 +221,12 @@ export function runInvariantChecks(
   checkNodeAcyclicityAndConfidence(graph, nodeMap, violations);
   checkTimeAndPillarInvariants(graph, violations);
   checkHashAndPluginInvariants(graph, plugins, violations);
+  violations.push(...checkPhase3Invariants(graph));
 
   const hasError = violations.some((v) => v.severity === 'error');
   return {
     passed: !hasError,
-    checkedCount: 7 + plugins.length,
+    checkedCount: 8 + plugins.length,
     violations,
   };
 }
