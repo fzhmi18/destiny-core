@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ALL_QUESTION_DOMAINS } from 'destiny-core/types';
 import type { QuestionDomain } from 'destiny-core/types';
+import { LiurenCastingContextSchema } from './context.js';
 
 export const LiurenRuleProfileSchema = z
   .object({
@@ -35,6 +36,7 @@ export const LiurenCastingSchema = z.discriminatedUnion('kind', [
 ]);
 export const LiurenInputSchema = z
   .object({
+    castingContext: LiurenCastingContextSchema.optional(),
     questionDomain: z
       .enum(ALL_QUESTION_DOMAINS as [QuestionDomain, ...QuestionDomain[]])
       .optional(),

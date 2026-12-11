@@ -1,3 +1,14 @@
+import {
+  MOUNTAINS,
+  UPSTREAM_MOUNTAINS,
+  GUA_MASK,
+  MOUNTAIN_GUA,
+  YOUNIAN,
+} from './foundation.registry.js';
+import { XUANKONG_PAIR_MATRIX } from './pairs.registry.js';
+import { evaluateXuankongPair } from './pairs.js';
+export { XUANKONG_PAIR_MATRIX };
+export { starTimeliness } from './pairs.js';
 import { required } from '../../primitives/checked.js';
 import {
   buildChart,
@@ -6,84 +17,8 @@ import {
   monthlyFlyingStars,
 } from '@soul-atelier/xuankong';
 import { findSolarTermInYearUtcMs, type CanonicalTimeContext } from '../../kernel/index.js';
-import { getTrigramByMask, getWuxingInteraction, type Wuxing } from '../../primitives/index.js';
+import { getTrigramByMask, type Wuxing } from '../../primitives/index.js';
 import { mod, requireInteger } from '../liuyao/engine.js';
-// North=0, clockwise; labels are adapter identifiers, not a bundled prose corpus.
-const MOUNTAINS = [
-  'zi',
-  'gui',
-  'chou',
-  'gen',
-  'yin',
-  'jia',
-  'mao',
-  'yi',
-  'chen',
-  'xun',
-  'si',
-  'bing',
-  'wu',
-  'ding',
-  'wei',
-  'kun',
-  'shen',
-  'geng',
-  'you',
-  'xin',
-  'xu',
-  'qian',
-  'hai',
-  'ren',
-];
-const UPSTREAM_MOUNTAINS = [
-  '子',
-  '癸',
-  '丑',
-  '艮',
-  '寅',
-  '甲',
-  '卯',
-  '乙',
-  '辰',
-  '巽',
-  '巳',
-  '丙',
-  '午',
-  '丁',
-  '未',
-  '坤',
-  '申',
-  '庚',
-  '酉',
-  '辛',
-  '戌',
-  '乾',
-  '亥',
-  '壬',
-];
-const GUA_MASK: Record<number, number> = { 1: 2, 2: 0, 3: 1, 4: 6, 6: 7, 7: 3, 8: 4, 9: 5 };
-const MOUNTAIN_GUA = [1, 1, 8, 8, 8, 3, 3, 3, 4, 4, 4, 9, 9, 9, 2, 2, 2, 7, 7, 7, 6, 6, 6, 1];
-const STAR_ELEMENTS: readonly Wuxing[] = [
-  'water',
-  'earth',
-  'wood',
-  'wood',
-  'earth',
-  'metal',
-  'metal',
-  'earth',
-  'fire',
-];
-const YOUNIAN: Record<number, string> = {
-  0: 'fuwei',
-  1: 'huohai',
-  2: 'jueming',
-  3: 'tianyi',
-  4: 'shengqi',
-  5: 'liusha',
-  6: 'wugui',
-  7: 'yanian',
-};
 export function lifeGua(solarYear: number, gender: 'male' | 'female') {
   requireInteger(solarYear, 1800, 2399);
   if (gender !== 'male' && gender !== 'female') throw new TypeError('Invalid gender.');
@@ -95,29 +30,6 @@ export function lifeGua(solarYear: number, gender: 'male' | 'female') {
 export function solarYearAtLichun(time: CanonicalTimeContext): number {
   const year = new Date(time.utcEpochMs).getUTCFullYear();
   return time.utcEpochMs < findSolarTermInYearUtcMs(year, 'lichun') ? year - 1 : year;
-}
-export const XUANKONG_PAIR_MATRIX = Array.from({ length: 81 }, (_, i) => {
-  const mountain = Math.floor(i / 9) + 1,
-    water = (i % 9) + 1;
-  return {
-    key: `${mountain}_${water}`,
-    mountain,
-    water,
-    relationship: getWuxingInteraction(
-      required(STAR_ELEMENTS[mountain - 1]),
-      required(STAR_ELEMENTS[water - 1]),
-    ),
-    sumTen: mountain + water === 10,
-    same: mountain === water,
-    clauseKey: `fengshui:pair.${mountain}_${water}` as const,
-    classicalStatus: 'pending_edition_collation',
-  };
-});
-export function starTimeliness(star: number, period: number) {
-  requireInteger(star, 1, 9);
-  requireInteger(period, 1, 9);
-  const delta = mod(star - period, 9);
-  return delta === 0 ? 'current' : delta === 1 ? 'next' : delta === 2 ? 'future' : 'retired';
 }
 export interface FengshuiInput {
   readonly completionTime: CanonicalTimeContext;
@@ -165,11 +77,7 @@ export interface FengshuiResult {
     water: number;
     row: number;
     col: number;
-    pair: (typeof XUANKONG_PAIR_MATRIX)[number] & {
-      mountainTimeliness: string;
-      waterTimeliness: string;
-      rating: string;
-    };
+    pair: ReturnType<typeof evaluateXuankongPair>;
     annualStar: number;
     monthlyStar: number;
   }[];
@@ -228,12 +136,7 @@ export function evaluateFengshui(input: FengshuiInput): FengshuiResult {
     water: p.water,
     row: p.row,
     col: p.col,
-    pair: {
-      ...required(XUANKONG_PAIR_MATRIX[(p.mountain - 1) * 9 + p.water - 1]),
-      mountainTimeliness: starTimeliness(p.mountain, observationPeriod),
-      waterTimeliness: starTimeliness(p.water, observationPeriod),
-      rating: pairRating(applicable, p.mountain, p.water, observationPeriod),
-    },
+    pair: evaluateXuankongPair(p.mountain, p.water, observationPeriod, applicable),
     annualStar: annual.palaces[p.key],
     monthlyStar: monthly.palaces[p.key],
   }));
@@ -287,13 +190,6 @@ function resolveCompass(input: FengshuiInput) {
   // Each fenjin spans 3 degrees. A boundary warning carries the numeric measurement.
   if (Math.abs(mod(offset + 7.5, 3)) < 0.1) warnings.push('fenjin_boundary');
   return { index, offset, warnings };
-}
-
-function pairRating(applicable: boolean, mountain: number, water: number, period: number) {
-  if (!applicable) return 'unresolved';
-  if (mountain === period && water === period) return 'timely_pair';
-  if (mountain === period || water === period) return 'partly_timely';
-  return 'requires_landform';
 }
 
 function bazhaiChart(index: number, input: FengshuiInput) {

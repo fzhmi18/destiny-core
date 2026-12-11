@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TAIYI_DAY_ANCHOR } from './registries/foundation.registry.js';
 
 const safeInteger = z.number().int().safe();
 export const TaiyiRuleProfileSchema = z
@@ -11,7 +12,17 @@ export const TaiyiRuleProfileSchema = z
     jinjingEpochBasis: z
       .enum(['requested_constant', 'siku_724_anchor'])
       .default('requested_constant'),
-    dayEpochOffset: safeInteger.default(705595730),
+    dayEpochOffset: safeInteger.optional(),
+    dayAnchorEpoch: z
+      .object({
+        anchorCivilDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        civilJdn: safeInteger.positive(),
+        accumulatedDay: safeInteger.positive(),
+        source: z.string().min(1),
+        calibration: z.enum(['explicit_modern_calibration', 'custom']),
+      })
+      .strict()
+      .default(TAIYI_DAY_ANCHOR),
     middlePalacePolicy: z.enum(['skip_five', 'include_five']).default('skip_five'),
     dunPolicy: z.literal('winter_summer_solstice').default('winter_summer_solstice'),
     yearBoundary: z.enum(['lichun', 'civil_january']).default('lichun'),
@@ -31,6 +42,18 @@ export const TaiyiRuleProfileSchema = z
   })
   .strict()
   .superRefine((p, ctx) => {
+    const anchorMs = Date.parse(`${p.dayAnchorEpoch.anchorCivilDate}T00:00:00Z`);
+    if (
+      !Number.isFinite(anchorMs) ||
+      new Date(anchorMs).toISOString().slice(0, 10) !== p.dayAnchorEpoch.anchorCivilDate ||
+      Math.floor(anchorMs / 86400000) + 2440588 !== p.dayAnchorEpoch.civilJdn
+    )
+      ctx.addIssue({ code: 'custom', message: 'Daily anchor civil date and JDN must agree.' });
+    if ((p.dayAnchorEpoch.accumulatedDay - 1) % 60 !== (p.dayAnchorEpoch.civilJdn + 49) % 60)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Daily anchor must agree with the civil sexagenary phase.',
+      });
     if ((p.epochSystem === 'custom_epoch') !== (p.customEpochOffset !== undefined))
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

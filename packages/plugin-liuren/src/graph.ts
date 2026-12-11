@@ -95,7 +95,9 @@ export function buildLiurenGraph(
         profile: f.chart.profile,
         bifaCoverage: {
           total: rules.bifaAudit.length,
-          contextRequired: rules.bifaAudit.filter((r) => r.status === 'context_required').length,
+          contextRequired: rules.bifaAudit.filter(
+            (r) => r.status === 'context_required' || r.status === 'missing_context',
+          ).length,
         },
         timingConfidence: 'heuristic',
         lifeAvailable: f.life !== null,

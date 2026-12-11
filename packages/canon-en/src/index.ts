@@ -1,3 +1,6 @@
+import { SPRINT_B_EN } from './registries/sprint-b.registry.js';
+import { FENGSHUI_PAIRS_EN } from './registries/fengshui-pairs.registry.js';
+import { QIMEN_STEMS_EN } from './registries/qimen-stems.registry.js';
 import type { ClauseKey } from 'destiny-core/types';
 import { TAIYI_EN } from './registries/taiyi.registry.js';
 import { QIZHENG_EN } from './registries/qizheng.registry.js';
@@ -71,6 +74,9 @@ export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
   ...LIUREN_BIFA_EN,
   ...LIUREN_SYMBOLS_EN,
   ...PHASE3_EN,
+  ...SPRINT_B_EN,
+  ...FENGSHUI_PAIRS_EN,
+  ...QIMEN_STEMS_EN,
   ...PHASE2_EN,
   ...ASTROLOGY_LABELS_EN,
   ...ZIWEI_CLASSICAL_EN,

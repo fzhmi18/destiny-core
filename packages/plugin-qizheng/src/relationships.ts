@@ -61,10 +61,12 @@ export function evaluateQizhengRelationships(chart: QizhengChart) {
     ownPalace:
       s.signIndex !== null &&
       chart.palaces.find((p) => p.signIndex === s.signIndex)?.ruler === s.star,
-    temple: null,
+    temple:
+      evaluateConfiguredDignities(chart, s).states.find((d) => d.state === 'rumiao')?.matched ??
+      false,
     exaltedMansion: s.mansion ? getMansionLord(s.mansion.lord) === s.star : null,
     sect: s.star === 'sun' ? chart.dayBirth : s.star === 'moon' ? !chart.dayBirth : null,
-    additionalStates: 'pending_collation' as const,
+    additionalStates: 'registered_passage_audit' as const,
     configured: evaluateConfiguredDignities(chart, s),
   }));
   const remainderEncounters = REMAINDER_MASTERS.map(([master, remainder]) => ({
@@ -81,11 +83,7 @@ export function evaluateQizhengRelationships(chart: QizhengChart) {
     geometry,
     dignity,
     remainderEncounters,
-    pendingCollation: [
-      'tongluo_definition',
-      'wang_xi_le_xian_tables',
-      'remainder_imbalance_thresholds',
-    ],
+    pendingCollation: ['tongluo_definition', 'remainder_imbalance_thresholds'],
   };
 }
 function getMansionLord(luminary: string) {

@@ -45,6 +45,7 @@ export function buildTaiyiGraph(c: TaiyiCalculation) {
           ...(c.foundation.accumulation.hours === null ? [] : ['kernel:pillar:hour']),
         ],
         computational,
+        ['taiyi:epoch.day', 'taiyi:huayao.year_stem'],
       ),
       node('TY2', { counts: c.counts }, ['taiyi:TY1'], computational, [
         'taiyi:count.host',
@@ -56,7 +57,11 @@ export function buildTaiyiGraph(c: TaiyiCalculation) {
         { geometry: c.geometry, strategy: c.strategy, lifeChart: c.foundation.lifeChart },
         ['taiyi:TY1', 'taiyi:TY2'],
         interpretive,
-        ['taiyi:boundary.modern_empirical_scope', ...geometryClauseKeys(c)],
+        [
+          'taiyi:boundary.modern_empirical_scope',
+          'taiyi:strategy.classical_advantage',
+          ...geometryClauseKeys(c),
+        ],
       ),
       node(
         'TY4',

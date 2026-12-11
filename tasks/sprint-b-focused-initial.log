@@ -1,0 +1,246 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+··x·······································································································································································x····xx·····x················································································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/plugin-qizheng/tests/boundaries.test.ts > executes explicit degree-folding and three paths without assigning them an uncollated school formula
+AssertionError: expected [ 190.60209009934113, …(2) ] to deeply equal [ 10, 140, 270 ]
+
+- Expected
++ Received
+
+  [
+-   10,
+-   140,
+-   270,
++   190.60209009934113,
++   320.6020900993411,
++   90.60209009934113,
+  ]
+
+ ❯ packages/plugin-qizheng/tests/boundaries.test.ts:98:71
+     96|   const limits = buildDongweiLimits(chart);
+     97|   expect(limits.entryAgeYears).toBeCloseTo(10 + (chart.lifeLongitudeDe…
+     98|   expect(zhuluoPositionsAtAge(chart, 10)?.map((p) => p.longitudeDeg)).…
+       |                                                                       ^
+     99| });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/plugin-qizheng/tests/chart.test.ts > arranges an honest partial default chart and full custom geometry
+AssertionError: expected [ { star: 'sun', …(16) }, …(10) ] to have a length of 10 but got 11
+
+- Expected
++ Received
+
+- 10
++ 11
+
+ ❯ packages/plugin-qizheng/tests/chart.test.ts:45:46
+     43|     c = buildQizhengChart(t, DEFAULT_QIZHENG_PROFILE);
+     44|   expect(c.stars).toHaveLength(11);
+     45|   expect(c.stars.filter((s) => s.available)).toHaveLength(10);
+       |                                              ^
+     46|   expect(c.degreeRuler).toBeNull();
+     47|   expect(required(c.stars.find((s) => s.star === 'ziqi')).longitudeDeg…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/plugin-qizheng/tests/limits.test.ts > exposes the supplied limit song without inventing the entry-age rule
+AssertionError: expected [ 15, 10, 11, 15, 8, 7, 11, 4.5, …(4) ] to deeply equal [ 15, 10, 11, 15, 8, 7, 11, 4.5, …(4) ]
+
+- Expected
++ Received
+
+@@ -8,7 +8,7 @@
+    11,
+    4.5,
+    4.5,
+    4.5,
+    5,
+-   5,
++   4.5,
+  ]
+
+ ❯ packages/plugin-qizheng/tests/limits.test.ts:16:29
+     14|   const chart = buildQizhengChart(time, DEFAULT_QIZHENG_PROFILE),
+     15|     l = buildDongweiLimits(chart);
+     16|   expect(l.configuredYears).toEqual([15, 10, 11, 15, 8, 7, 11, 4.5, 4.…
+       |                             ^
+     17|   expect(l.baseTotalYears).toBe(100.5);
+     18|   expect(l.periods).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/plugin-qizheng/tests/limits.test.ts > conserves configured ages and uses half-open limit periods
+AssertionError: expected 98 to be 98.5 // Object.is equality
+
+- Expected
++ Received
+
+- 98.5
++ 98
+
+ ❯ packages/plugin-qizheng/tests/limits.test.ts:30:45
+     28|   });
+     29|   const l = buildDongweiLimits(chart);
+     30|   expect(required(l.periods.at(-1)).endAge).toBe(98.5);
+       |                                             ^
+     31|   expect(l.periods.reduce((n, p) => n + p.endAge - p.startAge, 0)).toB…
+     32|   expect(required(dongweiPositionAtAge(l.periods, 13)).palaceIndex).to…
+
+
+ Test Files  4 failed | 9 passed (13)
+      Tests  5 failed | 322 passed (327)
+   Start at  16:45:51
+   Duration  5.54s (transform 3.23s, setup 0ms, collect 16.74s, tests 2.26s, environment 3ms, prepare 4.02s)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/plugin-qizheng/tests/profile.test.ts > leaves uncollated standard tables explicitly absent
+AssertionError: expected { …(8) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "boundaries": [
+    {
+      "code": "jiao",
+      "startArcseconds": 720960,
+    },
+    {
+      "code": "kang",
+      "startArcseconds": 759360,
+    },
+    {
+      "code": "di",
+      "startArcseconds": 797520,
+    },
+    {
+      "code": "fang",
+      "startArcseconds": 861720,
+    },
+    {
+      "code": "xin",
+      "startArcseconds": 879240,
+    },
+    {
+      "code": "wei_east",
+      "startArcseconds": 901740,
+    },
+    {
+      "code": "ji",
+      "startArcseconds": 963660,
+    },
+    {
+      "code": "dou",
+      "startArcseconds": 995760,
+    },
+    {
+      "code": "niu",
+      "startArcseconds": 1081740,
+    },
+    {
+      "code": "nv",
+      "startArcseconds": 1109340,
+    },
+    {
+      "code": "xu_north",
+      "startArcseconds": 1151340,
+    },
+    {
+      "code": "wei_north",
+      "startArcseconds": 1187220,
+    },
+    {
+      "code": "shi",
+      "startArcseconds": 1259640,
+    },
+    {
+      "code": "bi_north",
+      "startArcseconds": 20100,
+    },
+    {
+      "code": "kui",
+      "startArcseconds": 67860,
+    },
+    {
+      "code": "lou",
+      "startArcseconds": 109380,
+    },
+    {
+      "code": "wei_west",
+      "startArcseconds": 156060,
+    },
+    {
+      "code": "mao",
+      "startArcseconds": 201000,
+    },
+    {
+      "code": "bi_west",
+      "startArcseconds": 233580,
+    },
+    {
+      "code": "zui",
+      "startArcseconds": 288420,
+    },
+    {
+      "code": "shen",
+      "startArcseconds": 292020,
+    },
+    {
+      "code": "jing",
+      "startArcseconds": 330180,
+    },
+    {
+      "code": "gui",
+      "startArcseconds": 439800,
+    },
+    {
+      "code": "liu",
+      "startArcseconds": 456240,
+    },
+    {
+      "code": "xing",
+      "startArcseconds": 517380,
+    },
+    {
+      "code": "zhang",
+      "startArcseconds": 547740,
+    },
+    {
+      "code": "yi",
+      "startArcseconds": 613260,
+    },
+    {
+      "code": "zhen",
+      "startArcseconds": 673860,
+    },
+  ],
+  "calibrationStatus": "source_transcribed",
+  "coordinateFrame": "tropical_ecliptic_of_date",
+  "epochUtcIso": "1744-01-01T00:00:00Z",
+  "limitations": [
+    "minute_resolution",
+    "Jiao_Wei_Liu_cross_witness_variants",
+    "linear_precession_model",
+  ],
+  "precessionArcsecondsPerYear": 51,
+  "registryId": "huangchao_tongzhi:19:yixiang_1744:minute_transcript:v1",
+  "source": "Huangchao Tongzhi v19, Qianlong 9 Jiazi mansion table; Shidianguji CADAL01022243",
+}
+
+ ❯ packages/plugin-qizheng/tests/profile.test.ts:21:29
+     19| it('leaves uncollated standard tables explicitly absent', () => {
+     20|   const p = QizhengRuleProfileSchema.parse(DEFAULT_QIZHENG_PROFILE);
+     21|   expect(p.mansionRegistry).toBeNull();
+       |                             ^
+     22|   expect(p.ziqiEpoch).toBeNull();
+     23|   expect(() => QizhengRuleProfileSchema.parse({ ...p, hidden: true }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯

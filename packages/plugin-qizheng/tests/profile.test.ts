@@ -16,12 +16,14 @@ export const customMansions = {
     startArcseconds: Math.floor((i * 1296000) / 28),
   })),
 };
-it('leaves uncollated standard tables explicitly absent', () => {
+it('loads declared defaults and preserves explicit unavailable/custom validation', () => {
   const p = QizhengRuleProfileSchema.parse(DEFAULT_QIZHENG_PROFILE);
-  expect(p.mansionRegistry).toBeNull();
-  expect(p.ziqiEpoch).toBeNull();
+  expect(p.mansionRegistry?.boundaries).toHaveLength(28);
+  expect(p.ziqiEpoch?.calibrationStatus).toBe('source_transcribed');
   expect(() => QizhengRuleProfileSchema.parse({ ...p, hidden: true })).toThrow();
-  expect(() => QizhengRuleProfileSchema.parse({ ...p, ziqiEpochPolicy: 'custom_epoch' })).toThrow();
+  expect(() =>
+    QizhengRuleProfileSchema.parse({ ...p, ziqiEpochPolicy: 'custom_epoch', ziqiEpoch: null }),
+  ).toThrow();
 });
 it('rejects duplicate, scrambled and multi-circuit mansion boundaries', () => {
   expect(MansionRegistrySchema.parse(customMansions).boundaries).toHaveLength(28);

@@ -80,24 +80,6 @@ const images: readonly [string, string][] = [
 ];
 for (const [code, summary] of images)
   add(`meihua:image.${code}`, SOURCES.meihua as string, summary, 'source_verified');
-const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
-for (let h = 0; h < 10; h++)
-  for (let e = 0; e < 10; e++)
-    add(
-      `qimen:stem.${h}_${e}`,
-      SOURCES.qimen as string,
-      `天盘${h}号干（${elements[h]}）加地盘${e}号干（${elements[e]}）的有向结构索引。此条不是完成校勘的古籍克应断辞；甲须按本旬遁仪解释，不得一概替为戊。`,
-      'pending_collation',
-    );
-const stars = ['水', '土', '木', '木', '土', '金', '金', '土', '火'];
-for (let m = 1; m <= 9; m++)
-  for (let w = 1; w <= 9; w++)
-    add(
-      `fengshui:pair.${m}_${w}`,
-      SOURCES.fengshui as string,
-      `山星${m}（${stars[m - 1]}）与向星${w}（${stars[w - 1]}）的有序组合。得令须用观察元运，实际吉凶须结合形势；完整双星古诀尚待逐条校勘。`,
-      'pending_collation',
-    );
 for (const activity of ['marriage', 'opening', 'earthwork', 'moving', 'contract', 'travel'])
   add(
     `almanac:activity.${activity}`,

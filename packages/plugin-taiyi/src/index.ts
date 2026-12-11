@@ -16,4 +16,8 @@ export * from './plugin.js';
 export * from './workbench.js';
 export * from './strategy.js';
 export { TAIYI_PATTERN_REGISTRY } from './registries/patterns.registry.js';
-export { TAIYI_EPOCH_REGISTRY, TAIYI_PENDING } from './registries/foundation.registry.js';
+export {
+  TAIYI_EPOCH_REGISTRY,
+  TAIYI_PENDING,
+  TAIYI_DAY_ANCHOR,
+} from './registries/foundation.registry.js';

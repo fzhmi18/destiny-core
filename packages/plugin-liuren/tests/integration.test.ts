@@ -19,6 +19,25 @@ const time = {
   longitudeDeg: 121.4737,
 };
 describe('Liuren LR1-LR4 integration', () => {
+  it('carries casting context through the real plugin and retains evidence in the graph', () => {
+    const graph = executeDestinyDag({
+      time,
+      questionDomain: 'general_inquiry',
+      plugins: [liurenPlugin],
+      systemInputs: {
+        liuren: {
+          castingContext: { repeatedQuestion: true, auspiciousSignsObserved: true },
+        },
+      },
+    });
+    const hit = graph.nodes.find((n) => n.nodeId === 'liuren.bifa.099');
+    expect(hit?.payload).toMatchObject({
+      'context.repeatedQuestion': true,
+      'context.auspiciousSignsObserved': true,
+      matched: true,
+    });
+    expect(runInvariantChecks(graph, { plugins: [liurenPlugin] }).passed).toBe(true);
+  });
   it('mounts real nodes, passes L5, packs dependency closure and verifies facts', () => {
     const graph = executeDestinyDag({
       time,

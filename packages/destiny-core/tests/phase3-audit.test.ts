@@ -40,7 +40,7 @@ it('resolves every Phase 3 graph clause in both canon packages without invented 
   expect(phase3(zh.keys())).toEqual(phase3(en.keys()));
   expect(phase3(en.keys()).filter((k) => k.startsWith('qimen:stem.'))).toHaveLength(100);
   expect(phase3(en.keys()).filter((k) => k.startsWith('fengshui:pair.'))).toHaveLength(81);
-  expect(en.lookup('qimen:stem.0_0')?.interpretationStatus).toBe('pending_collation');
+  expect(en.lookup('qimen:stem.0_0')?.interpretationStatus).toBe('structural_only');
 });
 it('rejects confidence inflation for response candidates', () => {
   const result = verifyAiClaims(graph, [

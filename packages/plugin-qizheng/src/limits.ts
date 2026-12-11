@@ -31,7 +31,7 @@ export function buildDongweiLimits(chart: QizhengChart) {
     periods: [] as LimitPeriod[],
     mansionCrossings: [] as ReturnType<typeof crossingTable>,
   };
-  if (entryAge === null) return unavailable;
+  if (p.startRule === 'pending_collation' || entryAge === null) return unavailable;
   if (entryAge <= 0) throw new RangeError('Configured Dongwei entry age must be positive.');
   let age = 0;
   const periods = DONGWEI_PALACE_ORDER.map((palaceIndex, i) => {
@@ -128,7 +128,10 @@ export function buildQizhengLimits(chart: QizhengChart) {
               p.zhuluoStartsDeg && p.zhuluoRatesDegPerYear ? 'custom' : 'pending_collation',
             startsDeg: p.zhuluoStartsDeg,
             ratesDegPerYear: p.zhuluoRatesDegPerYear,
-            historicalAttribution: 'pending_collation; configured three-linear-path engine only',
+            historicalAttribution:
+              'explicit_project_three_linear_paths; not universal historical Zhuluo',
+            startsBasis: p.zhuluoStartsBasis,
+            slices: zhuluoSlices(chart),
           },
   };
 }
@@ -137,7 +140,8 @@ export function zhuluoPositionsAtAge(chart: QizhengChart, age: number) {
   const { zhuluoStartsDeg: starts, zhuluoRatesDegPerYear: rates } = chart.profile.limits;
   if (!starts || !rates) return null;
   return starts.map((s, i) => {
-    const longitudeDeg = norm(s + required(rates[i]) * age);
+    const origin = pZhuluoOrigin(chart, s);
+    const longitudeDeg = norm(origin + required(rates[i]) * age);
     return {
       pathIndex: i,
       longitudeDeg,
@@ -147,4 +151,17 @@ export function zhuluoPositionsAtAge(chart: QizhengChart, age: number) {
       calibrationStatus: 'custom' as const,
     };
   });
+}
+function pZhuluoOrigin(chart: QizhengChart, start: number) {
+  return chart.profile.limits.zhuluoStartsBasis === 'life_relative'
+    ? chart.lifeLongitudeDeg + start
+    : start;
+}
+function zhuluoSlices(chart: QizhengChart) {
+  return Array.from({ length: chart.profile.limits.annualTableHorizonYears }, (_, ageYears) => ({
+    ageYears,
+    utcMs: chart.utcMs + ageYears * chart.profile.limits.yearDays * 86400000,
+    paths: zhuluoPositionsAtAge(chart, ageYears),
+    calibrationStatus: 'custom' as const,
+  }));
 }

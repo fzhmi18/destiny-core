@@ -38,13 +38,13 @@ it.each(MANSIONS_28.map((m, i) => [m.code, i] as const))(
     ).toBe(next);
   },
 );
-it('arranges an honest partial default chart and full custom geometry', () => {
+it('arranges all default stars and preserves full custom geometry', () => {
   const t = resolveCanonicalTimeContext(testTime),
     c = buildQizhengChart(t, DEFAULT_QIZHENG_PROFILE);
   expect(c.stars).toHaveLength(11);
-  expect(c.stars.filter((s) => s.available)).toHaveLength(10);
-  expect(c.degreeRuler).toBeNull();
-  expect(required(c.stars.find((s) => s.star === 'ziqi')).longitudeDeg).toBeNull();
+  expect(c.stars.filter((s) => s.available)).toHaveLength(11);
+  expect(c.degreeRuler).toBeTruthy();
+  expect(required(c.stars.find((s) => s.star === 'ziqi')).longitudeDeg).toBeTypeOf('number');
   expect(c.dayBirth).toBe(t.diurnal.sunAltitudeDeg >= 0);
   const full = buildQizhengChart(t, {
     ...DEFAULT_QIZHENG_PROFILE,

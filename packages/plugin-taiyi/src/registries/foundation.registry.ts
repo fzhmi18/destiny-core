@@ -52,11 +52,20 @@ export const TAIYI_EPOCH_REGISTRY = {
     status: 'requested_variant_pending_collation',
   },
 } as const;
+/** Explicit modern calibration of the Jinjing Jia-Shen example's cycle.
+ * It does not resolve the ancient lunar day-eight/day-nine disagreement.
+ */
+export const TAIYI_DAY_ANCHOR = {
+  anchorCivilDate: '2000-01-07',
+  civilJdn: 2451551,
+  accumulatedDay: 708047281,
+  source: 'jinjing.1.daily_example:707501061; selected JDN1905331; modern cycle calibration',
+  calibration: 'explicit_modern_calibration' as const,
+};
 export const TAIYI_PENDING = [
   'ancient_hour_door_shishi_calibration',
   'rendao_dignity_and_huayao_full_tables',
   'tixie_full_printed_example_semantic_collation',
   'rendao_internally_conflicting_printed_examples',
   'classical_winner_seasonal_rescue_rules',
-  'day_accumulation_historical_calendar_anchor',
 ] as const;

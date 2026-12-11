@@ -95,7 +95,11 @@ export function buildTaiyiLifeChart(
     accumulation,
     spirits,
     deityPlacements,
-    huayao: resolveRendaoHuayao(time.pillars.day.stemIndex, time.pillars.day.branchIndex),
+    huayao: resolveRendaoHuayao(
+      time.pillars.day.stemIndex,
+      time.pillars.day.branchIndex,
+      time.pillars.year.stemIndex,
+    ),
     diagnostics: {
       sourceSection: 'jicheng.698.life_body_opposition_and_trines',
       confidence: 'heuristic',

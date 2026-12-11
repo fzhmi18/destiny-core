@@ -16,6 +16,7 @@ import {
   type QuestionDomain,
   type RuleRef,
   type ConfidenceLevel,
+  type ClauseKey,
 } from '../types/index.js';
 import { evaluateLiuyao } from '../systems/liuyao/index.js';
 import { evaluateQimen } from '../systems/qimen/index.js';
@@ -51,6 +52,7 @@ function node(
   payload: Readonly<Record<string, unknown>>,
   dependsOn: readonly string[] = ['kernel:time:canonical'],
   confidence: ConfidenceLevel = 'derived',
+  clauseKeys: readonly ClauseKey[] = [],
 ): GraphNode {
   return {
     nodeId: `${system}:${id}`,
@@ -61,7 +63,7 @@ function node(
     themeTags: [],
     payload,
     ruleRefs: refs(system, kind),
-    clauseKeys: [`${system}:${kind}`],
+    clauseKeys: [`${system}:${kind}`, ...clauseKeys],
   };
 }
 function step(
@@ -175,7 +177,9 @@ function qimenStep(
   const c = evaluateQimen(time, input);
   return step('qimen', 'plates', ['01_kernel_pillars_and_relations'], () => ({
     nodes: [
-      node('qimen', 'chart', 'chart', { ...c }),
+      node('qimen', 'chart', 'chart', { ...c }, ['kernel:time:canonical'], 'derived', [
+        ...new Set(c.stemDecisions.map((s) => s.clauseKey)),
+      ]),
       ...c.palaces.map((p) =>
         node('qimen', `palace:${p.palace}`, 'palace', { ...p }, ['qimen:chart']),
       ),
@@ -313,7 +317,9 @@ function fengshuiStep(
     nodes: [
       node('fengshui', 'chart', 'chart', { ...c }),
       ...c.palaces.map((p) =>
-        node('fengshui', `palace:${p.key}`, 'palace', { ...p }, ['fengshui:chart']),
+        node('fengshui', `palace:${p.key}`, 'palace', { ...p }, ['fengshui:chart'], 'derived', [
+          p.pair.clauseKey,
+        ]),
       ),
     ],
     discreteTokens: [`fengshui:period:${c.period}`, `fengshui:sitting:${c.sittingMountain}`],

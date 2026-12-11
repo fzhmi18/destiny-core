@@ -235,12 +235,7 @@ describe('Divination input and permission boundaries', () => {
         expect(new Set(c.palaces.flatMap((p) => p.gates)).size).toBe(8);
         expect(c.palaces.flatMap((p) => p.hiddenStems)).toHaveLength(9);
       }
-    for (const options of [
-      { bureauMethod: 'bad' },
-      { plateMethod: 'bad' },
-      { centerLodge: 'bad' },
-      { plateMethod: 'feipan' },
-    ])
+    for (const options of [{ bureauMethod: 'bad' }, { plateMethod: 'bad' }, { centerLodge: 'bad' }])
       expect(() => evaluateQimen(time, options as never)).toThrow();
   });
   it('calendar index outputs stay bounded across a full Jiazi and all solar-month branches', () => {

@@ -51,6 +51,7 @@ export function resolveCasting(
   const generals = arrangeGenerals(chart, isDaytime);
   return {
     chart,
+    ...contextPayload(input),
     casting: {
       kind: casting.kind,
       hourBranch: hour,
@@ -68,3 +69,7 @@ export function resolveCasting(
   };
 }
 export type LiurenFoundation = ReturnType<typeof resolveCasting>;
+
+function contextPayload(input: LiurenInput) {
+  return input.castingContext ? { castingContext: input.castingContext } : {};
+}

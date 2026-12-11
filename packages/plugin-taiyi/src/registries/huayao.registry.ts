@@ -71,3 +71,45 @@ export const RENDAO_BRANCH_HUAYAO = [
   { fuxing: ['junji', 'wenchang', 'sishen'], huangenBranch: 2 },
   { fuxing: ['chenji', 'shiji'], huangenBranch: 11 },
 ] as const;
+
+/** Arts 698, facsimile Volume 478 page 48, year-stem columns Jia..Gui.
+ * Kept separate from the day-stem table: the two are not interchangeable.
+ */
+export const RENDAO_YEAR_HUAYAO = {
+  tianyuan_guan: [
+    'xiaoyou',
+    'hostGeneral',
+    'guestGeneral',
+    'xiaoyou',
+    'chenji',
+    'minji',
+    'hostGeneral',
+    'wufu',
+    'wufu',
+    'shiji',
+  ],
+  ganyuan: [
+    'xiaoyou',
+    'guestDeputy',
+    'shiji',
+    'feifu',
+    'junji',
+    'chenji',
+    'hostGeneral',
+    'tianyi',
+    'guestGeneral',
+    'hostDeputy',
+  ],
+  parents: [
+    'guestGeneral',
+    'hostDeputy',
+    'xiaoyou',
+    'guestDeputy',
+    'shiji',
+    'feifu',
+    'chenji',
+    'minji',
+    'hostGeneral',
+    'tianyi',
+  ],
+} as const;

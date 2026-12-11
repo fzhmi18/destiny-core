@@ -1,3 +1,5 @@
+> Historical phase ledger. The current defaults and resolved/unresolved Sprint B items are documented in [Sprint B sources](../../docs/SPRINT_B_SOURCES.md), which supersede the older outstanding-item list below.
+
 # Phase 5B source ledger
 
 Research date: 2026-12-11. This package is an independent implementation. No third-party Qizheng program or licensed astrological interpretation corpus was incorporated.

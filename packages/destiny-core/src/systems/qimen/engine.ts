@@ -1,11 +1,22 @@
-import { required } from '../../primitives/checked.js';
-import type { CanonicalTimeContext, SolarTermCode } from '../../kernel/index.js';
 import {
-  getStemMeta,
-  getWuxingInteraction,
-  getXunkongBranches,
-  type Wuxing,
-} from '../../primitives/index.js';
+  QIMEN_BUREAUS,
+  RING,
+  INSTRUMENTS,
+  PALACE_ELEMENT,
+  STAR_HOME,
+  GATE_HOME,
+  SPIRITS,
+  PALACE_BRANCHES,
+  STEM_GRAVE,
+  PUNISHMENT,
+} from './foundation.registry.js';
+import { QIMEN_STEM_MATRIX, resolveQimenStemPair } from './stems.js';
+export { QIMEN_BUREAUS, QIMEN_STEM_MATRIX };
+import { resolveZhirunCalendar } from './calendar.js';
+import { flyingPlates } from './flying.js';
+import { required } from '../../primitives/checked.js';
+import type { CanonicalTimeContext } from '../../kernel/index.js';
+import { getStemMeta, getWuxingInteraction, getXunkongBranches } from '../../primitives/index.js';
 import { mod, requireInteger } from '../liuyao/engine.js';
 export interface QimenRuleProfile {
   readonly bureauMethod: 'chaibu' | 'zhirun' | 'maoshan';
@@ -17,95 +28,6 @@ export const DEFAULT_QIMEN_PROFILE: QimenRuleProfile = {
   plateMethod: 'zhuanpan',
   centerLodge: 'kun2',
 };
-export const QIMEN_BUREAUS: Record<SolarTermCode, readonly [number, number, number]> = {
-  dongzhi: [1, 7, 4],
-  xiaohan: [2, 8, 5],
-  dahan: [3, 9, 6],
-  lichun: [8, 5, 2],
-  yushui: [9, 6, 3],
-  jingzhe: [1, 7, 4],
-  chunfen: [3, 9, 6],
-  qingming: [4, 1, 7],
-  guyu: [5, 2, 8],
-  lixia: [4, 1, 7],
-  xiaoman: [5, 2, 8],
-  mangzhong: [6, 3, 9],
-  xiazhi: [9, 3, 6],
-  xiaoshu: [8, 2, 5],
-  dashu: [7, 1, 4],
-  liqiu: [2, 5, 8],
-  chushu: [1, 4, 7],
-  bailu: [9, 3, 6],
-  qiufen: [7, 1, 4],
-  hanlu: [6, 9, 3],
-  shuangjiang: [5, 8, 2],
-  lidong: [6, 9, 3],
-  xiaoxue: [5, 8, 2],
-  daxue: [4, 7, 1],
-};
-export const QIMEN_STEM_MATRIX = Array.from({ length: 100 }, (_, i) => {
-  const heaven = Math.floor(i / 10),
-    earth = i % 10;
-  return {
-    key: `${heaven}_${earth}`,
-    heaven,
-    earth,
-    relationship: getWuxingInteraction(getStemMeta(heaven).wuxing, getStemMeta(earth).wuxing),
-    sameStem: heaven === earth,
-    stemCombine: mod(heaven - earth, 10) === 5,
-    clauseKey: `qimen:stem.${heaven}_${earth}` as const,
-    classicalStatus:
-      heaven === 0 || earth === 0 ? 'requires_xun_instrument' : 'pending_edition_collation',
-  };
-});
-const RING = [1, 8, 3, 4, 9, 2, 7, 6];
-const INSTRUMENTS = [4, 5, 6, 7, 8, 9, 3, 2, 1];
-const PALACE_ELEMENT: Record<number, Wuxing> = {
-  1: 'water',
-  2: 'earth',
-  3: 'wood',
-  4: 'wood',
-  5: 'earth',
-  6: 'metal',
-  7: 'metal',
-  8: 'earth',
-  9: 'fire',
-};
-const STAR_HOME: Record<number, string> = {
-  1: 'peng',
-  2: 'rui',
-  3: 'chong',
-  4: 'fu',
-  5: 'qin',
-  6: 'xin',
-  7: 'zhu',
-  8: 'ren',
-  9: 'ying',
-};
-const GATE_HOME: Record<number, string> = {
-  1: 'rest',
-  2: 'death',
-  3: 'injury',
-  4: 'concealment',
-  6: 'open',
-  7: 'alarm',
-  8: 'life',
-  9: 'scenery',
-};
-const SPIRITS = ['chief', 'snake', 'yin', 'harmony', 'tiger', 'tortoise', 'earth', 'heaven'];
-const PALACE_BRANCHES: Record<number, readonly number[]> = {
-  1: [0],
-  2: [7, 8],
-  3: [3],
-  4: [4, 5],
-  5: [],
-  6: [10, 11],
-  7: [9],
-  8: [1, 2],
-  9: [6],
-};
-const STEM_GRAVE = [7, 10, 10, 1, 10, 1, 1, 4, 4, 7];
-const PUNISHMENT: Record<number, number> = { 4: 3, 5: 2, 6: 8, 7: 9, 8: 4, 9: 4 };
 export interface QimenPalace {
   palace: number;
   earthStems: number[];
@@ -121,12 +43,7 @@ export function evaluateQimen(time: CanonicalTimeContext, options: Partial<Qimen
   validateProfile(profile);
   const hour = time.pillars.hour;
   if (!hour) throw new RangeError('Qimen requires a known hour.');
-  const term = time.solarTerms.currentTerm;
-  const dun = term.code === 'dongzhi' || term.termIndex < 11 ? 'yang' : 'yin',
-    sign = dun === 'yang' ? 1 : -1;
-  const yuan = resolveYuan(time, profile);
-  requireInteger(yuan, 0, 2);
-  const bureau = required(QIMEN_BUREAUS[term.code][yuan]);
+  const { calendar, bureauTerm, dun, sign, yuan, bureau } = resolveBureau(time, profile);
   const lodge = profile.centerLodge === 'kun2' || dun === 'yin' ? 2 : 8;
   const outer = (p: number) => (p === 5 ? lodge : p);
   const earth = Array<number>(10).fill(-1);
@@ -138,36 +55,34 @@ export function evaluateQimen(time: CanonicalTimeContext, options: Partial<Qimen
   const chiefHome = earth.indexOf(xunInstrument),
     chiefPalace = outer(chiefHome);
   const hourStem = hour.stemIndex === 0 ? xunInstrument : hour.stemIndex;
-  const chiefTarget = outer(earth.indexOf(hourStem));
-  const starShift = mod(RING.indexOf(chiefTarget) - RING.indexOf(chiefPalace), 8);
-  const gateTarget = outer(mod(chiefHome - 1 + sign * (hour.ganzhiIndex % 10), 9) + 1);
-  const gateShift = mod(RING.indexOf(gateTarget) - RING.indexOf(chiefPalace), 8);
-  const palaces = rotatingPlates(
+  const { chiefTarget, gateTarget, palaces, starShift } = buildPlates(
+    profile,
     earth,
-    starShift,
-    gateShift,
-    chiefTarget,
-    gateTarget,
+    chiefHome,
+    chiefPalace,
     hourStem,
+    hour.ganzhiIndex,
     sign,
     lodge,
   );
   const voids = getXunkongBranches(hour.ganzhiIndex);
   const horse = required([2, 11, 8, 5][hour.branchIndex % 4]);
-  const fuyin = starShift === 0,
-    fanyin = starShift === 4;
+  const { fuyin, fanyin } = platePatterns(palaces, profile.plateMethod, starShift);
   applyPalaceFlags(palaces, voids, horse);
   const { fiveNotMeet, host, guest } = subjectPositions(time, xunInstrument, hourStem, palaces);
   const palaceNetwork = network(palaces);
   return {
     profile,
-    term: term.code,
+    term: bureauTerm,
+    astronomicalTerm: time.solarTerms.currentTerm.code,
+    calendar,
+    ...plateMetadata(profile),
     dun,
     yuan,
     bureau,
     xun,
     xunInstrument,
-    chiefStar: required(STAR_HOME[chiefPalace]),
+    chiefStar: required(STAR_HOME[profile.plateMethod === 'feipan' ? chiefHome : chiefPalace]),
     chiefGate: required(GATE_HOME[chiefPalace]),
     chiefTarget,
     gateTarget,
@@ -182,11 +97,13 @@ export function evaluateQimen(time: CanonicalTimeContext, options: Partial<Qimen
     palaceNetwork,
     stemDecisions: palaces.flatMap((p) =>
       p.heavenStems.flatMap((h) =>
-        p.earthStems.map((e) => ({ palace: p.palace, ...required(QIMEN_STEM_MATRIX[h * 10 + e]) })),
+        p.earthStems.map((e) => ({
+          palace: p.palace,
+          ...resolveQimenStemPair(h, e, xunInstrument),
+        })),
       ),
     ),
     directions: directionHints(palaces),
-    limitations: ['stem_classical_collation_incomplete'],
   };
 }
 
@@ -197,10 +114,6 @@ function validateProfile(profile: QimenRuleProfile) {
     !['kun2', 'kun2_gen8'].includes(profile.centerLodge)
   )
     throw new RangeError('Invalid Qimen profile.');
-  if (profile.bureauMethod === 'zhirun')
-    throw new RangeError('zhirun requires an edition-qualified intercalation calendar.');
-  if (profile.plateMethod === 'feipan')
-    throw new RangeError('feipan requires an edition-qualified nine-gate/spirit profile.');
 }
 
 function applyPalaceFlags(palaces: QimenPalace[], voids: readonly number[], horse: number) {
@@ -325,4 +238,62 @@ function directionHints(palaces: readonly QimenPalace[]) {
       responseBranches: required(PALACE_BRANCHES[p.palace]),
       confidence: 'heuristic' as const,
     }));
+}
+
+function resolveBureau(time: CanonicalTimeContext, profile: QimenRuleProfile) {
+  const calendar = profile.bureauMethod === 'zhirun' ? resolveZhirunCalendar(time) : null;
+  const term = time.solarTerms.currentTerm;
+  const bureauTerm = calendar?.term ?? term.code;
+  const dun = calendar?.dun ?? (term.code === 'dongzhi' || term.termIndex < 11 ? 'yang' : 'yin'),
+    sign = dun === 'yang' ? 1 : -1;
+  const yuan = calendar?.yuan ?? resolveYuan(time, profile);
+  requireInteger(yuan, 0, 2);
+  const bureau = required(QIMEN_BUREAUS[bureauTerm][yuan]);
+  return { calendar, bureauTerm, dun, sign, yuan, bureau };
+}
+
+function buildPlates(
+  profile: QimenRuleProfile,
+  earth: readonly number[],
+  chiefHome: number,
+  chiefPalace: number,
+  hourStem: number,
+  hourIndex: number,
+  sign: number,
+  lodge: number,
+) {
+  const outer = (p: number) => (p === 5 ? lodge : p);
+  const chiefTarget =
+    profile.plateMethod === 'feipan' ? earth.indexOf(hourStem) : outer(earth.indexOf(hourStem));
+  const starShift = mod(RING.indexOf(chiefTarget) - RING.indexOf(chiefPalace), 8);
+  const gateTarget = outer(mod(chiefHome - 1 + sign * (hourIndex % 10), 9) + 1);
+  const gateShift = mod(RING.indexOf(gateTarget) - RING.indexOf(chiefPalace), 8);
+  const palaces =
+    profile.plateMethod === 'feipan'
+      ? flyingPlates(earth, chiefHome, chiefTarget, gateTarget, hourStem, sign, lodge)
+      : rotatingPlates(earth, starShift, gateShift, chiefTarget, gateTarget, hourStem, sign, lodge);
+  return { chiefTarget, gateTarget, palaces, starShift };
+}
+
+function plateMetadata(profile: QimenRuleProfile) {
+  const flying = profile.plateMethod === 'feipan';
+  return {
+    plateConvention: flying ? 'project_luoshu_skip_center_gates_v1' : 'rotating_lodged_center',
+    limitations: [
+      'classical_symbols_not_observed_outcomes',
+      ...(flying ? ['project_flying_convention_not_complete_tao_edition'] : []),
+    ],
+  };
+}
+
+function platePatterns(
+  palaces: readonly QimenPalace[],
+  method: QimenRuleProfile['plateMethod'],
+  shift: number,
+) {
+  if (method === 'zhuanpan') return { fuyin: shift === 0, fanyin: shift === 4 };
+  return {
+    fuyin: palaces.every((p) => p.stars.every((star) => star === STAR_HOME[p.palace])),
+    fanyin: palaces.every((p) => p.stars.every((star) => star === STAR_HOME[10 - p.palace])),
+  };
 }

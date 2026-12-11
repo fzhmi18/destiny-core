@@ -5,6 +5,7 @@ import { mod } from './math.js';
 import { TAIYI_PATTERN_REGISTRY } from './registries/patterns.registry.js';
 import type { GeometryPredicate, TaiyiRole } from './registries/patterns.registry.js';
 import { taiyiStrategicState } from './strategy.js';
+import { classicalTaiyiAdvantage } from './classical-advantage.js';
 
 export interface TaiyiPosition {
   readonly ring: number | null;
@@ -118,6 +119,7 @@ export function evaluateTaiyiStrategy(
     hostMinusGuestCount: delta,
     countAdvantage: delta === null ? 'unknown' : advantage(delta),
     classicalWinner: null,
+    classicalAdvantage: classicalTaiyiAdvantage(counts, geometry.hits),
     stateMachine: taiyiStrategicState(geometry.hits),
     actionSignals: [
       ...(families.has('qiu') || families.has('guan')

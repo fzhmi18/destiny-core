@@ -1,3 +1,5 @@
+> Historical phase ledger. The current defaults and resolved/unresolved Sprint B items are documented in [Sprint B sources](../../docs/SPRINT_B_SOURCES.md), which supersede the older outstanding-item list below.
+
 # Taiyi clean-room source record
 
 Consulted 2026-12-11 (Asia/Shanghai). Only original public-domain text and numerical

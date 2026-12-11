@@ -195,6 +195,16 @@ const CONDITIONS: Readonly<Record<number, Predicate>> = {
   90: all(eq('method', 'fanyin'), eq('firstVoid', true), eq('middleVoid', true)),
   91: all(eq('dayGeneral', 'tiger'), eq('dayUpperRel', 'controlled_by')),
   92: all(eq('dayGeneral', 'dragon'), same('dayUpper', 'shengqi')),
+  93: eq('context.transmissionSelectionDisputed', true),
+  94: all(
+    any(eq('context.objective', 'seek'), eq('context.objective', 'avoid')),
+    any(eq('firstVoid', true), eq('middleVoid', true), eq('lastVoid', true)),
+  ),
+  95: eq('context.apparentHexagramControlsSubject', true),
+  97: all(eq('context.transmissionRelevant', false), hasField('active', 'context.categoryBranch')),
+  98: eq('context.unsolicitedCategoryObserved', true),
+  99: all(eq('context.repeatedQuestion', true), eq('context.auspiciousSignsObserved', true)),
+  100: all(eq('context.disasterAlreadyOccurred', true), eq('context.ominousSignsObserved', true)),
   96: any(eq('firstVoid', true), eq('middleVoid', true), eq('lastVoid', true)),
 };
 export const BIFA_REGISTRY: readonly BifaRule[] = Array.from({ length: 100 }, (_, i) => ({
@@ -202,8 +212,5 @@ export const BIFA_REGISTRY: readonly BifaRule[] = Array.from({ length: 100 }, (_
   ruleId: `liuren.bifa.${String(i + 1).padStart(3, '0')}`,
   clauseKey: `liuren:bifa.${String(i + 1).padStart(3, '0')}`,
   sourceSection: `daquan.${i < 50 ? 11 : 12}.bifa.${i + 1}`,
-  when: CONDITIONS[i + 1] ?? {
-    op: 'context_required',
-    reason: 'Interpretive or variant-specific conditions require separately collated context.',
-  },
+  when: CONDITIONS[i + 1] as Predicate,
 }));

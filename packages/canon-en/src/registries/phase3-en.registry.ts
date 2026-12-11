@@ -121,37 +121,6 @@ const images: readonly [string, string][] = [
 ];
 for (const [code, summary] of images)
   add(`meihua:image.${code}`, SOURCES.meihua as string, code, summary, 'source_verified');
-const elements = [
-  'wood',
-  'wood',
-  'fire',
-  'fire',
-  'earth',
-  'earth',
-  'metal',
-  'metal',
-  'water',
-  'water',
-];
-for (let h = 0; h < 10; h++)
-  for (let e = 0; e < 10; e++)
-    add(
-      `qimen:stem.${h}_${e}`,
-      SOURCES.qimen as string,
-      `Heaven ${h} over earth ${e}`,
-      `Directed ${elements[h]} over ${elements[e]} lookup. This is a structural index, not a collated classical verdict. Jia requires its xun instrument; do not substitute a fixed Wu in every xun.`,
-      'pending_collation',
-    );
-const stars = ['water', 'earth', 'wood', 'wood', 'earth', 'metal', 'metal', 'earth', 'fire'];
-for (let m = 1; m <= 9; m++)
-  for (let w = 1; w <= 9; w++)
-    add(
-      `fengshui:pair.${m}_${w}`,
-      SOURCES.fengshui as string,
-      `Mountain ${m}, water ${w}`,
-      `Ordered ${stars[m - 1]} and ${stars[w - 1]} pair. Timeliness uses the observation period. Terrain is required for interpretation; the full classical double-star text is not yet collated.`,
-      'pending_collation',
-    );
 for (const activity of ['marriage', 'opening', 'earthwork', 'moving', 'contract', 'travel'])
   add(
     `almanac:activity.${activity}`,

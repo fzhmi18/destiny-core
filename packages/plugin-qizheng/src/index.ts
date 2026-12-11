@@ -18,6 +18,9 @@ export * from './spirits.js';
 export * from './event-search.js';
 export * from './events.js';
 export * from './dignities.js';
+export * from './baselines.js';
+export * from './registries/baselines.registry.js';
+export * from './registries/dignities.registry.js';
 /** @deprecated Use QizhengRuleProfileSchema. */
 export { QizhengRuleProfileSchema as QizhengOptionsSchema } from './profile.js';
 export type { QizhengRuleProfile as QizhengOptions } from './profile.js';

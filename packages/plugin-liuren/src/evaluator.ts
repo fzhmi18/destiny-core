@@ -6,6 +6,8 @@ import { evaluatePredicate } from './predicate.js';
 import type { LiurenFacts, PredicateResult } from './predicate.js';
 import { BIFA_REGISTRY } from './registries/bifa.registry.js';
 import { LIUREN_PATTERN_REGISTRY } from './registries/patterns.registry.js';
+import { castingContextFacts } from './context.js';
+import type { LiurenCastingContext } from './context.js';
 
 export interface LiurenRuleHit {
   readonly ruleId: string;
@@ -16,11 +18,15 @@ export interface LiurenRuleHit {
 function evidence(fields: readonly string[], facts: LiurenFacts): LiurenFacts {
   return Object.fromEntries(fields.map((key) => [key, facts[key] ?? null]));
 }
-export function evaluateLiurenRules(foundation: LiurenFoundation) {
+export function evaluateLiurenRules(
+  foundation: LiurenFoundation,
+  castingContext: LiurenCastingContext | undefined = foundation.castingContext,
+) {
   const base: LiurenFacts = {
     ...collectLiurenFacts(foundation),
     ...extendedFacts(foundation),
     ...bifaStructuralFacts(foundation),
+    ...castingContextFacts(castingContext),
   };
   const patterns = LIUREN_PATTERN_REGISTRY.map((rule) => ({
     rule,
@@ -52,7 +58,10 @@ export function evaluateLiurenRules(foundation: LiurenFoundation) {
   ) =>
     items.map((p) => ({
       ruleId: p.rule.ruleId ?? `liuren.pattern.${p.rule.code}`,
-      status: p.status,
+      status: p.fields.some((f) => f.startsWith('context.') && facts[f] === undefined)
+        ? ('missing_context' as const)
+        : p.status,
+      missingFields: p.fields.filter((field) => facts[field] === undefined),
     }));
   return {
     method: foundation.chart.transmission.method,

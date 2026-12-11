@@ -1,0 +1,9 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+······························································································································································································
+
+ Test Files  11 passed (11)
+      Tests  190 passed (190)
+   Start at  16:47:38
+   Duration  6.47s (transform 2.88s, setup 0ms, collect 15.36s, tests 1.71s, environment 2ms, prepare 4.69s)

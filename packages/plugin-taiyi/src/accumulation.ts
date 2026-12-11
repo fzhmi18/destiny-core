@@ -42,13 +42,7 @@ export function accumulateTaiyi(time: CanonicalTimeContext, profile: TaiyiRulePr
     1,
     Number.MAX_SAFE_INTEGER,
   );
-  // The L0 day pillar supplies rollover policy; the absolute daily anchor remains openly uncollated.
-  const midnight = new Date(0);
-  midnight.setUTCFullYear(date.year, date.month - 1, date.day);
-  const civilDay = Math.floor(midnight.getTime() / 86400000) + 2440588;
-  const rawDays = civilDay + profile.dayEpochOffset;
-  const dayAlignment = mod(time.pillars.day.ganzhiIndex - mod(rawDays - 1, 60) + 30, 60) - 30;
-  const days = integer(rawDays + dayAlignment, 1, Number.MAX_SAFE_INTEGER);
+  const { civilDay, dayOffset, rawDays, dayAlignment, days } = accumulatedDays(time, profile);
   const hourBranch = time.pillars.hour?.branchIndex ?? null;
   const hours =
     hourBranch === null
@@ -70,7 +64,10 @@ export function accumulateTaiyi(time: CanonicalTimeContext, profile: TaiyiRulePr
     yearInJi: selected === null ? null : mod(selected - 1, 60) + 1,
     yuan: selected === null ? null : Math.floor(mod(selected - 1, 360) / 72) + 1,
     activeBranch: selectedBranch(time, profile, ceYear),
-    dayAnchorStatus: 'pending_historical_anchor_collation',
+    dayAnchorEpoch: profile.dayAnchorEpoch,
+    dayAnchorStatus:
+      profile.dayEpochOffset === undefined ? profile.dayAnchorEpoch.calibration : 'custom_offset',
+    observabilityLimitations: ['ancient_lunar_day_equivalence_disputed', 'L0_rollover_adaptation'],
     ledger: [
       {
         formula: 'CE year + explicit epoch offset',
@@ -83,8 +80,9 @@ export function accumulateTaiyi(time: CanonicalTimeContext, profile: TaiyiRulePr
         result: months,
       },
       {
-        formula: 'civil JDN + explicit candidate ancient offset',
-        operands: [civilDay, profile.dayEpochOffset],
+        formula:
+          'civil JDN + (anchor accumulated day - anchor civil JDN), or explicit custom offset',
+        operands: [civilDay, dayOffset],
         result: rawDays,
       },
       {
@@ -142,4 +140,19 @@ function resolveEpoch(profile: TaiyiRuleProfile) {
 function requireHour(profile: TaiyiRuleProfile, hours: number | null) {
   if (profile.calcMode === 'hour' && hours === null)
     throw new RangeError('Hour mode requires a known L0 hour.');
+}
+
+function accumulatedDays(time: CanonicalTimeContext, profile: TaiyiRuleProfile) {
+  const date = time.effectiveSolarDate;
+  // L0 supplies rollover policy; historical calendar equivalence remains an explicit limitation.
+  const midnight = new Date(0);
+  midnight.setUTCFullYear(date.year, date.month - 1, date.day);
+  const civilDay = Math.floor(midnight.getTime() / 86400000) + 2440588;
+  const dayOffset =
+    profile.dayEpochOffset ??
+    profile.dayAnchorEpoch.accumulatedDay - profile.dayAnchorEpoch.civilJdn;
+  const rawDays = civilDay + dayOffset;
+  const dayAlignment = mod(time.pillars.day.ganzhiIndex - mod(rawDays - 1, 60) + 30, 60) - 30;
+  const days = integer(rawDays + dayAlignment, 1, Number.MAX_SAFE_INTEGER);
+  return { civilDay, dayOffset, rawDays, dayAlignment, days };
 }

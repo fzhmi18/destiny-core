@@ -25,7 +25,7 @@ it('conserves earth instruments, rotating stars, eight gates and eight spirits',
   expect(c.palaces.flatMap((p) => p.spirits)).toHaveLength(8);
   expect(c.palaces.flatMap((p) => p.heavenStems)).toHaveLength(9);
 });
-it('rejects missing hour and unsupported school calendar instead of relabeling chaibu', () => {
+it('rejects missing hour and runs the explicit intercalation calendar', () => {
   expect(() => evaluateQimen({ ...time, pillars: { ...time.pillars, hour: null } })).toThrow();
-  expect(() => evaluateQimen(time, { bureauMethod: 'zhirun' })).toThrow('zhirun');
+  expect(evaluateQimen(time, { bureauMethod: 'zhirun' }).calendar?.method).toBe('zhirun');
 });

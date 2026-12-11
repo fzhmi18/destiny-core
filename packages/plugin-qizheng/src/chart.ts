@@ -18,6 +18,7 @@ import {
 } from './registries/foundation.registry.js';
 import type { QizhengStar } from './registries/foundation.registry.js';
 import { arrangeQizhengSpirits } from './spirits.js';
+import { mansionBaselineAtUtc } from './baselines.js';
 
 const mansionLord = (index: number): QizhengStar => {
   const code = getMansion28(index).luminary;
@@ -64,7 +65,8 @@ export function classifyMotion(
   };
 }
 function buildFoundationChart(time: CanonicalTimeContext, raw: QizhengRuleProfile) {
-  const p = QizhengRuleProfileSchema.parse(raw);
+  const parsed = QizhengRuleProfileSchema.parse(raw);
+  const p = profileAtTime(parsed, time.utcEpochMs);
   if (!time.hourKnown || !time.pillars.hour)
     throw new RangeError('Qizheng requires a known birth hour.');
   if (!time.trueSolarAudit.applied) throw new RangeError('Qizheng requires L0 true solar time.');
@@ -117,6 +119,10 @@ function buildFoundationChart(time: CanonicalTimeContext, raw: QizhengRuleProfil
       ...(!p.ziqiEpoch ? ['ziqi_standard_epoch'] : []),
     ],
   };
+}
+function profileAtTime(p: QizhengRuleProfile, utcMs: number): QizhengRuleProfile {
+  const table = p.mansionRegistry;
+  return { ...p, mansionRegistry: table ? mansionBaselineAtUtc(table, utcMs) : null };
 }
 export type QizhengFoundation = ReturnType<typeof buildFoundationChart>;
 export function buildQizhengChart(time: CanonicalTimeContext, raw: QizhengRuleProfile) {

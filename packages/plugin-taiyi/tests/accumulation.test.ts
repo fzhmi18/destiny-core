@@ -7,6 +7,30 @@ const time = resolveCanonicalTimeContext({
   latitudeDeg: 31.23,
   longitudeDeg: 121.47,
 });
+it('publishes a configurable daily calibration and advances continuously across its anchor', () => {
+  const anchor = resolveCanonicalTimeContext({
+    localIso: '2000-01-07T12:00:00',
+    ianaTimeZone: 'Asia/Shanghai',
+    latitudeDeg: 30,
+    longitudeDeg: 120,
+    useTrueSolarTime: false,
+  });
+  const profile = TaiyiRuleProfileSchema.parse({ calcMode: 'day' });
+  const a = accumulateTaiyi(anchor, profile);
+  expect(a.days).toBe(708047281);
+  expect(a.bureau).toBe(1);
+  expect(a.dayAnchorEpoch.civilJdn).toBe(2451551);
+  expect(a.dayAnchorStatus).toBe('explicit_modern_calibration');
+  const b = accumulateTaiyi(
+    anchor,
+    TaiyiRuleProfileSchema.parse({
+      calcMode: 'day',
+      dayAnchorEpoch: { ...profile.dayAnchorEpoch, accumulatedDay: 708047641 },
+    }),
+  );
+  expect(b.days - a.days).toBe(360);
+  expect(b.bureau).toBe(a.bureau);
+});
 it('makes the year offset and each quotient/remainder public', () => {
   const a = accumulateTaiyi(time, TaiyiRuleProfileSchema.parse({}));
   expect(a.years).toBe(10155941);

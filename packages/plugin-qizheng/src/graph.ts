@@ -192,7 +192,11 @@ function foundationNodes(chart: QizhengChart): GraphNode[] {
         },
         ...chart.huayao.map((h) => h.ruleRef),
       ],
-      clauseKeys: chart.huayao.map((h) => `qizheng:huayao.${h.stemIndex}.${h.role}` as const),
+      clauseKeys: [
+        'qizheng:baseline.mansions',
+        'qizheng:baseline.ziqi',
+        ...chart.huayao.map((h) => `qizheng:huayao.${h.stemIndex}.${h.role}` as const),
+      ],
     },
   ];
   nodes.push(

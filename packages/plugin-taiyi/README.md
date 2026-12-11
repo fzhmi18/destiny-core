@@ -34,7 +34,8 @@ There are no Node built-ins, network access, additional dependencies or AGPL cod
 | `middlePalacePolicy` | `skip_five`; `include_five` is an uncollated variant, returns null counts when Taiyi occupies five |
 | `dunPolicy` | `winter_summer_solstice`; half-open intervals switch at the L0 UTC event, without rounding to a calendar day |
 | `yearBoundary` | `lichun`; optional `civil_january` |
-| `dayEpochOffset` | 705,595,730, openly marked pending historical-anchor collation; nearest sexagenary adjustment follows L0 day-rollover policy and is recorded |
+| `dayAnchorEpoch` | Explicit modern calibration: Gregorian 2000-01-07, JDN 2451551, accumulated day 708047281; date and sexagenary phase validated |
+| `dayEpochOffset` | Optional deprecated custom override; otherwise derives 705595730 from the published daily anchor; L0 rollover adaptation remains recorded |
 | `countDirection` | `classical_clockwise`; `follow_dun` explicitly enables reversed Yin count traversal as a variant |
 | `longCountThreshold` | 16 as requested; 11 selects the different Jinjing v6 threshold |
 | `geometrySchool` | `jinjing_v3` or `rendao_698`; compound predicates retain their different source definitions |
@@ -122,3 +123,7 @@ Legacy `accumulationScale` must agree with `calcMode`; `enableRendaoNatal: true`
 `life_chart`. Unknown keys and obsolete `epochConstantSchool` options are rejected.
 
 License: MIT.
+
+## Sprint B additions
+
+The three year-stem Huayao rows are separately transcribed from facsimile page 48 and evaluated with the actual natal year stem. Strategy now includes structured `classicalAdvantage` count and obstruction evidence, plus a separate modern operational state. Obstruction does not establish a classical draw or winner. See [sources and exact limitations](../../docs/SPRINT_B_SOURCES.md).

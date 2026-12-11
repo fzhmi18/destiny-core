@@ -1,14 +1,18 @@
 import { z } from 'zod';
 import { MANSIONS_28 } from 'destiny-core/primitives';
 import {
-  DONGWEI_YEARS,
-  GUOLAO_HUAYAO_TABLE,
-  QIZHENG_STARS,
-} from './registries/foundation.registry.js';
+  QING_MANSION_BASELINE,
+  QING_ZIQI_EPOCH,
+  PROJECT_DONGWEI_YEARS,
+  PROJECT_ZHULUO_RATES,
+} from './registries/baselines.registry.js';
+import { GUOLAO_DIGNITY_BASELINE } from './registries/dignities.registry.js';
+import { ancientMansionBaseline } from './baselines.js';
+import { GUOLAO_HUAYAO_TABLE, QIZHENG_STARS } from './registries/foundation.registry.js';
 
 const degree = z.number().finite().min(0).lt(360);
 const positive = z.number().finite().positive();
-const status = z.enum(['source_verified', 'custom', 'pending_collation']);
+const status = z.enum(['source_verified', 'source_transcribed', 'custom', 'pending_collation']);
 export const MansionBoundarySchema = z
   .object({
     code: z.string().min(1),
@@ -21,6 +25,10 @@ export const MansionRegistrySchema = z
     source: z.string().min(1),
     calibrationStatus: status,
     coordinateFrame: z.enum(['tropical_ecliptic_of_date', 'fixed_sidereal']),
+    epochUtcIso: z.string().datetime().optional(),
+    precessionArcsecondsPerYear: z.number().finite().optional(),
+    appliedPrecessionArcseconds: z.number().int().safe().optional(),
+    limitations: z.array(z.string()).optional(),
     boundaries: z.array(MansionBoundarySchema).length(28),
   })
   .strict()
@@ -84,7 +92,7 @@ export const QizhengRuleProfileSchema = z
     siderealOffsetSource: z.string().min(1),
     nodePolicy: z.enum(['true_node', 'mean_node']),
     lilithPolicy: z.enum(['true_apogee', 'mean_apogee']),
-    ziqiEpochPolicy: z.enum(['guolao_standard_28y', 'custom_epoch']),
+    ziqiEpochPolicy: z.enum(['guolao_standard_28y', 'qing_1743_calibration', 'custom_epoch']),
     ziqiEpoch: ZiqiEpochSchema.nullable(),
     huayaoTable: HuayaoTableSchema,
     huayaoSource: z.string().min(1),
@@ -102,11 +110,12 @@ export const QizhengRuleProfileSchema = z
           })
           .strict()
           .nullable(),
-        startRule: z.enum(['pending_collation', 'explicit_entry_age']),
+        startRule: z.enum(['pending_collation', 'explicit_entry_age', 'project_degree_fraction']),
         yearDays: positive,
         annualTableHorizonYears: z.number().int().min(1).max(200),
         zhuluoRatesDegPerYear: z.array(positive).length(3).nullable(),
         zhuluoStartsDeg: z.array(degree).length(3).nullable(),
+        zhuluoStartsBasis: z.enum(['absolute', 'life_relative']).default('absolute'),
         source: z.string().min(1),
       })
       .strict(),
@@ -136,11 +145,11 @@ export const QizhengRuleProfileSchema = z
   })
   .strict()
   .superRefine((p, ctx) => {
-    if (p.ziqiEpochPolicy === 'custom_epoch' && !p.ziqiEpoch)
+    if (p.ziqiEpochPolicy !== 'guolao_standard_28y' && !p.ziqiEpoch)
       ctx.addIssue({
         code: 'custom',
         path: ['ziqiEpoch'],
-        message: 'custom_epoch requires a complete explicit epoch.',
+        message: 'Selected Ziqi policy requires a complete explicit epoch.',
       });
     if (
       p.limits.startRule === 'explicit_entry_age' &&
@@ -190,29 +199,31 @@ function validateCoordinateFrame(
 }
 export type QizhengRuleProfile = z.infer<typeof QizhengRuleProfileSchema>;
 export const DEFAULT_QIZHENG_PROFILE: QizhengRuleProfile = {
-  profileId: 'qizheng:guolao:pending-collation:v1',
+  profileId: 'qizheng:qing_transcript:project_limits:v2',
   zodiacAndMansionBasis: 'tropical_yixiang_mansion',
-  mansionRegistry: null,
+  mansionRegistry: QING_MANSION_BASELINE,
   siderealOffsetDeg: 0,
   siderealOffsetSource: 'tropical equinox of date; no sidereal shift',
   nodePolicy: 'true_node',
   lilithPolicy: 'true_apogee',
-  ziqiEpochPolicy: 'guolao_standard_28y',
-  ziqiEpoch: null,
+  ziqiEpochPolicy: 'qing_1743_calibration',
+  ziqiEpoch: QING_ZIQI_EPOCH,
   huayaoTable: GUOLAO_HUAYAO_TABLE.map((row) => [...row]),
   huayaoSource: 'guolao_xingzong:tiangan_huayao_zhengge',
-  dignityRules: [],
-  limitSystem: 'dongwei',
+  dignityRules: GUOLAO_DIGNITY_BASELINE,
+  limitSystem: 'both',
   limits: {
-    dongweiYears: [...DONGWEI_YEARS],
+    dongweiYears: [...PROJECT_DONGWEI_YEARS],
     entryAgeYears: null,
-    entryAgeModel: null,
-    startRule: 'pending_collation',
+    entryAgeModel: { referenceDegree: 0, yearsAtReference: 15, yearsPerDegree: -0.5 },
+    startRule: 'project_degree_fraction',
     yearDays: 365.25,
     annualTableHorizonYears: 120,
-    zhuluoRatesDegPerYear: null,
-    zhuluoStartsDeg: null,
-    source: 'guolao_xingzong:dongwei_limit_song; start and zhuluo pending_collation',
+    zhuluoRatesDegPerYear: [...PROJECT_ZHULUO_RATES],
+    zhuluoStartsDeg: [0, 120, 240],
+    zhuluoStartsBasis: 'life_relative',
+    source:
+      'project:v1; Dongwei wealth 4.5 (verse variant 5); fractional entry; three linear 28-year comparison paths, not historical Zhuluo',
   },
   motion: {
     stationaryDegPerDay: 0.01,
@@ -244,3 +255,9 @@ export const QizhengInputSchema = z
   })
   .strict();
 export type QizhengInput = z.infer<typeof QizhengInputSchema>;
+export const ANCIENT_QIZHENG_PROFILE: QizhengRuleProfile = {
+  ...DEFAULT_QIZHENG_PROFILE,
+  profileId: 'qizheng:ancient_normalized_project:v1',
+  zodiacAndMansionBasis: 'ancient_fixed_mansion',
+  mansionRegistry: ancientMansionBaseline(),
+};

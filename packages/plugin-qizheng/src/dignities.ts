@@ -26,13 +26,18 @@ export function evaluateConfiguredDignities(chart: QizhengChart, star: StarPosit
       state: rule.state,
       source: rule.source,
       calibrationStatus: rule.calibrationStatus,
+      clauseKey: `qizheng:dignity.${rule.star}.${rule.state}` as const,
       matched: evaluateDignityRule(rule, star),
     }));
   return {
     audit,
     states: (['shengdian', 'rumiao', 'wang', 'xi', 'le', 'xian'] as const).map((state) => {
       const rules = audit.filter((r) => r.state === state);
-      return { state, matched: rules.length ? matchState(rules) : null };
+      return {
+        state,
+        matched: rules.length ? matchState(rules) : false,
+        coverage: rules.length ? 'registered' : 'not_asserted_in_selected_passages',
+      };
     }),
   };
 }

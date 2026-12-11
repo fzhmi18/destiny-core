@@ -8,7 +8,7 @@ it('provides matching bilingual transformation and landing index keys with hones
   const zh = createCanonZhLoader(),
     en = createCanonEnLoader();
   const keys = zh.keys().filter((k) => k.startsWith('qizheng:'));
-  expect(keys.length).toBe(552);
+  expect(keys.length).toBe(621);
   expect(
     en
       .keys()

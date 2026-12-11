@@ -90,6 +90,7 @@ it('executes explicit degree-folding and three paths without assigning them an u
       startRule: 'explicit_entry_age',
       entryAgeModel: { referenceDegree: 0, yearsAtReference: 10, yearsPerDegree: 1 / 3 },
       zhuluoStartsDeg: [0, 120, 240],
+      zhuluoStartsBasis: 'absolute',
       zhuluoRatesDegPerYear: [1, 2, 3],
     },
   });

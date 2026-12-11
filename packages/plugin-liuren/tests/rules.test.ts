@@ -1,3 +1,4 @@
+import { required } from '../../destiny-core/src/primitives/checked.js';
 import { describe, expect, it } from 'vitest';
 import { createCanonZhLoader } from '@destiny-core/canon-zh';
 import { createCanonEnLoader } from '@destiny-core/canon-en';
@@ -44,6 +45,66 @@ function foundation(
 const hits = (day: number, offset: number) =>
   evaluateLiurenRules(foundation(day, offset)).hits.map((h) => h.ruleId);
 describe('Declarative registry and source derived Bifa conditions', () => {
+  it('evaluates Bifa 94 only when a stated objective meets an actual transmission void', () => {
+    const candidates = Array.from({ length: 12 }, (_, offset) => foundation(0, offset));
+    const withVoid = required(
+      candidates.find((f) => {
+        const r = evaluateLiurenRules(f);
+        return r.facts.firstVoid || r.facts.middleVoid || r.facts.lastVoid;
+      }),
+    );
+    const noVoid = required(
+      candidates.find((f) => {
+        const r = evaluateLiurenRules(f);
+        return !r.facts.firstVoid && !r.facts.middleVoid && !r.facts.lastVoid;
+      }),
+    );
+    for (const objective of ['seek', 'avoid'] as const) {
+      const yes = evaluateLiurenRules(withVoid, { objective });
+      const no = evaluateLiurenRules(noVoid, { objective });
+      expect(
+        yes.hits.find((h) => h.ruleId === 'liuren.bifa.094')?.evidence['context.objective'],
+      ).toBe(objective);
+      expect(no.bifaAudit.find((h) => h.ruleId === 'liuren.bifa.094')?.status).toBe('not_matched');
+    }
+  });
+  it('evaluates contextual Bifa rules with absent, positive and negative context', () => {
+    const f = foundation(0, 0);
+    const context = {
+      transmissionSelectionDisputed: true,
+      objective: 'avoid' as const,
+      apparentHexagramControlsSubject: true,
+      transmissionRelevant: false,
+      categoryBranch: required(f.chart.lessons[0]).upper,
+      unsolicitedCategoryObserved: true,
+      repeatedQuestion: true,
+      auspiciousSignsObserved: true,
+      disasterAlreadyOccurred: true,
+      ominousSignsObserved: true,
+    };
+    const numbers = [93, 94, 95, 97, 98, 99, 100];
+    const id = (n: number) => `liuren.bifa.${String(n).padStart(3, '0')}`;
+    const missing = evaluateLiurenRules(f);
+    for (const n of numbers)
+      expect(missing.bifaAudit.find((r) => r.ruleId === id(n))?.status).toBe('missing_context');
+    const positive = evaluateLiurenRules(f, context);
+    for (const n of [93, 95, 97, 98, 99, 100]) {
+      const hit = positive.hits.find((r) => r.ruleId === id(n));
+      expect(hit, id(n)).toBeDefined();
+      expect(Object.keys(required(hit).evidence).some((k) => k.startsWith('context.'))).toBe(true);
+    }
+    const negative = evaluateLiurenRules(f, {
+      ...context,
+      transmissionSelectionDisputed: false,
+      apparentHexagramControlsSubject: false,
+      transmissionRelevant: true,
+      unsolicitedCategoryObserved: false,
+      repeatedQuestion: false,
+      disasterAlreadyOccurred: false,
+    });
+    for (const n of [93, 95, 97, 98, 99, 100])
+      expect(negative.bifaAudit.find((r) => r.ruleId === id(n))?.status).toBe('not_matched');
+  });
   it('registers 100 unique Bifa entries and at least 30 derivative patterns with bilingual canon', () => {
     expect(BIFA_REGISTRY).toHaveLength(100);
     expect(new Set(BIFA_REGISTRY.map((r) => r.number)).size).toBe(100);

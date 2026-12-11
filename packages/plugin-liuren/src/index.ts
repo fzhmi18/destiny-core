@@ -12,4 +12,6 @@ export * from './invariants.js';
 export * from './plugin.js';
 export * from './workbench.js';
 export { BIFA_REGISTRY } from './registries/bifa.registry.js';
+export { LiurenCastingContextSchema, castingContextFacts } from './context.js';
+export type { LiurenCastingContext } from './context.js';
 export { LIUREN_PATTERN_REGISTRY } from './registries/patterns.registry.js';
