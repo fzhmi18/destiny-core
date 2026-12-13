@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { taiyiPalaceRingIndex, taiyiSlotPalace } from './chart.js';
 import type { TaiyiLayout } from './chart.js';
 import { integer, mod } from './math.js';
@@ -40,7 +41,8 @@ export function computeTaiyiCount(
   threshold: 11 | 16 = 16,
 ) {
   integer(start, 0, 15);
-  if (direction !== 1 && direction !== -1) throw new RangeError('Count direction must be 1 or -1.');
+  if (direction !== 1 && direction !== -1)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Count direction must be 1 or -1.');
   const target = taiyiPalaceRingIndex(palace);
   const ledger: { ringIndex: number; contribution: number; runningTotal: number; rule: string }[] =
     [];

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { CanonicalTimeContext } from '../../kernel/index.js';
 import { adaptIztro, type IztroChart } from './adapter.js';
 import { DEFAULT_ZIWEI_PROFILE, type ZiweiRuleProfile, type ZiweiStem } from './profile.js';
@@ -9,7 +10,8 @@ export function computeZiweiOverlays(
   gender: 'male' | 'female',
   profile: ZiweiRuleProfile = DEFAULT_ZIWEI_PROFILE,
 ) {
-  if (target.utcEpochMs < natal.utcEpochMs) throw new RangeError('Overlay date precedes birth.');
+  if (target.utcEpochMs < natal.utcEpochMs)
+    throw new DestinyValidationError('ERR_INVALID_OVERLAY', 'Overlay date precedes birth.');
   const chart = adaptIztro(natal, gender, profile);
   const date = target.effectiveSolarDate;
   const horoscope = chart

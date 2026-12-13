@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { taiyiPalaceRingIndex } from './chart.js';
 import type { TaiyiDun } from './chart.js';
 import type { TaiyiThreeCounts } from './counts.js';
@@ -12,7 +13,8 @@ export function arrangeTaiyiDoorPlate(anchor: number, duty: string) {
   if (anchor === 5)
     return { anchor, available: false, reason: 'central_palace_has_no_direction', placements: [] };
   const dutyIndex = TAIYI_DOORS.findIndex((d) => d === duty);
-  if (dutyIndex < 0) throw new RangeError('Unknown Taiyi duty door.');
+  if (dutyIndex < 0)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Unknown Taiyi duty door.');
   const start = taiyiPalaceRingIndex(anchor) / 2;
   return {
     anchor,

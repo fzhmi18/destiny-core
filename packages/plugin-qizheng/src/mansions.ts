@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { required } from './checked.js';
 import { Ecliptic, Vector, MakeTime } from 'astronomy-engine';
 import { getMansion28, normalizeDegrees360 as norm } from 'destiny-core/primitives';
@@ -6,7 +7,8 @@ import type { MansionRegistry } from './profile.js';
 
 /** DMS display uses truncation: rounding must never move a body across a boundary. */
 export function degreesToDms(degrees: number) {
-  if (!Number.isFinite(degrees) || degrees < 0) throw new RangeError('Invalid DMS angle.');
+  if (!Number.isFinite(degrees) || degrees < 0)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid DMS angle.');
   const arcseconds = Math.floor(degrees * 3600 + 1e-9);
   return {
     degrees: Math.floor(arcseconds / 3600),
@@ -15,7 +17,8 @@ export function degreesToDms(degrees: number) {
   };
 }
 export function locateMansion(longitudeDeg: number, raw: MansionRegistry) {
-  if (!Number.isFinite(longitudeDeg)) throw new RangeError('Nonfinite mansion longitude.');
+  if (!Number.isFinite(longitudeDeg))
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Nonfinite mansion longitude.');
   const table = MansionRegistrySchema.parse(raw),
     rawPosition = norm(longitudeDeg) * 3600;
   // Absorb only binary conversion noise (< 0.1 microarcsecond), not display rounding.
@@ -40,7 +43,7 @@ export function locateMansion(longitudeDeg: number, raw: MansionRegistry) {
         registryId: table.registryId,
       };
   }
-  throw new RangeError('No mansion segment contains position.');
+  throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'No mansion segment contains position.');
 }
 export interface DistanceStarJ2000 {
   readonly mansionCode: string;
@@ -65,7 +68,10 @@ export function mansionRegistryFromJ2000(params: {
       !Number.isFinite(s.decDeg) ||
       Math.abs(s.decDeg) > 90
     )
-      throw new RangeError('Invalid distance-star J2000 coordinates.');
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        'Invalid distance-star J2000 coordinates.',
+      );
     const ra = (s.raHours * Math.PI) / 12,
       dec = (s.decDeg * Math.PI) / 180;
     const position = Ecliptic(

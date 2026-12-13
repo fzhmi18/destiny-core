@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type { CangganTableSchool, ChangshengYinRule, CoPalaceRule } from '../types/index.js';
 import { getStemMeta, getWuxingInteraction, type Wuxing } from './wuxing-ganzhi.js';
 
@@ -148,7 +149,10 @@ export function findStemByShishen(dayMasterStemIndex: number, shishen: ShishenCo
       return s;
     }
   }
-  throw new RangeError(`Unable to invert shishen "${shishen}".`);
+  throw new DestinyValidationError(
+    'ERR_INVALID_ARGUMENT',
+    `Unable to invert shishen "${shishen}".`,
+  );
 }
 
 export type ChangshengStageCode =

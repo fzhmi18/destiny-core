@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../../types/errors.js';
 import {
   HEAVENLY_STEMS,
   WUXING_ORDER,
@@ -234,7 +235,10 @@ export function evaluateB6QiongtongArbiter(params: {
   const gridKey = `${b2.dayMasterCode}_${b1.pillars.month.branchCode}` as const;
   const qtEntry = QIONGTONG_120_MAP.get(gridKey);
   if (!qtEntry) {
-    throw new RangeError(`Missing Qiongtong 120-grid entry for "${gridKey}".`);
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      `Missing Qiongtong 120-grid entry for "${gridKey}".`,
+    );
   }
 
   const qtEval = evaluateQiongtongTree(qtEntry, b1, b2);

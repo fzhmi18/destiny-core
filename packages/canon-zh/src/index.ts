@@ -43,6 +43,33 @@ export interface CanonZhLoader {
 }
 
 const BUILTIN_BOUNDARY_CLAUSES_ZH: Readonly<Record<string, CanonEntryZh>> = {
+  'kernel:boundary.shichen_crossing': {
+    clauseKey: 'kernel:boundary.shichen_crossing',
+    canonTitle: '时辰交界敏感窗口',
+    sourceBook: 'destiny-core 时间与紫微证据规范',
+    eraOrAuthor: 'destiny-core 项目原创编纂',
+    editionNote: '原创技术综合说明，非古籍原文引用',
+    licenseBasis: 'original_synthesis',
+    modernSummaryZh: '有效太阳时接近时辰交界，须按时间精度与既定时制比较相邻时柱。',
+  },
+  'kernel:boundary.dst_transition': {
+    clauseKey: 'kernel:boundary.dst_transition',
+    canonTitle: '夏令时转换敏感窗口',
+    sourceBook: 'destiny-core 时间与紫微证据规范',
+    eraOrAuthor: 'destiny-core 项目原创编纂',
+    editionNote: '原创技术综合说明，非古籍原文引用',
+    licenseBasis: 'original_synthesis',
+    modernSummaryZh: '民用时间接近夏令时转换或处于跳时、重叠窗口，须保留所选时区偏移与消歧证据。',
+  },
+  'ziwei:ziwei_transformation_signals': {
+    clauseKey: 'ziwei:ziwei_transformation_signals',
+    canonTitle: '紫微四化信号',
+    sourceBook: 'destiny-core 时间与紫微证据规范',
+    eraOrAuthor: 'destiny-core 项目原创编纂',
+    editionNote: '原创技术综合说明，非古籍原文引用',
+    licenseBasis: 'original_synthesis',
+    modernSummaryZh: '依据所选流派四化表汇总生年与飞化信号，仅表示盘面结构，不证明现实事件。',
+  },
   'kernel:boundary.solar_term_crossing': {
     clauseKey: 'kernel:boundary.solar_term_crossing',
     canonTitle: '钦定协纪辨方书·历法总论',

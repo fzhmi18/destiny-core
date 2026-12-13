@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import {
   alignTemporalSlices,
   computeSpringLichunDiscrepancy,
@@ -87,7 +88,8 @@ export function synthesizeEvidence(
 }
 function resolveReferenceYear(options: SynthesisTemporalContext): number | undefined {
   if (options.asOfUtcMs === undefined) return options.referenceYear;
-  if (!Number.isFinite(options.asOfUtcMs)) throw new RangeError('Invalid synthesis asOfUtcMs.');
+  if (!Number.isFinite(options.asOfUtcMs))
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid synthesis asOfUtcMs.');
   const year = Number(
     new Intl.DateTimeFormat('en', {
       year: 'numeric',
@@ -98,11 +100,18 @@ function resolveReferenceYear(options: SynthesisTemporalContext): number | undef
 }
 function validateEvidence(evidence: readonly LifeDomainEvidence[]): void {
   if (new Set(evidence.map((e) => e.id)).size !== evidence.length)
-    throw new RangeError('Duplicate synthesis evidence ID.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Duplicate synthesis evidence ID.');
   for (const e of evidence) {
-    if (!e.nodeIds.length) throw new RangeError('Synthesis evidence requires graph provenance.');
+    if (!e.nodeIds.length)
+      throw new DestinyValidationError(
+        'ERR_MISSING_EVIDENCE',
+        'Synthesis evidence requires graph provenance.',
+      );
     if (e.temporal && e.temporal.systemId !== e.systemId)
-      throw new RangeError('Temporal slice owner differs from evidence owner.');
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        'Temporal slice owner differs from evidence owner.',
+      );
     if (e.temporal) alignTemporalSlices([e.temporal]);
   }
 }
@@ -142,7 +151,10 @@ export function buildSynthesisStep(
       for (const e of evidence)
         for (const id of e.nodeIds) {
           if (nodesById.get(id)?.systemId !== e.systemId)
-            throw new RangeError(`Invalid synthesis provenance: ${id}`);
+            throw new DestinyValidationError(
+              'ERR_MISSING_EVIDENCE',
+              `Invalid synthesis provenance: ${id}`,
+            );
         }
       const result = synthesizeEvidence(evidence, temporalContext);
       const nodes: GraphNode[] = evidence.map((e) => ({

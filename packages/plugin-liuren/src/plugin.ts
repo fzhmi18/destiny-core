@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import type { MetaphysicsSystemPlugin, SystemExecutionContext } from 'destiny-core/plugin';
 import type { ObservabilityLimitation, QuestionDomain } from 'destiny-core/types';
 import { resolveCasting } from './casting.js';
@@ -11,9 +12,16 @@ import { evaluateTiming } from './timing.js';
 
 function resolveDomain(ctx: SystemExecutionContext, input: LiurenInput): QuestionDomain {
   const domain = ctx.questionDomain ?? input.questionDomain;
-  if (!domain) throw new RangeError('Liuren requires an explicit question domain.');
+  if (!domain)
+    throw new DestinyValidationError(
+      'ERR_QUESTION_DOMAIN_REQUIRED',
+      'Liuren requires an explicit question domain.',
+    );
   if (ctx.questionDomain && input.questionDomain && ctx.questionDomain !== input.questionDomain) {
-    throw new RangeError('Liuren input and graph question domains disagree.');
+    throw new DestinyValidationError(
+      'ERR_QUESTION_DOMAIN_REQUIRED',
+      'Liuren input and graph question domains disagree.',
+    );
   }
   return LiurenInputSchema.shape.questionDomain.unwrap().parse(domain);
 }

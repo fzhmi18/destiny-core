@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type { DestinyGraph } from '../graph/types.js';
 import { packEvidence } from '../verifier/evidence.js';
 import type { SynthesisRelation } from '../synthesis/evidence.js';
@@ -15,20 +16,32 @@ export interface WealthAllocationInput {
 /** Monetary amounts are caller-supplied; graph symbolism cannot determine money. */
 export function projectFusedWealth(graph: DestinyGraph, stages: readonly WealthAllocationInput[]) {
   if (new Set(stages.map((s) => s.stageId)).size !== stages.length)
-    throw new RangeError('Duplicate wealth stage ID.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Duplicate wealth stage ID.');
   const financialState = extractFinancialState(graph);
   return stages.map((stage, index) => {
     const values = [stage.amountMinorUnits, ...stage.allocations.map((a) => a.amountMinorUnits)];
     if (values.some((v) => !Number.isSafeInteger(v) || v < 0))
-      throw new RangeError('Money must be nonnegative safe integer minor units.');
+      throw new DestinyValidationError(
+        'ERR_OUT_OF_RANGE',
+        'Money must be nonnegative safe integer minor units.',
+      );
     const total = stage.allocations.reduce((sum, a) => sum + a.amountMinorUnits, 0);
     if (total !== stage.amountMinorUnits)
-      throw new RangeError(`Wealth amount not conserved: ${stage.stageId}`);
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        `Wealth amount not conserved: ${stage.stageId}`,
+      );
     const flow = stage.externalFlowMinorUnits ?? 0;
     if (!Number.isSafeInteger(flow))
-      throw new RangeError('External flow must use safe integer minor units.');
+      throw new DestinyValidationError(
+        'ERR_OUT_OF_RANGE',
+        'External flow must use safe integer minor units.',
+      );
     if (index > 0 && (stages[index - 1]?.amountMinorUnits ?? 0) + flow !== stage.amountMinorUnits)
-      throw new RangeError('Unexplained money creation or loss between stages.');
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        'Unexplained money creation or loss between stages.',
+      );
     for (const [system, ids] of [
       ['bazi', stage.baziEvidenceIds],
       ['ziwei', stage.ziweiEvidenceIds],
@@ -37,7 +50,10 @@ export function projectFusedWealth(graph: DestinyGraph, stages: readonly WealthA
         !ids.length ||
         ids.some((id) => graph.nodes.find((n) => n.nodeId === id)?.systemId !== system)
       )
-        throw new RangeError(`Missing ${system} wealth provenance.`);
+        throw new DestinyValidationError(
+          'ERR_MISSING_EVIDENCE',
+          `Missing ${system} wealth provenance.`,
+        );
     }
     return {
       ...stage,
@@ -59,7 +75,10 @@ function extractFinancialState(graph: DestinyGraph) {
     (n) => n.kind === 'ziwei_palace' && ['财帛', '田宅'].includes(String(n.payload.name)),
   );
   if (!b2 || !b3 || palaces.length !== 2)
-    throw new RangeError('Fused wealth requires Bazi vaults and both Ziwei financial palaces.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Fused wealth requires Bazi vaults and both Ziwei financial palaces.',
+    );
   return {
     wealthVaults: b3.vaults.filter(
       (v) => getWuxingInteraction(b2.dayMasterWuxing, v.storedWuxing) === 'controls',

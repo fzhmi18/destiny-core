@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { LunarDay } from 'tyme4ts';
 import type { ClauseKey, SystemId } from '../types/index.js';
 import { findExactLichunUtcMs } from './astronomy-solar.js';
@@ -151,7 +152,10 @@ function resolveOneSlice(input: TemporalSliceInput): ResolvedTemporalSlice {
     !Number.isFinite(bounds.endUtcMs) ||
     bounds.endUtcMs <= bounds.startUtcMs
   ) {
-    throw new RangeError(`Invalid or missing temporal bounds for slice "${input.sliceId}".`);
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      `Invalid or missing temporal bounds for slice "${input.sliceId}".`,
+    );
   }
   return {
     sliceId: input.sliceId,
@@ -216,7 +220,10 @@ export function alignTemporalSlices(
   options?: { readonly referenceYear?: number; readonly ianaTimeZone?: string },
 ): TemporalAlignment {
   if (inputs.length === 0) {
-    throw new RangeError('alignTemporalSlices requires at least one TemporalSliceInput.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'alignTemporalSlices requires at least one TemporalSliceInput.',
+    );
   }
   const slices = inputs.map(resolveOneSlice);
   const maxStart = Math.max(...slices.map((s) => s.startUtcMs));

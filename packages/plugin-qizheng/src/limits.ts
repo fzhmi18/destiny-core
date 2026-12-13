@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { required } from './checked.js';
 import { normalizeDegrees360 as norm } from 'destiny-core/primitives';
 import type { QizhengChart } from './chart.js';
@@ -16,11 +17,13 @@ export interface LimitPeriod {
 export function buildDongweiLimits(chart: QizhengChart) {
   const p = chart.profile.limits;
   const model = p.entryAgeModel;
+  const lifeLon = norm(chart.lifeLongitudeDeg);
+  const effectiveLifeSign = Math.floor(lifeLon / 30);
+  const degInSign = lifeLon - effectiveLifeSign * 30;
   const entryAge =
     p.entryAgeYears ??
     (model
-      ? model.yearsAtReference +
-        ((chart.lifeLongitudeDeg % 30) - model.referenceDegree) * model.yearsPerDegree
+      ? model.yearsAtReference + (degInSign - model.referenceDegree) * model.yearsPerDegree
       : null);
   const baseTotalYears = p.dongweiYears.reduce((a, b) => a + b, 0);
   const unavailable = {
@@ -32,19 +35,23 @@ export function buildDongweiLimits(chart: QizhengChart) {
     mansionCrossings: [] as ReturnType<typeof crossingTable>,
   };
   if (p.startRule === 'pending_collation' || entryAge === null) return unavailable;
-  if (entryAge <= 0) throw new RangeError('Configured Dongwei entry age must be positive.');
+  if (entryAge <= 0)
+    throw new DestinyValidationError(
+      'ERR_OUT_OF_RANGE',
+      'Configured Dongwei entry age must be positive.',
+    );
   let age = 0;
   const periods = DONGWEI_PALACE_ORDER.map((palaceIndex, i) => {
     const duration = i === 0 ? entryAge : required(p.dongweiYears[i]);
     const startAge = age;
     age += duration;
-    const startLongitudeDeg = i === 0 ? chart.lifeLongitudeDeg : norm((chart.lifeSign + i) * 30);
+    const startLongitudeDeg = i === 0 ? lifeLon : norm((effectiveLifeSign + i) * 30);
     return {
       palaceIndex,
       startAge,
       endAge: age,
       startLongitudeDeg,
-      arcDeg: i === 0 ? 30 - (chart.lifeLongitudeDeg % 30) : 30,
+      arcDeg: i === 0 ? 30 - degInSign : 30,
       startUtcMs: chart.utcMs + startAge * p.yearDays * 86400000,
       endUtcMs: chart.utcMs + age * p.yearDays * 86400000,
     };
@@ -104,7 +111,8 @@ function crossingTable(chart: QizhengChart, periods: readonly LimitPeriod[]) {
     .sort((a, b) => a.utcMs - b.utcMs);
 }
 export function dongweiPositionAtAge(periods: readonly LimitPeriod[], age: number) {
-  if (!Number.isFinite(age) || age < 0) throw new RangeError('Invalid limit age.');
+  if (!Number.isFinite(age) || age < 0)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid limit age.');
   const p = periods.find((x) => age >= x.startAge && age < x.endAge);
   if (!p) return null;
   return {
@@ -136,7 +144,8 @@ export function buildQizhengLimits(chart: QizhengChart) {
   };
 }
 export function zhuluoPositionsAtAge(chart: QizhengChart, age: number) {
-  if (!Number.isFinite(age) || age < 0) throw new RangeError('Invalid limit age.');
+  if (!Number.isFinite(age) || age < 0)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid limit age.');
   const { zhuluoStartsDeg: starts, zhuluoRatesDegPerYear: rates } = chart.profile.limits;
   if (!starts || !rates) return null;
   return starts.map((s, i) => {

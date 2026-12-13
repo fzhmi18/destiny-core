@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "timezone": "UTC",
+      "exitCode": 0,
+      "snapshotSha256": "b5faedafee83633229af08d3346c94f0824d4313b53470420c1809e54481e710",
+      "equal": true
+    },
+    {
+      "timezone": "America/New_York",
+      "exitCode": 0,
+      "snapshotSha256": "b5faedafee83633229af08d3346c94f0824d4313b53470420c1809e54481e710",
+      "equal": true
+    },
+    {
+      "timezone": "Pacific/Honolulu",
+      "exitCode": 0,
+      "snapshotSha256": "b5faedafee83633229af08d3346c94f0824d4313b53470420c1809e54481e710",
+      "equal": true
+    },
+    {
+      "timezone": "Asia/Shanghai",
+      "exitCode": 0,
+      "snapshotSha256": "b5faedafee83633229af08d3346c94f0824d4313b53470420c1809e54481e710",
+      "equal": true
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import type { RawCanonEntryZh } from '../index.js';
 const SYMBOLS = [
   ['贪狼', '官贵学业', '漂泊耗失'],
@@ -15,7 +16,8 @@ for (let m = 1; m <= 9; m++)
   for (let w = 1; w <= 9; w++) {
     const mountain = SYMBOLS[m - 1];
     const water = SYMBOLS[w - 1];
-    if (!mountain || !water) throw new RangeError('Missing star symbol.');
+    if (!mountain || !water)
+      throw new DestinyValidationError('ERR_INVALID_PROVENANCE', 'Missing star symbol.');
     const clauseKey = `fengshui:pair.${m}_${w}` as const;
     entries[clauseKey] = {
       clauseKey,

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { AstrologyChart } from './adapter.js';
 import { compareAspectBodies } from './aspects.js';
 import { angularDistance, mod360, signedAngle } from './profile.js';
@@ -13,7 +14,10 @@ export function compositeMidpoint(
 type SynastryChart = Pick<AstrologyChart, 'bodies' | 'angles' | 'profile'>;
 export function astrologySynastry(a: SynastryChart, b: SynastryChart) {
   if (a.profile.zodiac !== b.profile.zodiac)
-    throw new RangeError('Synastry requires a shared zodiac frame.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Synastry requires a shared zodiac frame.',
+    );
   const contacts = Object.entries(a.bodies).flatMap(([aName, aBody]) =>
     Object.entries(b.bodies).flatMap(([bName, bBody]) =>
       compareAspectBodies(aName, aBody, bName, bBody, a.profile),

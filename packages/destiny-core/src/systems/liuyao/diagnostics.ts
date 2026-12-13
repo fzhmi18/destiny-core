@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import { required } from '../../primitives/checked.js';
 import {
   getWuxingInteraction,
@@ -101,7 +102,7 @@ export function trineGroups(lines: LiuyaoLines, input: LiuyaoInput, day: number)
 export function responseWindowsFor(input: LiuyaoInput, day: number, usefulLines: LiuyaoLines) {
   const responseDays = requireInteger(input.responseDays ?? 30, 1, 366);
   if (input.anchorUtcMs !== undefined && !Number.isFinite(input.anchorUtcMs))
-    throw new RangeError('Invalid UTC anchor.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid UTC anchor.');
   const responseWindows =
     input.anchorUtcMs === undefined
       ? []

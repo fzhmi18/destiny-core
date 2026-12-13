@@ -1,5 +1,5 @@
 {
-  "scope": "Every test suite run against compiled Node ESM and browser-platform IIFE in a fresh VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.",
+  "scope": "Every test suite run against compiled Node ESM and browser-platform bundle in an awaited async VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.",
   "runs": [
     {
       "mode": "node",
@@ -10,14 +10,14 @@
       "exitCode": 0
     }
   ],
-  "suites": 71,
-  "reportedSuites": 71,
+  "suites": 76,
+  "reportedSuites": 76,
   "capturedSuites": {
-    "node": 71,
-    "worker": 71
+    "node": 76,
+    "worker": 76
   },
-  "testsPerRuntime": 1645,
-  "graphComparisons": 547,
+  "testsPerRuntime": 1706,
+  "graphComparisons": 556,
   "mismatches": [],
   "passed": true
 }

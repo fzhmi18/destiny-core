@@ -1,4 +1,5 @@
-import { diffDestinyGraphs, executeDestinyDag } from '../../graph/index.js';
+import { executeDestinyDag } from '../../graph/dag-executor.js';
+import { diffDestinyGraphs } from '../../graph/profile-diff.js';
 import type { DestinyGraph, GraphDiff, GraphNode, RagFeatureSignature } from '../../graph/types.js';
 import {
   deriveHourStemFromDayStem,

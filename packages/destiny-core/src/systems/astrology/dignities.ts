@@ -1,4 +1,4 @@
-import { dignities, faceRuler } from 'caelus';
+import { getCaelus } from './peer-caelus.js';
 import { mod360 } from './profile.js';
 
 export const TRADITIONAL_RULERS = [
@@ -113,13 +113,13 @@ export function lillyDignityScore(planet: string, longitude: number, dayChart: b
   const lon = mod360(longitude),
     sign = Math.floor(lon / 30);
   const traditional = (TRADITIONAL_RULERS as readonly string[]).includes(planet);
-  const held = traditional ? dignities(planet, sign) : [];
+  const held = traditional ? getCaelus().dignities(planet, sign) : [];
   const triplicityRuler = TRIPLICITY[sign % 4]?.[dayChart ? 0 : 1];
   const termRuler = LILLY_TERMS[sign]?.find(([, upper]) => lon % 30 < upper)?.[0];
   const contributions = baseContributions(held);
   contributions.triplicity = scoreCondition(traditional, planet, triplicityRuler, 3);
   contributions.term = scoreCondition(traditional, planet, termRuler, 2);
-  contributions.face = scoreCondition(traditional, planet, faceRuler(lon), 1);
+  contributions.face = scoreCondition(traditional, planet, getCaelus().faceRuler(lon), 1);
   return {
     planet,
     contributions,

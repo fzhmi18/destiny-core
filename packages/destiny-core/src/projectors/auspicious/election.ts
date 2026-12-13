@@ -1,3 +1,5 @@
+import { DestinyValidationError } from '../../types/errors.js';
+import { overlayElementShift, overlayRelationShift, overlayThemeShift } from '../kline/overlay.js';
 import { required } from '../../primitives/checked.js';
 import { Taboo } from 'tyme4ts';
 import { executeDestinyDag } from '../../graph/dag-executor.js';
@@ -47,7 +49,8 @@ interface LedgerItem {
 }
 function baziPayload<T>(graph: DestinyGraph, id: string): T {
   const payload = graph.nodes.find((n) => n.nodeId === id)?.payload;
-  if (!payload) throw new RangeError(`Missing Bazi evidence ${id}.`);
+  if (!payload)
+    throw new DestinyValidationError('ERR_MISSING_EVIDENCE', `Missing Bazi evidence ${id}.`);
   return payload as T;
 }
 const DIRECTIONS: Record<Wuxing, string> = {
@@ -66,31 +69,41 @@ const COLORS: Record<Wuxing, string> = {
 };
 
 function validateElection(input: AuspiciousParams) {
-  if (input.participants.length > 16) throw new RangeError('At most 16 participants per election.');
+  if (input.participants.length > 16)
+    throw new DestinyValidationError('ERR_OUT_OF_RANGE', 'At most 16 participants per election.');
   if (
     !['marriage', 'opening', 'earthwork', 'moving', 'contract', 'travel', 'cesarean'].includes(
       input.activity,
     )
   )
-    throw new RangeError('Unknown election activity.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Unknown election activity.');
   requireInteger(input.candidates.length, 1, 4096);
   const ids = input.participants.map((p) => p.participantId);
   if (ids.some((id) => !id) || new Set(ids).size !== ids.length)
-    throw new RangeError('Participant IDs must be unique and nonempty.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Participant IDs must be unique and nonempty.',
+    );
   if (input.activity === 'cesarean') validateMedical(input);
 }
 function validateMedical(input: AuspiciousParams) {
   const window = input.medicalWindow;
   if (!window || window.clinicianApproved !== true)
-    throw new RangeError('A clinician-approved medical window is mandatory.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'A clinician-approved medical window is mandatory.',
+    );
   if (
     !Number.isFinite(window.startUtcMs) ||
     !Number.isFinite(window.endUtcMs) ||
     window.startUtcMs >= window.endUtcMs
   )
-    throw new RangeError('Invalid medical window.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid medical window.');
   if (!['male', 'female'].includes(input.childGender ?? ''))
-    throw new RangeError('Child gender is required for direction-dependent Dayun.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Child gender is required for direction-dependent Dayun.',
+    );
 }
 function participants(input: AuspiciousParams) {
   return input.participants.map((p) => ({
@@ -145,6 +158,14 @@ function calendarLedger(
 function personLedger(time: CanonicalTimeContext, p: Person, ledger: ElectionLedger) {
   const dayElement = getStemMeta(time.pillars.day.stemIndex).wuxing,
     hourElement = getStemMeta(required(time.pillars.hour).stemIndex).wuxing;
+  const overlayDelta = electionOverlayScore(p.graph, dayElement);
+  if (overlayDelta !== 0)
+    ledger.add(
+      'participant_overlay',
+      overlayDelta,
+      'effective_overlay_preferences',
+      p.participantId,
+    );
   for (const [slot, element] of [
     ['day', dayElement],
     ['hour', hourElement],
@@ -198,7 +219,10 @@ function evaluateCandidate(
   commonUseful: readonly Wuxing[],
 ) {
   if (!time.hourKnown || !time.pillars.hour)
-    throw new RangeError('Election candidates require a known hour.');
+    throw new DestinyValidationError(
+      'ERR_UNKNOWN_HOUR',
+      'Election candidates require a known hour.',
+    );
   const almanac = evaluateAlmanac(time),
     ledger = electionLedger();
   const medical = input.activity === 'cesarean';
@@ -288,4 +312,14 @@ function electionLimitations(activity: ElectionActivity): readonly Observability
         },
       ]
     : [];
+}
+
+function electionOverlayScore(graph: DestinyGraph, element: Wuxing): number {
+  return Number(
+    (
+      overlayRelationShift(graph) +
+      overlayElementShift(graph, element) +
+      overlayThemeShift(graph, 'relationship_union')
+    ).toFixed(2),
+  );
 }

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { SeededRng } from '../../kernel/index.js';
 import { getTrigramByEarlyHeavenNumber } from '../../primitives/index.js';
 export type HexagramCast =
@@ -24,7 +25,7 @@ export type HexagramCast =
 export const mod = (n: number, size: number): number => ((n % size) + size) % size;
 export function requireInteger(n: number, min: number, max: number): number {
   if (!Number.isSafeInteger(n) || n < min || n > max)
-    throw new RangeError(`Expected integer in [${min}, ${max}].`);
+    throw new DestinyValidationError('ERR_OUT_OF_RANGE', `Expected integer in [${min}, ${max}].`);
   return n;
 }
 export function castHexagram(input: HexagramCast, rng?: SeededRng) {
@@ -56,7 +57,11 @@ export function castHexagram(input: HexagramCast, rng?: SeededRng) {
       (mask >> i) & 1 ? (i === line ? 9 : 7) : i === line ? 6 : 8,
     );
   }
-  if (values.length !== 6) throw new RangeError('Six bottom-to-top line values required.');
+  if (values.length !== 6)
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Six bottom-to-top line values required.',
+    );
   values.forEach((n) => requireInteger(n, 6, 9));
   const mask6 = values.reduce((m, v, i) => m | ((v % 2) << i), 0);
   const movingLines = values.flatMap((v, i) => (v === 6 || v === 9 ? [i + 1] : []));

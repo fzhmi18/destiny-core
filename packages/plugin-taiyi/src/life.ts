@@ -1,3 +1,5 @@
+import type { ObservabilityLimitation } from 'destiny-core/types';
+import { DestinyValidationError } from 'destiny-core/types';
 import { integer, mod, at } from './math.js';
 import { HUMAN_PALACES, TRANSFORM_STARTS, TRANSFORM_YEARS } from './registries/life.registry.js';
 import { computeBailiu } from './bailiu.js';
@@ -22,7 +24,10 @@ export function buildTaiyiLifeStructure(
     integer(b, 0, 11);
   integer(pillars.dayStem, 0, 9);
   if (gender !== 'male' && gender !== 'female')
-    throw new RangeError('Explicit gender required for the classical directional rule.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Explicit gender required for the classical directional rule.',
+    );
   const direction = (pillars.dayStem % 2 === 0) === (gender === 'male') ? 1 : -1;
   const lifeBranch = mod(
     pillars.monthBranch + direction * mod(pillars.hourBranch - pillars.yearBranch, 12),
@@ -52,7 +57,7 @@ export function buildTaiyiLifeStructure(
       lastNominalAge: i === 0 ? firstYears : firstYears + i * 10,
       agePolicy: 'classical_nominal_inclusive',
     })),
-    observabilityLimitations: ['taiyi_life_chart_classical_heuristic'],
+    observabilityLimitations: lifeStructureLimitations,
     formulaLedger: [
       'sky(ground) = (month + hour - ground) mod 12',
       'life = (month + day-polarity/gender-direction * ((hour - year) mod 12)) mod 12',
@@ -67,7 +72,7 @@ export function buildTaiyiLifeChart(
   epoch: RendaoEpoch,
 ) {
   const hour = time.pillars.hour;
-  if (!hour) throw new RangeError('Rendao requires a known hour.');
+  if (!hour) throw new DestinyValidationError('ERR_UNKNOWN_HOUR', 'Rendao requires a known hour.');
   const structure = buildTaiyiLifeStructure(
     {
       yearBranch: time.pillars.year.branchIndex,
@@ -124,11 +129,7 @@ export function buildTaiyiLifeChart(
       dignityStatus: 'full_dignity_and_huayao_tables_not_yet_collated',
     },
     bailiu: computeBailiu(time.pillars.day.ganzhiIndex, time.pillars.hour.ganzhiIndex, gender),
-    observabilityLimitations: [
-      'taiyi_life_chart_classical_heuristic',
-      'taiyi_rendao_old_calendar_L0_boundary_mapping',
-      'taiyi_rendao_textual_disagreements',
-    ],
+    observabilityLimitations: lifeChartLimitations,
   };
 }
 function rendaoHarmony(value: number) {
@@ -136,3 +137,30 @@ function rendaoHarmony(value: number) {
     RENDAO_HARMONY.find((row) => (row.values as readonly number[]).includes(value))?.code ?? null
   );
 }
+
+const lifeStructureLimitations: readonly ObservabilityLimitation[] = [
+  {
+    code: 'taiyi_life_chart_classical_heuristic',
+    systemId: 'taiyi',
+    affectedNodeIds: ['taiyi:TY3'],
+    severity: 'info',
+    clauseKey: 'taiyi:boundary.modern_empirical_scope',
+  },
+];
+const lifeChartLimitations: readonly ObservabilityLimitation[] = [
+  ...lifeStructureLimitations,
+  {
+    code: 'TAIYI_DAY_ANCHOR_PENDING_COLLATION',
+    systemId: 'taiyi',
+    affectedNodeIds: ['taiyi:TY1', 'taiyi:TY3'],
+    severity: 'info',
+    clauseKey: 'taiyi:epoch.day',
+  },
+  {
+    code: 'TAIYI_CLASSICAL_TABLE_DISAGREEMENTS',
+    systemId: 'taiyi',
+    affectedNodeIds: ['taiyi:TY3'],
+    severity: 'info',
+    clauseKey: 'taiyi:boundary.modern_empirical_scope',
+  },
+];

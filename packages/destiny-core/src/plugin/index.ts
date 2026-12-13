@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type { DestinyGraph, GraphEdge, GraphNode, InvariantViolation } from '../graph/types.js';
 import type { CanonicalTimeContext, SeededRng } from '../kernel/index.js';
 import type {
@@ -76,12 +77,14 @@ export function validatePluginDescriptor<TInput, TOptions>(
     throw new TypeError('Plugin systemId must be a non-empty string.');
   }
   if (!ALLOWED_PLUGIN_LICENSES.has(plugin.licenseSpdx)) {
-    throw new RangeError(
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
       `Plugin "${plugin.systemId}" license "${plugin.licenseSpdx}" violates permissive SPDX policy.`,
     );
   }
   if (plugin.paradigm === 'B_DIVINATION' && !plugin.requiresQuestionDomain) {
-    throw new RangeError(
+    throw new DestinyValidationError(
+      'ERR_QUESTION_DOMAIN_REQUIRED',
       `Paradigm B divination plugin "${plugin.systemId}" must declare requiresQuestionDomain: true.`,
     );
   }

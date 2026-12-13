@@ -1,0 +1,1815 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Clean cross-end baseline fixture: 5 single-person tri-system graphs + 1 dual-person tri-system synastry.",
+  "singles": [
+    {
+      "caseId": "baseline_single_01_shanghai_summer_male",
+      "input": {
+        "gender": "male",
+        "time": {
+          "localIso": "1990-06-15T12:00:00",
+          "ianaTimeZone": "Asia/Shanghai",
+          "latitudeDeg": 31.2304,
+          "longitudeDeg": 121.4737
+        }
+      },
+      "graphHash": "a172d2104215b1f93ea2e84d2f593424583b05959d04e77da92a2d5063626328",
+      "ragSignatureHash": "18f265835f8bd7699385a6d034b80646381225306f8aa67b96e51882b84a7b31",
+      "activeSystems": [
+        "astrology",
+        "bazi",
+        "ziwei"
+      ],
+      "nodeCount": 134,
+      "edgeCount": 163,
+      "keyDto": {
+        "bazi": {
+          "pillars": {
+            "year": "geng_wu",
+            "month": "ren_wu",
+            "day": "xin_hai",
+            "hour": "jia_wu"
+          },
+          "patternCode": "qisha",
+          "patternStatus": "RESCUED",
+          "qiongtongGridKey": "xin_wu",
+          "primaryUsefulElement": "earth",
+          "tabooElements": [
+            "wood",
+            "fire"
+          ]
+        },
+        "kline": {
+          "barsCount": 101,
+          "age0CloseLite": 65.3,
+          "age0CloseFull": 65.3,
+          "age30CloseLite": 69.44
+        },
+        "ziwei": {
+          "mingPalaceIndex": 10,
+          "mingPalaceStem": "戊",
+          "flyingSihuaEdgeCount": 48
+        },
+        "astrology": {
+          "ascDeg": 162.4479,
+          "mcDeg": 71.1749,
+          "sunLonDeg": 83.7712,
+          "moonLonDeg": 340.3723,
+          "effectiveHouseSystem": "placidus"
+        }
+      }
+    },
+    {
+      "caseId": "baseline_single_02_beijing_winter_female",
+      "input": {
+        "gender": "female",
+        "time": {
+          "localIso": "1992-12-20T08:15:00",
+          "ianaTimeZone": "Asia/Shanghai",
+          "latitudeDeg": 39.9042,
+          "longitudeDeg": 116.4074
+        }
+      },
+      "graphHash": "8d21069d7bfe3851262e279c2dd0e7c4c03979ec963333712e48e9717abddbcf",
+      "ragSignatureHash": "5cec0bbc13f3be81f1250179b700f619893c2e534b2d45e2e927410625915bd8",
+      "activeSystems": [
+        "astrology",
+        "bazi",
+        "ziwei"
+      ],
+      "nodeCount": 134,
+      "edgeCount": 154,
+      "keyDto": {
+        "bazi": {
+          "pillars": {
+            "year": "ren_shen",
+            "month": "ren_zi",
+            "day": "geng_wu",
+            "hour": "geng_chen"
+          },
+          "patternCode": "shangguan",
+          "patternStatus": "RESCUED",
+          "qiongtongGridKey": "geng_zi",
+          "primaryUsefulElement": "earth",
+          "tabooElements": [
+            "water"
+          ]
+        },
+        "kline": {
+          "barsCount": 101,
+          "age0CloseLite": 52.71,
+          "age0CloseFull": 52.71,
+          "age30CloseLite": 60.14
+        },
+        "ziwei": {
+          "mingPalaceIndex": 6,
+          "mingPalaceStem": "戊",
+          "flyingSihuaEdgeCount": 48
+        },
+        "astrology": {
+          "ascDeg": 277.3047,
+          "mcDeg": 211.1361,
+          "sunLonDeg": 268.3673,
+          "moonLonDeg": 219.6191,
+          "effectiveHouseSystem": "placidus"
+        }
+      }
+    },
+    {
+      "caseId": "baseline_single_03_newyork_spring_male",
+      "input": {
+        "gender": "male",
+        "time": {
+          "localIso": "1988-03-21T06:45:00",
+          "ianaTimeZone": "America/New_York",
+          "latitudeDeg": 40.7128,
+          "longitudeDeg": -74.006
+        }
+      },
+      "graphHash": "b8ff29069f93825068a0085a510d82972cb057ab7c1f40a3871ce7007c7b9767",
+      "ragSignatureHash": "e401d8679de221fb07ff22bedd809316d1cfd13f0eaa1d1e6fa174401381e01f",
+      "activeSystems": [
+        "astrology",
+        "bazi",
+        "ziwei"
+      ],
+      "nodeCount": 130,
+      "edgeCount": 150,
+      "keyDto": {
+        "bazi": {
+          "pillars": {
+            "year": "wu_chen",
+            "month": "yi_mao",
+            "day": "yi_hai",
+            "hour": "ji_mao"
+          },
+          "patternCode": "jianlu",
+          "patternStatus": "FORMED",
+          "qiongtongGridKey": "yi_mao",
+          "primaryUsefulElement": "fire",
+          "tabooElements": [
+            "wood"
+          ]
+        },
+        "kline": {
+          "barsCount": 101,
+          "age0CloseLite": 68.19,
+          "age0CloseFull": 68.19,
+          "age30CloseLite": 75.54
+        },
+        "ziwei": {
+          "mingPalaceIndex": 10,
+          "mingPalaceStem": "甲",
+          "flyingSihuaEdgeCount": 48
+        },
+        "astrology": {
+          "ascDeg": 19.6282,
+          "mcDeg": 280.5308,
+          "sunLonDeg": 1.0802,
+          "moonLonDeg": 46.7113,
+          "effectiveHouseSystem": "placidus"
+        }
+      }
+    },
+    {
+      "caseId": "baseline_single_04_london_autumn_female",
+      "input": {
+        "gender": "female",
+        "time": {
+          "localIso": "1996-09-23T19:30:00",
+          "ianaTimeZone": "Europe/London",
+          "latitudeDeg": 51.5074,
+          "longitudeDeg": -0.1278
+        }
+      },
+      "graphHash": "f891e1f2f4cff239ad5062bc374787d4944fac36fc11a16fd031e7e9eb9320b1",
+      "ragSignatureHash": "3b14e329d09d3952f714c63d994721b0a74aae06fb99171bfb403d6ade00c8fe",
+      "activeSystems": [
+        "astrology",
+        "bazi",
+        "ziwei"
+      ],
+      "nodeCount": 130,
+      "edgeCount": 153,
+      "keyDto": {
+        "bazi": {
+          "pillars": {
+            "year": "bing_zi",
+            "month": "ding_you",
+            "day": "gui_hai",
+            "hour": "xin_you"
+          },
+          "patternCode": "pianyin",
+          "patternStatus": "FORMED",
+          "qiongtongGridKey": "gui_you",
+          "primaryUsefulElement": "fire",
+          "tabooElements": [
+            "water"
+          ]
+        },
+        "kline": {
+          "barsCount": 101,
+          "age0CloseLite": 69.72,
+          "age0CloseFull": 69.72,
+          "age30CloseLite": 81.43
+        },
+        "ziwei": {
+          "mingPalaceIndex": 10,
+          "mingPalaceStem": "庚",
+          "flyingSihuaEdgeCount": 48
+        },
+        "astrology": {
+          "ascDeg": 23.8442,
+          "mcDeg": 279.4218,
+          "sunLonDeg": 180.9989,
+          "moonLonDeg": 315.1329,
+          "effectiveHouseSystem": "placidus"
+        }
+      }
+    },
+    {
+      "caseId": "baseline_single_05_tokyo_lichun_male",
+      "input": {
+        "gender": "male",
+        "time": {
+          "localIso": "2000-02-04T21:40:00",
+          "ianaTimeZone": "Asia/Tokyo",
+          "latitudeDeg": 35.6762,
+          "longitudeDeg": 139.6503
+        }
+      },
+      "graphHash": "cedc0b7095284e7921bf4d63e1a1a4f891173ea6b57d7a812dff957248872e45",
+      "ragSignatureHash": "7580aaf948b9f0285ef2e93012f08f23c45f39ff04050148a9ab6cda14eccae5",
+      "activeSystems": [
+        "astrology",
+        "bazi",
+        "ziwei"
+      ],
+      "nodeCount": 138,
+      "edgeCount": 150,
+      "keyDto": {
+        "bazi": {
+          "pillars": {
+            "year": "ji_mao",
+            "month": "ding_chou",
+            "day": "ren_chen",
+            "hour": "xin_hai"
+          },
+          "patternCode": "zhengguan",
+          "patternStatus": "RESCUED",
+          "qiongtongGridKey": "ren_chou",
+          "primaryUsefulElement": "metal",
+          "tabooElements": [
+            "earth"
+          ]
+        },
+        "kline": {
+          "barsCount": 101,
+          "age0CloseLite": 55.22,
+          "age0CloseFull": 55.22,
+          "age30CloseLite": 58.04
+        },
+        "ziwei": {
+          "mingPalaceIndex": 0,
+          "mingPalaceStem": "丙",
+          "flyingSihuaEdgeCount": 48
+        },
+        "astrology": {
+          "ascDeg": 191.3337,
+          "mcDeg": 102.5582,
+          "sunLonDeg": 314.9999,
+          "moonLonDeg": 303.6081,
+          "effectiveHouseSystem": "placidus"
+        }
+      }
+    }
+  ],
+  "triSystemSynastry": {
+    "pairId": "baseline_single_01_shanghai_summer_male__x__baseline_single_02_beijing_winter_female",
+    "mode": "romance",
+    "leftGraphHash": "a172d2104215b1f93ea2e84d2f593424583b05959d04e77da92a2d5063626328",
+    "rightGraphHash": "8d21069d7bfe3851262e279c2dd0e7c4c03979ec963333712e48e9717abddbcf",
+    "bazi": {
+      "totalScore": 75,
+      "anchoredToB6Pair": [
+        "earth",
+        "earth"
+      ],
+      "breakdown": {
+        "usefulGodComplementarity": 83,
+        "dayPillarResonance": 62,
+        "structureAndTemperament": 82,
+        "nayinAndShensha": 82,
+        "futureLuckTrajectory": 74
+      },
+      "dayPillarSignals": [],
+      "summaryStats": {
+        "goldenPeakYearsCount": 7,
+        "complementaryHedgeYearsCount": 1,
+        "headwindRiskYearsCount": 0,
+        "averageSyncIndex": 89.58
+      }
+    },
+    "ziwei": {
+      "mode": "romance",
+      "contacts": [
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 0,
+          "sourceName": "福德",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 0,
+          "sourceName": "福德",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 0,
+          "sourceName": "福德",
+          "targetPalace": 10,
+          "star": "右弼",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 0,
+          "sourceName": "福德",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 1,
+          "sourceName": "田宅",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 1,
+          "sourceName": "田宅",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 1,
+          "sourceName": "田宅",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 1,
+          "sourceName": "田宅",
+          "targetPalace": 6,
+          "star": "文曲",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 2,
+          "sourceName": "官禄",
+          "targetPalace": 11,
+          "star": "太阳",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 2,
+          "sourceName": "官禄",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 2,
+          "sourceName": "官禄",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 2,
+          "sourceName": "官禄",
+          "targetPalace": 9,
+          "star": "天同",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 3,
+          "sourceName": "仆役",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 3,
+          "sourceName": "仆役",
+          "targetPalace": 11,
+          "star": "太阳",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 3,
+          "sourceName": "仆役",
+          "targetPalace": 6,
+          "star": "文曲",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 3,
+          "sourceName": "仆役",
+          "targetPalace": 4,
+          "star": "文昌",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 4,
+          "sourceName": "迁移",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 4,
+          "sourceName": "迁移",
+          "targetPalace": 2,
+          "star": "紫微",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 4,
+          "sourceName": "迁移",
+          "targetPalace": 10,
+          "star": "天府",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 4,
+          "sourceName": "迁移",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 5,
+          "sourceName": "疾厄",
+          "targetPalace": 8,
+          "star": "破军",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 5,
+          "sourceName": "疾厄",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 5,
+          "sourceName": "疾厄",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 5,
+          "sourceName": "疾厄",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 6,
+          "sourceName": "财帛",
+          "targetPalace": 6,
+          "star": "廉贞",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 6,
+          "sourceName": "财帛",
+          "targetPalace": 8,
+          "star": "破军",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 6,
+          "sourceName": "财帛",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 6,
+          "sourceName": "财帛",
+          "targetPalace": 11,
+          "star": "太阳",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 7,
+          "sourceName": "子女",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 7,
+          "sourceName": "子女",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 7,
+          "sourceName": "子女",
+          "targetPalace": 2,
+          "star": "紫微",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 7,
+          "sourceName": "子女",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 8,
+          "sourceName": "夫妻",
+          "targetPalace": 9,
+          "star": "天同",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 8,
+          "sourceName": "夫妻",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 8,
+          "sourceName": "夫妻",
+          "targetPalace": 4,
+          "star": "文昌",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 8,
+          "sourceName": "夫妻",
+          "targetPalace": 6,
+          "star": "廉贞",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 9,
+          "sourceName": "兄弟",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 9,
+          "sourceName": "兄弟",
+          "targetPalace": 9,
+          "star": "天同",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 9,
+          "sourceName": "兄弟",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 9,
+          "sourceName": "兄弟",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 10,
+          "sourceName": "命宫",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 10,
+          "sourceName": "命宫",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 10,
+          "sourceName": "命宫",
+          "targetPalace": 10,
+          "star": "右弼",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 10,
+          "sourceName": "命宫",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "ji"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 11,
+          "sourceName": "父母",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "lu"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 11,
+          "sourceName": "父母",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "quan"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 11,
+          "sourceName": "父母",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "ke"
+        },
+        {
+          "direction": "a_to_b",
+          "sourcePalace": 11,
+          "sourceName": "父母",
+          "targetPalace": 6,
+          "star": "文曲",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 0,
+          "sourceName": "迁移",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 0,
+          "sourceName": "迁移",
+          "targetPalace": 2,
+          "star": "紫微",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 0,
+          "sourceName": "迁移",
+          "targetPalace": 10,
+          "star": "天府",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 0,
+          "sourceName": "迁移",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 1,
+          "sourceName": "疾厄",
+          "targetPalace": 8,
+          "star": "破军",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 1,
+          "sourceName": "疾厄",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 1,
+          "sourceName": "疾厄",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 1,
+          "sourceName": "疾厄",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 2,
+          "sourceName": "财帛",
+          "targetPalace": 6,
+          "star": "廉贞",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 2,
+          "sourceName": "财帛",
+          "targetPalace": 8,
+          "star": "破军",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 2,
+          "sourceName": "财帛",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 2,
+          "sourceName": "财帛",
+          "targetPalace": 11,
+          "star": "太阳",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 3,
+          "sourceName": "子女",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 3,
+          "sourceName": "子女",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 3,
+          "sourceName": "子女",
+          "targetPalace": 2,
+          "star": "紫微",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 3,
+          "sourceName": "子女",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 4,
+          "sourceName": "夫妻",
+          "targetPalace": 9,
+          "star": "天同",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 4,
+          "sourceName": "夫妻",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 4,
+          "sourceName": "夫妻",
+          "targetPalace": 2,
+          "star": "文昌",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 4,
+          "sourceName": "夫妻",
+          "targetPalace": 6,
+          "star": "廉贞",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 5,
+          "sourceName": "兄弟",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 5,
+          "sourceName": "兄弟",
+          "targetPalace": 9,
+          "star": "天同",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 5,
+          "sourceName": "兄弟",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 5,
+          "sourceName": "兄弟",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 6,
+          "sourceName": "命宫",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 6,
+          "sourceName": "命宫",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 6,
+          "sourceName": "命宫",
+          "targetPalace": 4,
+          "star": "右弼",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 6,
+          "sourceName": "命宫",
+          "targetPalace": 1,
+          "star": "天机",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 7,
+          "sourceName": "父母",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 7,
+          "sourceName": "父母",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 7,
+          "sourceName": "父母",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 7,
+          "sourceName": "父母",
+          "targetPalace": 8,
+          "star": "文曲",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 8,
+          "sourceName": "福德",
+          "targetPalace": 11,
+          "star": "太阳",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 8,
+          "sourceName": "福德",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 8,
+          "sourceName": "福德",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 8,
+          "sourceName": "福德",
+          "targetPalace": 9,
+          "star": "天同",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 9,
+          "sourceName": "田宅",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 9,
+          "sourceName": "田宅",
+          "targetPalace": 11,
+          "star": "太阳",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 9,
+          "sourceName": "田宅",
+          "targetPalace": 8,
+          "star": "文曲",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 9,
+          "sourceName": "田宅",
+          "targetPalace": 2,
+          "star": "文昌",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 10,
+          "sourceName": "官禄",
+          "targetPalace": 3,
+          "star": "天梁",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 10,
+          "sourceName": "官禄",
+          "targetPalace": 2,
+          "star": "紫微",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 10,
+          "sourceName": "官禄",
+          "targetPalace": 10,
+          "star": "天府",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 10,
+          "sourceName": "官禄",
+          "targetPalace": 10,
+          "star": "武曲",
+          "transformation": "ji"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 11,
+          "sourceName": "仆役",
+          "targetPalace": 8,
+          "star": "破军",
+          "transformation": "lu"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 11,
+          "sourceName": "仆役",
+          "targetPalace": 1,
+          "star": "巨门",
+          "transformation": "quan"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 11,
+          "sourceName": "仆役",
+          "targetPalace": 11,
+          "star": "太阴",
+          "transformation": "ke"
+        },
+        {
+          "direction": "b_to_a",
+          "sourcePalace": 11,
+          "sourceName": "仆役",
+          "targetPalace": 0,
+          "star": "贪狼",
+          "transformation": "ji"
+        }
+      ]
+    },
+    "astrology": {
+      "contacts": [
+        {
+          "a": "sun",
+          "b": "sun",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 4.596073050832388,
+          "phase": "separating"
+        },
+        {
+          "a": "sun",
+          "b": "moon",
+          "aspect": "sesquisquare",
+          "angle": 135,
+          "errorDegrees": 0.8478963524022447,
+          "phase": "separating"
+        },
+        {
+          "a": "sun",
+          "b": "mars",
+          "aspect": "semisextile",
+          "angle": 30,
+          "errorDegrees": 0.7845288436323585,
+          "phase": "applying"
+        },
+        {
+          "a": "sun",
+          "b": "pluto",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 0.4425136787044721,
+          "phase": "applying"
+        },
+        {
+          "a": "sun",
+          "b": "north_node",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 2.2585001643772102,
+          "phase": "separating"
+        },
+        {
+          "a": "sun",
+          "b": "chiron",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 0.3526712111613506,
+          "phase": "separating"
+        },
+        {
+          "a": "sun",
+          "b": "south_node",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 2.2585001643772102,
+          "phase": "separating"
+        },
+        {
+          "a": "moon",
+          "b": "sun",
+          "aspect": "quintile",
+          "angle": 72,
+          "errorDegrees": 0.005045512103265537,
+          "phase": "separating"
+        },
+        {
+          "a": "moon",
+          "b": "moon",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 0.7532222105334085,
+          "phase": "applying"
+        },
+        {
+          "a": "moon",
+          "b": "mercury",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 0.3866510512284549,
+          "phase": "separating"
+        },
+        {
+          "a": "moon",
+          "b": "mars",
+          "aspect": "sesquisquare",
+          "angle": 135,
+          "errorDegrees": 0.8165897193032947,
+          "phase": "separating"
+        },
+        {
+          "a": "moon",
+          "b": "jupiter",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 1.914127072377596,
+          "phase": "applying"
+        },
+        {
+          "a": "moon",
+          "b": "lilith",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 3.20722412033615,
+          "phase": "separating"
+        },
+        {
+          "a": "mercury",
+          "b": "mercury",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 4.935193996218345,
+          "phase": "applying"
+        },
+        {
+          "a": "mercury",
+          "b": "lilith",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 2.11462092711065,
+          "phase": "applying"
+        },
+        {
+          "a": "venus",
+          "b": "venus",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 5.241890333828792,
+          "phase": "separating"
+        },
+        {
+          "a": "venus",
+          "b": "jupiter",
+          "aspect": "biquintile",
+          "angle": 144,
+          "errorDegrees": 0.049983174313865675,
+          "phase": "separating"
+        },
+        {
+          "a": "venus",
+          "b": "saturn",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 3.186642323133924,
+          "phase": "separating"
+        },
+        {
+          "a": "venus",
+          "b": "uranus",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 1.3683240682621545,
+          "phase": "separating"
+        },
+        {
+          "a": "venus",
+          "b": "neptune",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 0.4242201510130599,
+          "phase": "separating"
+        },
+        {
+          "a": "venus",
+          "b": "pluto",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 5.877284869077357,
+          "phase": "applying"
+        },
+        {
+          "a": "venus",
+          "b": "chiron",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 5.0820999792115344,
+          "phase": "applying"
+        },
+        {
+          "a": "venus",
+          "b": "lilith",
+          "aspect": "quintile",
+          "angle": 72,
+          "errorDegrees": 0.8286656329723883,
+          "phase": "applying"
+        },
+        {
+          "a": "mars",
+          "b": "moon",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 1.1522798389178206,
+          "phase": "applying"
+        },
+        {
+          "a": "mars",
+          "b": "mercury",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 0.785708679612867,
+          "phase": "applying"
+        },
+        {
+          "a": "mars",
+          "b": "venus",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 2.323162284478258,
+          "phase": "separating"
+        },
+        {
+          "a": "mars",
+          "b": "jupiter",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 1.515069443993184,
+          "phase": "applying"
+        },
+        {
+          "a": "mars",
+          "b": "pluto",
+          "aspect": "sesquisquare",
+          "angle": 135,
+          "errorDegrees": 1.5576625126155932,
+          "phase": "separating"
+        },
+        {
+          "a": "mars",
+          "b": "south_node",
+          "aspect": "quintile",
+          "angle": 72,
+          "errorDegrees": 1.2586763556972755,
+          "phase": "separating"
+        },
+        {
+          "a": "jupiter",
+          "b": "mercury",
+          "aspect": "biquintile",
+          "angle": 144,
+          "errorDegrees": 0.1773883869485644,
+          "phase": "separating"
+        },
+        {
+          "a": "jupiter",
+          "b": "jupiter",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 3.5218334894453847,
+          "phase": "separating"
+        },
+        {
+          "a": "jupiter",
+          "b": "saturn",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 0.658492638265443,
+          "phase": "separating"
+        },
+        {
+          "a": "jupiter",
+          "b": "uranus",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 1.1598256166063265,
+          "phase": "applying"
+        },
+        {
+          "a": "jupiter",
+          "b": "neptune",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 2.103929533855421,
+          "phase": "applying"
+        },
+        {
+          "a": "saturn",
+          "b": "mercury",
+          "aspect": "semisquare",
+          "angle": 45,
+          "errorDegrees": 0.9318868281407049,
+          "phase": "separating"
+        },
+        {
+          "a": "saturn",
+          "b": "mars",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 0.5019481600659219,
+          "phase": "applying"
+        },
+        {
+          "a": "saturn",
+          "b": "uranus",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 7.085675942201533,
+          "phase": "applying"
+        },
+        {
+          "a": "saturn",
+          "b": "neptune",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 6.141572024952438,
+          "phase": "applying"
+        },
+        {
+          "a": "saturn",
+          "b": "pluto",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 0.15993299513797865,
+          "phase": "separating"
+        },
+        {
+          "a": "saturn",
+          "b": "chiron",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 0.635251894727844,
+          "phase": "applying"
+        },
+        {
+          "a": "saturn",
+          "b": "lilith",
+          "aspect": "semisquare",
+          "angle": 45,
+          "errorDegrees": 1.8886862409669902,
+          "phase": "applying"
+        },
+        {
+          "a": "uranus",
+          "b": "moon",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 1.440582986271238,
+          "phase": "separating"
+        },
+        {
+          "a": "uranus",
+          "b": "mercury",
+          "aspect": "semisextile",
+          "angle": 30,
+          "errorDegrees": 1.8071541455761917,
+          "phase": "separating"
+        },
+        {
+          "a": "uranus",
+          "b": "jupiter",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 4.107932269182243,
+          "phase": "separating"
+        },
+        {
+          "a": "uranus",
+          "b": "pluto",
+          "aspect": "semisquare",
+          "angle": 45,
+          "errorDegrees": 1.0352003125734655,
+          "phase": "separating"
+        },
+        {
+          "a": "uranus",
+          "b": "chiron",
+          "aspect": "sesquisquare",
+          "angle": 135,
+          "errorDegrees": 0.24001542270764276,
+          "phase": "separating"
+        },
+        {
+          "a": "uranus",
+          "b": "lilith",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 1.0134189235315034,
+          "phase": "applying"
+        },
+        {
+          "a": "neptune",
+          "b": "venus",
+          "aspect": "semisextile",
+          "angle": 30,
+          "errorDegrees": 0.6316757605836756,
+          "phase": "applying"
+        },
+        {
+          "a": "neptune",
+          "b": "jupiter",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 1.4397686010687494,
+          "phase": "applying"
+        },
+        {
+          "a": "neptune",
+          "b": "saturn",
+          "aspect": "semisextile",
+          "angle": 30,
+          "errorDegrees": 1.4235722501111923,
+          "phase": "separating"
+        },
+        {
+          "a": "neptune",
+          "b": "uranus",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 3.241890504982962,
+          "phase": "separating"
+        },
+        {
+          "a": "neptune",
+          "b": "neptune",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 4.185994422232056,
+          "phase": "separating"
+        },
+        {
+          "a": "pluto",
+          "b": "moon",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 5.7906723336888035,
+          "phase": "applying"
+        },
+        {
+          "a": "pluto",
+          "b": "venus",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 2.315230210292725,
+          "phase": "applying"
+        },
+        {
+          "a": "pluto",
+          "b": "saturn",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 0.2599821995978573,
+          "phase": "applying"
+        },
+        {
+          "a": "pluto",
+          "b": "uranus",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 1.5583360552739123,
+          "phase": "separating"
+        },
+        {
+          "a": "pluto",
+          "b": "neptune",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 2.502439972523007,
+          "phase": "separating"
+        },
+        {
+          "a": "pluto",
+          "b": "south_node",
+          "aspect": "biquintile",
+          "angle": 144,
+          "errorDegrees": 0.10293114953174154,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "moon",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 1.506974881775136,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "mercury",
+          "aspect": "sextile",
+          "angle": 60,
+          "errorDegrees": 1.8735460410800897,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "venus",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 4.982417005171214,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "jupiter",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 4.174324164686141,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "saturn",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 7.037665015866082,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "pluto",
+          "aspect": "quintile",
+          "angle": 72,
+          "errorDegrees": 1.8984077919226365,
+          "phase": "applying"
+        },
+        {
+          "a": "north_node",
+          "b": "north_node",
+          "aspect": "semisquare",
+          "angle": 45,
+          "errorDegrees": 1.5994216350043189,
+          "phase": "separating"
+        },
+        {
+          "a": "north_node",
+          "b": "lilith",
+          "aspect": "semisextile",
+          "angle": 30,
+          "errorDegrees": 0.9470270280276054,
+          "phase": "applying"
+        },
+        {
+          "a": "north_node",
+          "b": "south_node",
+          "aspect": "sesquisquare",
+          "angle": 135,
+          "errorDegrees": 1.5994216350043189,
+          "phase": "separating"
+        },
+        {
+          "a": "chiron",
+          "b": "mercury",
+          "aspect": "biquintile",
+          "angle": 144,
+          "errorDegrees": 0.03691642142899809,
+          "phase": "applying"
+        },
+        {
+          "a": "chiron",
+          "b": "jupiter",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 3.736138297822947,
+          "phase": "applying"
+        },
+        {
+          "a": "chiron",
+          "b": "saturn",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 0.8727974466430055,
+          "phase": "separating"
+        },
+        {
+          "a": "chiron",
+          "b": "uranus",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 0.945520808228764,
+          "phase": "applying"
+        },
+        {
+          "a": "chiron",
+          "b": "neptune",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 1.8896247254778586,
+          "phase": "applying"
+        },
+        {
+          "a": "lilith",
+          "b": "mars",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 0.35339857905114513,
+          "phase": "separating"
+        },
+        {
+          "a": "lilith",
+          "b": "pluto",
+          "aspect": "conjunction",
+          "angle": 0,
+          "errorDegrees": 0.6954137439790884,
+          "phase": "separating"
+        },
+        {
+          "a": "lilith",
+          "b": "chiron",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 1.490598633844911,
+          "phase": "separating"
+        },
+        {
+          "a": "south_node",
+          "b": "moon",
+          "aspect": "square",
+          "angle": 90,
+          "errorDegrees": 1.506974881775136,
+          "phase": "separating"
+        },
+        {
+          "a": "south_node",
+          "b": "mercury",
+          "aspect": "trine",
+          "angle": 120,
+          "errorDegrees": 1.8735460410800897,
+          "phase": "separating"
+        },
+        {
+          "a": "south_node",
+          "b": "venus",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 4.982417005171214,
+          "phase": "separating"
+        },
+        {
+          "a": "south_node",
+          "b": "saturn",
+          "aspect": "opposition",
+          "angle": 180,
+          "errorDegrees": 7.037665015866082,
+          "phase": "separating"
+        },
+        {
+          "a": "south_node",
+          "b": "north_node",
+          "aspect": "sesquisquare",
+          "angle": 135,
+          "errorDegrees": 1.5994216350043189,
+          "phase": "separating"
+        },
+        {
+          "a": "south_node",
+          "b": "lilith",
+          "aspect": "quincunx",
+          "angle": 150,
+          "errorDegrees": 0.9470270280276054,
+          "phase": "applying"
+        },
+        {
+          "a": "south_node",
+          "b": "south_node",
+          "aspect": "semisquare",
+          "angle": 45,
+          "errorDegrees": 1.5994216350043189,
+          "phase": "separating"
+        }
+      ],
+      "composite": {
+        "sun": {
+          "longitude": 356.0692432394199,
+          "ambiguous": false
+        },
+        "moon": {
+          "longitude": 279.9957141716727,
+          "ambiguous": false
+        },
+        "mercury": {
+          "longitude": 337.51807722760174,
+          "ambiguous": false
+        },
+        "venus": {
+          "longitude": 0.7154903567164297,
+          "ambiguous": false
+        },
+        "mars": {
+          "longitude": 62.663559231479894,
+          "ambiguous": false
+        },
+        "jupiter": {
+          "longitude": 149.04736909403965,
+          "ambiguous": false
+        },
+        "saturn": {
+          "longitude": 304.6017902990336,
+          "ambiguous": false
+        },
+        "uranus": {
+          "longitude": 282.57331576775164,
+          "ambiguous": false
+        },
+        "neptune": {
+          "longitude": 285.8192181615018,
+          "ambiguous": false
+        },
+        "pluto": {
+          "longitude": 229.81174789640147,
+          "ambiguous": false
+        },
+        "north_node": {
+          "longitude": 284.81241736712866,
+          "ambiguous": false
+        },
+        "chiron": {
+          "longitude": 124.72056307499116,
+          "ambiguous": false
+        },
+        "lilith": {
+          "longitude": 286.03711764664524,
+          "ambiguous": false
+        },
+        "south_node": {
+          "longitude": 104.81241736712866,
+          "ambiguous": false
+        }
+      },
+      "angles": {
+        "asc": {
+          "longitude": 219.87629110131388,
+          "ambiguous": false
+        },
+        "mc": {
+          "longitude": 141.15548582879734,
+          "ambiguous": false
+        }
+      }
+    }
+  }
+}

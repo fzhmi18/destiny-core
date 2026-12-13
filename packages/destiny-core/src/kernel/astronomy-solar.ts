@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import {
   Body,
   Equator,
@@ -76,7 +77,10 @@ function findTermByLongitude(lonDeg: number): SolarTermDescriptor {
   const norm = ((Math.round(lonDeg) % 360) + 360) % 360;
   const found = SOLAR_TERMS_24.find((t) => t.longitudeDeg === norm);
   if (!found) {
-    throw new RangeError(`No solar term mapped at ecliptic longitude ${norm}.`);
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      `No solar term mapped at ecliptic longitude ${norm}.`,
+    );
   }
   return found;
 }
@@ -124,7 +128,8 @@ export function searchExactSolarTermUtcMs(
 ): number {
   const hit = SearchSunLongitude(targetLongitudeDeg, new Date(searchStartUtcMs), limitDays);
   if (!hit) {
-    throw new RangeError(
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
       `Failed to locate solar longitude ${targetLongitudeDeg} within ${limitDays}d of ${new Date(searchStartUtcMs).toISOString()}.`,
     );
   }
@@ -140,7 +145,7 @@ export function findExactLichunUtcMs(gregorianYear: number): number {
 export function findSolarTermInYearUtcMs(gregorianYear: number, code: SolarTermCode): number {
   const meta = SOLAR_TERMS_24.find((t) => t.code === code);
   if (!meta) {
-    throw new RangeError(`Unknown SolarTermCode "${code}".`);
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', `Unknown SolarTermCode "${code}".`);
   }
   // Approximate day-of-year from ecliptic longitude (Chunfen 0 deg ~ March 20 = day 79)
   const degFromChunfen = ((meta.longitudeDeg % 360) + 360) % 360;

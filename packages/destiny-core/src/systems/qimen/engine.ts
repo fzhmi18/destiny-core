@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import {
   QIMEN_BUREAUS,
   RING,
@@ -42,7 +43,7 @@ export function evaluateQimen(time: CanonicalTimeContext, options: Partial<Qimen
   const profile = { ...DEFAULT_QIMEN_PROFILE, ...options };
   validateProfile(profile);
   const hour = time.pillars.hour;
-  if (!hour) throw new RangeError('Qimen requires a known hour.');
+  if (!hour) throw new DestinyValidationError('ERR_UNKNOWN_HOUR', 'Qimen requires a known hour.');
   const { calendar, bureauTerm, dun, sign, yuan, bureau } = resolveBureau(time, profile);
   const lodge = profile.centerLodge === 'kun2' || dun === 'yin' ? 2 : 8;
   const outer = (p: number) => (p === 5 ? lodge : p);
@@ -113,7 +114,7 @@ function validateProfile(profile: QimenRuleProfile) {
     !['zhuanpan', 'feipan'].includes(profile.plateMethod) ||
     !['kun2', 'kun2_gen8'].includes(profile.centerLodge)
   )
-    throw new RangeError('Invalid Qimen profile.');
+    throw new DestinyValidationError('ERR_INVALID_PROFILE', 'Invalid Qimen profile.');
 }
 
 function applyPalaceFlags(palaces: QimenPalace[], voids: readonly number[], horse: number) {

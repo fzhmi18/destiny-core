@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { sha256Bytes, sha256Hex } from './hash-sha256.js';
 
 /**
@@ -57,17 +58,20 @@ export function createSeededRng(seed: string): SeededRng {
 
     nextInt(minInclusive: number, maxInclusive: number): number {
       if (!Number.isInteger(minInclusive) || !Number.isInteger(maxInclusive)) {
-        throw new RangeError('nextInt bounds must be integers.');
+        throw new DestinyValidationError('ERR_OUT_OF_RANGE', 'nextInt bounds must be integers.');
       }
       if (maxInclusive < minInclusive) {
-        throw new RangeError(`maxInclusive (${maxInclusive}) < minInclusive (${minInclusive}).`);
+        throw new DestinyValidationError(
+          'ERR_INVALID_ARGUMENT',
+          `maxInclusive (${maxInclusive}) < minInclusive (${minInclusive}).`,
+        );
       }
       const span = maxInclusive - minInclusive + 1;
       if (span === 1) {
         return minInclusive;
       }
       if (span > TWO_POW_32) {
-        throw new RangeError('Span exceeds 32-bit unsigned range.');
+        throw new DestinyValidationError('ERR_OUT_OF_RANGE', 'Span exceeds 32-bit unsigned range.');
       }
       // Rejection sampling eliminates modulo bias
       const limit = TWO_POW_32 - (TWO_POW_32 % span);

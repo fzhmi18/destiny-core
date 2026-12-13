@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { getNayinForGanzhi } from 'destiny-core/primitives';
 import { at, integer, mod } from './math.js';
 import {
@@ -33,7 +34,10 @@ export function computeBailiu(dayGanzhi: number, hourGanzhi: number, gender: 'ma
   integer(dayGanzhi, 0, 59);
   integer(hourGanzhi, 0, 59);
   if (gender !== 'male' && gender !== 'female')
-    throw new RangeError('Classical direction requires gender.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Classical direction requires gender.',
+    );
   const day = contribution(dayGanzhi),
     hour = contribution(hourGanzhi);
   const total = day.total + hour.total + 55;

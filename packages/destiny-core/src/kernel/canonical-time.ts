@@ -144,6 +144,9 @@ function extractVirtualDateAndSeconds(virtualEpochMs: number): {
 }
 
 function assertValidObserverAndInput(input: CanonicalTimeInput): void {
+  if (!input || typeof input !== 'object') {
+    throw new InvalidCalendarDateError('CanonicalTimeInput must be a non-null object.');
+  }
   if (isCanonicalTimeContext(input as unknown)) {
     throw new DoubleTimeCorrectionError(
       'Cannot pass an already-resolved CanonicalTimeContext into resolveCanonicalTimeContext.',

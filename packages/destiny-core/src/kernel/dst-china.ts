@@ -195,6 +195,11 @@ export interface CivilTimeResolution {
 
 /** Parses strict local ISO-like string "YYYY-MM-DDTHH:mm[:ss]" without offset */
 export function parseLocalIsoParts(localIso: string): CivilDateTimeParts {
+  if (typeof localIso !== 'string') {
+    throw new InvalidCalendarDateError(
+      'Invalid local ISO datetime: expected string "YYYY-MM-DDTHH:mm:ss".',
+    );
+  }
   const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(localIso.trim());
   if (!m) {
     throw new InvalidCalendarDateError(

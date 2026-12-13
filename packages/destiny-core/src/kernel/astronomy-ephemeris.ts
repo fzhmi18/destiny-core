@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { Body, Ecliptic, GeoVector } from 'astronomy-engine';
 
 /** Apparent geocentric ecliptic-of-date positions, including aberration/light time. */
@@ -18,7 +19,7 @@ const normalize = (n: number) => ((n % 360) + 360) % 360;
 
 export function computeGeocentricEclipticCoordinates(body: EphemerisBody, utcMs: number) {
   if (!Number.isFinite(utcMs) || !Number.isFinite(new Date(utcMs).getTime()))
-    throw new RangeError('Invalid ephemeris UTC instant.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid ephemeris UTC instant.');
   const p = Ecliptic(GeoVector(EPHEMERIS_BODIES[body], new Date(utcMs), true));
   return { longitudeDeg: normalize(p.elon), latitudeDeg: p.elat, distanceAu: p.vec.Length() };
 }

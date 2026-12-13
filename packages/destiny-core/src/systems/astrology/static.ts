@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { AstrologyChart } from './adapter.js';
 import { lillyDignityScore, TRADITIONAL_RULERS } from './dignities.js';
 import type { ThemeDomain } from '../../types/index.js';
@@ -22,7 +23,8 @@ export function diagnoseAstrologyStatic(chart: AstrologyChart) {
     const cusp = chart.cusps[number - 1] as number;
     const ruler = TRADITIONAL_RULERS[Math.floor(cusp / 30)] as string;
     const body = chart.bodies[ruler];
-    if (!body) throw new RangeError('Missing diagnostic ruler.');
+    if (!body)
+      throw new DestinyValidationError('ERR_MISSING_EVIDENCE', 'Missing diagnostic ruler.');
     return {
       house: number,
       cusp,

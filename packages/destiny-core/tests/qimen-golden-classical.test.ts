@@ -110,6 +110,88 @@ describe('Qimen Dunjia Independent Classical Golden Suite (94 Cases)', () => {
     },
   );
 
+  // Hand-worked reverse Luoshu instrument order and counterclockwise spirit ring.
+  it.each([
+    {
+      term: 'xiazhi',
+      day: 0,
+      hour: 2,
+      earth: [[1], [2], [3], [9], [8], [7], [6], [5], [4]],
+      gate: 7,
+      spirits: [
+        ['tortoise'],
+        ['chief'],
+        ['harmony'],
+        ['yin'],
+        [],
+        ['earth'],
+        ['heaven'],
+        ['tiger'],
+        ['snake'],
+      ],
+    },
+    {
+      term: 'xiazhi',
+      day: 0,
+      hour: 3,
+      earth: [[1], [2], [3], [9], [8], [7], [6], [5], [4]],
+      gate: 6,
+      spirits: [
+        ['yin'],
+        ['tortoise'],
+        ['chief'],
+        ['heaven'],
+        [],
+        ['harmony'],
+        ['tiger'],
+        ['snake'],
+        ['earth'],
+      ],
+    },
+    {
+      term: 'bailu',
+      day: 40,
+      hour: 6,
+      earth: [[9], [8], [7], [6], [5], [4], [1], [2], [3]],
+      gate: 9,
+      spirits: [
+        ['harmony'],
+        ['earth'],
+        ['snake'],
+        ['chief'],
+        [],
+        ['tiger'],
+        ['tortoise'],
+        ['yin'],
+        ['heaven'],
+      ],
+    },
+    {
+      term: 'hanlu',
+      day: 0,
+      hour: 7,
+      earth: [[9], [8], [7], [6], [5], [4], [1], [2], [3]],
+      gate: 8,
+      spirits: [
+        ['yin'],
+        ['tortoise'],
+        ['chief'],
+        ['heaven'],
+        [],
+        ['harmony'],
+        ['tiger'],
+        ['snake'],
+        ['earth'],
+      ],
+    },
+  ])('reverse yin plates $term hour=$hour', ({ term, day, hour, earth, gate, spirits }) => {
+    const chart = evaluateQimen(makeQimenTime(term as SolarTermCode, day, hour));
+    expect(chart.dun).toBe('yin');
+    expect(chart.palaces.map((p) => p.earthStems)).toEqual(earth);
+    expect(chart.gateTarget).toBe(gate);
+    expect(chart.palaces.map((p) => p.spirits)).toEqual(spirits);
+  });
+
   // 18 Cases: Independent classical Shigan Keying (Qimen Zhigui v5 / Tongzong v1)
   const CLASSICAL_KEYING_CASES: readonly (readonly [
     string,
@@ -134,7 +216,14 @@ describe('Qimen Dunjia Independent Classical Golden Suite (94 Cases)', () => {
     ['Xin+Ding prison_spirit_gets_wonder', 7, 3, 4, 'prison_spirit_gets_wonder', 'favorable'],
     ['Ren+Wu snake_becomes_dragon', 8, 4, 4, 'snake_becomes_dragon', 'favorable'],
     ['Gui+Gui heaven_net_four_sides', 9, 9, 4, 'heaven_net_four_sides', 'adverse'],
-    ['Ding+Geng year_month_day_hour_obstruction', 3, 6, 4, 'year_month_day_hour_obstruction', 'adverse'],
+    [
+      'Ding+Geng year_month_day_hour_obstruction',
+      3,
+      6,
+      4,
+      'year_month_day_hour_obstruction',
+      'adverse',
+    ],
     ['Jia(Wu)+Bing alias dragon_returns', 0, 2, 4, 'dragon_returns', 'conditional'],
     ['Bing+Jia(Wu) alias bird_enters_nest', 2, 0, 4, 'bird_enters_nest', 'favorable'],
   ];

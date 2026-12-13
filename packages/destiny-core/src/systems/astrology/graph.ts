@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { DagStepDefinition, GraphEdge, GraphNode } from '../../graph/index.js';
 import type { CanonicalTimeContext } from '../../kernel/index.js';
 import type { ThemeDomain } from '../../types/index.js';
@@ -164,7 +165,11 @@ export function buildAstrologySteps(
   time: CanonicalTimeContext,
   profile: AstrologyRuleProfile = DEFAULT_ASTROLOGY_PROFILE,
 ): DagStepDefinition[] {
-  if (!time.hourKnown) throw new RangeError('Astrology houses require a known birth hour.');
+  if (!time.hourKnown)
+    throw new DestinyValidationError(
+      'ERR_UNKNOWN_HOUR',
+      'Astrology houses require a known birth hour.',
+    );
   const chart = computeAstrologyChart(
     time.utcEpochMs,
     time.observer.latitudeDeg,

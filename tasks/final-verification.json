@@ -1,0 +1,290 @@
+{
+  "status": "PRODUCTION_GOLD_TARGETED_GATES_PASSED",
+  "commands": [
+    {
+      "command": "corepack pnpm run typecheck",
+      "exitCode": 0,
+      "result": "全部 7 包严格检查通过"
+    },
+    {
+      "command": "corepack pnpm run build",
+      "exitCode": 0,
+      "result": "全部 7 包 ESM 与 DTS 构建通过"
+    },
+    {
+      "command": "corepack pnpm run lint",
+      "exitCode": 0,
+      "result": "0 error / 0 warn"
+    },
+    {
+      "command": "node scripts/audit-lint.mjs",
+      "exitCode": 0,
+      "result": "0 error / 0 warn / 0 max-lines 逃生舱"
+    },
+    {
+      "command": "corepack pnpm run test:coverage --maxWorkers=2",
+      "exitCode": 0,
+      "result": "76 文件 / 1706 测试通过；原有覆盖率门槛保持"
+    },
+    {
+      "command": "node scripts/check-licenses.mjs",
+      "exitCode": 0,
+      "result": "7/7 工作区；生产闭包 10 包，违规 0"
+    },
+    {
+      "command": "node scripts/check-zero-cjk.mjs",
+      "exitCode": 0,
+      "result": "canon-en 19 文件，CJK 0"
+    },
+    {
+      "command": "node scripts/check-zero-corpus.mjs",
+      "exitCode": 0,
+      "result": "core 138 文件，大文本语料 0"
+    },
+    {
+      "command": "node scripts/check-clause-links.mjs",
+      "exitCode": 0,
+      "result": "12/12 引擎；491 发射键；死链 0；双语孤儿 0；1619/1619 键对称"
+    },
+    {
+      "command": "node scripts/audit-cases.mjs",
+      "exitCode": 0,
+      "result": "194 条案例，两次重建与冻结文件逐字节一致"
+    },
+    {
+      "command": "node scripts/audit-isomorphism.mjs",
+      "exitCode": 0,
+      "result": "Node 与模拟 Worker 各 1706 测试；556 图哈希比较，0 差异"
+    },
+    {
+      "command": "node scripts/check-timezones.mjs",
+      "exitCode": 0,
+      "result": "UTC / America/New_York / Pacific/Honolulu / Asia/Shanghai 四者完整快照一致"
+    },
+    {
+      "command": "node scripts/check-freeze-mutations.mjs",
+      "exitCode": 0,
+      "result": "510 干净基线通过；8/8 大类、10/10 子项击杀；全部 SHA 精确恢复"
+    }
+  ],
+  "coverage": {
+    "canon-en": {
+      "lines": {
+        "total": 4759,
+        "covered": 4738,
+        "pct": 99.56
+      },
+      "branches": {
+        "total": 79,
+        "covered": 71,
+        "pct": 89.87
+      },
+      "functions": {
+        "total": 17,
+        "covered": 17,
+        "pct": 100.0
+      },
+      "statements": {
+        "total": 4759,
+        "covered": 4738,
+        "pct": 99.56
+      }
+    },
+    "canon-zh": {
+      "lines": {
+        "total": 3760,
+        "covered": 3734,
+        "pct": 99.31
+      },
+      "branches": {
+        "total": 66,
+        "covered": 59,
+        "pct": 89.39
+      },
+      "functions": {
+        "total": 15,
+        "covered": 15,
+        "pct": 100.0
+      },
+      "statements": {
+        "total": 3760,
+        "covered": 3734,
+        "pct": 99.31
+      }
+    },
+    "destiny-core": {
+      "lines": {
+        "total": 14401,
+        "covered": 14072,
+        "pct": 97.72
+      },
+      "branches": {
+        "total": 3778,
+        "covered": 3471,
+        "pct": 91.87
+      },
+      "functions": {
+        "total": 553,
+        "covered": 547,
+        "pct": 98.92
+      },
+      "statements": {
+        "total": 14401,
+        "covered": 14072,
+        "pct": 97.72
+      }
+    },
+    "plugin-liuren": {
+      "lines": {
+        "total": 1873,
+        "covered": 1857,
+        "pct": 99.15
+      },
+      "branches": {
+        "total": 442,
+        "covered": 420,
+        "pct": 95.02
+      },
+      "functions": {
+        "total": 88,
+        "covered": 88,
+        "pct": 100.0
+      },
+      "statements": {
+        "total": 1873,
+        "covered": 1857,
+        "pct": 99.15
+      }
+    },
+    "plugin-qizheng": {
+      "lines": {
+        "total": 2189,
+        "covered": 2071,
+        "pct": 94.61
+      },
+      "branches": {
+        "total": 435,
+        "covered": 353,
+        "pct": 81.15
+      },
+      "functions": {
+        "total": 70,
+        "covered": 67,
+        "pct": 95.71
+      },
+      "statements": {
+        "total": 2189,
+        "covered": 2071,
+        "pct": 94.61
+      }
+    },
+    "plugin-taiyi": {
+      "lines": {
+        "total": 1973,
+        "covered": 1949,
+        "pct": 98.78
+      },
+      "branches": {
+        "total": 496,
+        "covered": 463,
+        "pct": 93.35
+      },
+      "functions": {
+        "total": 82,
+        "covered": 81,
+        "pct": 98.78
+      },
+      "statements": {
+        "total": 1973,
+        "covered": 1949,
+        "pct": 98.78
+      }
+    },
+    "rag-cases": {
+      "lines": {
+        "total": 373,
+        "covered": 364,
+        "pct": 97.59
+      },
+      "branches": {
+        "total": 72,
+        "covered": 60,
+        "pct": 83.33
+      },
+      "functions": {
+        "total": 12,
+        "covered": 12,
+        "pct": 100.0
+      },
+      "statements": {
+        "total": 373,
+        "covered": 364,
+        "pct": 97.59
+      }
+    },
+    "total": {
+      "lines": {
+        "total": 29328,
+        "covered": 28785,
+        "skipped": 0,
+        "pct": 98.14
+      },
+      "statements": {
+        "total": 29328,
+        "covered": 28785,
+        "skipped": 0,
+        "pct": 98.14
+      },
+      "functions": {
+        "total": 837,
+        "covered": 827,
+        "skipped": 0,
+        "pct": 98.8
+      },
+      "branches": {
+        "total": 5368,
+        "covered": 4897,
+        "skipped": 0,
+        "pct": 91.22
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "mutationClasses": 8,
+  "mutationSubitems": 10,
+  "mutationsRestored": true,
+  "isomorphism": {
+    "scope": "Every test suite run against compiled Node ESM and browser-platform bundle in an awaited async VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.",
+    "runs": [
+      {
+        "mode": "node",
+        "exitCode": 0
+      },
+      {
+        "mode": "worker",
+        "exitCode": 0
+      }
+    ],
+    "suites": 76,
+    "reportedSuites": 76,
+    "capturedSuites": {
+      "node": 76,
+      "worker": 76
+    },
+    "testsPerRuntime": 1706,
+    "graphComparisons": 556,
+    "mismatches": [],
+    "passed": true
+  },
+  "sourceContract": {
+    "asAny": [],
+    "nonNullAssertions": [],
+    "silentCatches": [],
+    "nakedRangeErrors": []
+  }
+}

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { z } from 'zod';
 import { canonicalStringify, hashCanonical } from '../kernel/index.js';
 import type { RuleOverlay } from '../types/index.js';
@@ -133,9 +134,10 @@ function checkJsonBudget(value: unknown): void {
     const current = queue.pop();
     if (!current) break;
     if (++count > 50000 || current.depth > 40)
-      throw new RangeError('Overlay JSON budget exceeded.');
+      throw new DestinyValidationError('ERR_INVALID_OVERLAY', 'Overlay JSON budget exceeded.');
     if (typeof current.value === 'string') textSize += current.value.length;
-    if (textSize > 2_000_000) throw new RangeError('Overlay text budget exceeded.');
+    if (textSize > 2_000_000)
+      throw new DestinyValidationError('ERR_INVALID_OVERLAY', 'Overlay text budget exceeded.');
     if (current.value && typeof current.value === 'object') {
       if (!isJsonContainer(current.value))
         throw new TypeError('Overlay requires plain JSON objects.');
@@ -148,7 +150,7 @@ function checkJsonBudget(value: unknown): void {
 /** Parse untrusted object or versioned wire JSON; no executable rules are accepted. */
 export function parseRuleOverlay(input: unknown): RuleOverlay {
   if (typeof input === 'string' && input.length > 2_000_000)
-    throw new RangeError('Overlay too large.');
+    throw new DestinyValidationError('ERR_INVALID_OVERLAY', 'Overlay too large.');
   let value: unknown = typeof input === 'string' ? JSON.parse(input) : input;
   checkJsonBudget(value);
   // Pre-v1 callers used "1" or "1.0"; normalize only the legacy envelope.

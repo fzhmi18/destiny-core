@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type { DestinyGraph, GraphEdge, GraphNode } from '../graph/types.js';
 import { hashCanonical } from '../kernel/index.js';
 
@@ -29,7 +30,8 @@ export function packEvidence(graph: DestinyGraph, evidenceIds: readonly string[]
       continue;
     }
     const edge = edges.get(id);
-    if (!edge) throw new RangeError(`Unknown evidence ID: ${id}`);
+    if (!edge)
+      throw new DestinyValidationError('ERR_MISSING_EVIDENCE', `Unknown evidence ID: ${id}`);
     includedEdges.add(id);
     queue.push(edge.sourceNodeId, edge.targetNodeId, ...edge.participantNodeIds);
   }

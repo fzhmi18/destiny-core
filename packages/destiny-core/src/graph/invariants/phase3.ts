@@ -18,12 +18,7 @@ export function checkPhase3Invariants(graph: DestinyGraph): readonly InvariantVi
       cards.map((n) => n.nodeId),
     );
   const fengshui = graph.nodes.find((n) => n.nodeId === 'fengshui:chart');
-  if (
-    fengshui &&
-    !(fengshui.payload.observabilityLimitations as readonly string[] | undefined)?.includes(
-      'external_landform_unobserved',
-    )
-  )
+  if (fengshui && !hasLandformLimitation(fengshui.payload.observabilityLimitations))
     fail('INV_FENGSHUI_LANDFORM_LIMIT', ['fengshui:chart']);
   const qimen = graph.nodes.filter((n) => n.systemId === 'qimen' && n.kind === 'palace');
   if (qimen.length) {
@@ -82,4 +77,17 @@ function checkMovingSource(
     !/^liuyao:line:[1-6]$/.test(edge.targetNodeId)
   )
     fail('INV_LIUYAO_MOVING_CAPABILITY', [edge.edgeId]);
+}
+
+function hasLandformLimitation(value: unknown): boolean {
+  return (
+    Array.isArray(value) &&
+    value.some(
+      (item: unknown) =>
+        typeof item === 'object' &&
+        item !== null &&
+        'code' in item &&
+        item.code === 'UNOBSERVABLE_EXTERNAL_LUANTOU',
+    )
+  );
 }

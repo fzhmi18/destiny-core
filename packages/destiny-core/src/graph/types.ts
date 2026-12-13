@@ -61,6 +61,7 @@ export interface DestinyGraph {
     readonly version: string;
     readonly overlayHash: string;
     readonly baseGraphHash: string;
+    readonly baseThemeWeights?: Readonly<Record<ThemeDomain, number>>;
   }[];
   query(predicate: GraphPredicate): GraphQueryResult;
   readonly schemaVersion: '1.0';
@@ -81,6 +82,11 @@ export interface DestinyGraph {
 }
 
 export type GraphPredicate =
+  | {
+      readonly kind: 'not';
+      readonly predicate: GraphPredicate;
+      readonly evidenceNodeIds: readonly string[];
+    }
   | { readonly kind: 'all'; readonly predicates: readonly GraphPredicate[] }
   | { readonly kind: 'any'; readonly predicates: readonly GraphPredicate[] }
   | { readonly kind: 'has_node'; readonly nodeId: string }

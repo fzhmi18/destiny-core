@@ -29,7 +29,8 @@ if (mode === 'worker') {
   };
   sandbox.self = sandbox;
   const context = createContext(sandbox);
-  runInContext(readFileSync(resolve(root, 'tasks/audit/browser-core.js'), 'utf8'), context);
+  const browserCode = readFileSync(resolve(root, 'tasks/audit/browser-core.js'), 'utf8');
+  await runInContext(`(async () => { ${browserCode} })()`, context);
   api = context.DestinyWorkerCore;
   if (
     runInContext('typeof process + ":" + typeof require + ":" + typeof Buffer', context) !==

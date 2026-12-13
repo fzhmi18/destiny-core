@@ -1,0 +1,64 @@
+[
+  {
+    "id": "M2",
+    "file": "packages/destiny-core/src/systems/bazi/registries/qiongtong-wood-fire.registry.ts",
+    "beforeSha256": "091c584d453dc1f2067c45201eb9bfbddcb1bbfc31fa80d1eb36f4c03b5bb70a",
+    "mutantSha256": "55b70110c9d0453b02776958346d1293cd93bfe24ffdc3f8194412362cf34ed7",
+    "tests": [
+      "bazi-golden-200.test.ts"
+    ],
+    "exitCode": 1,
+    "failedAssertions": true,
+    "loadError": false,
+    "killed": true,
+    "restoredSha256": "091c584d453dc1f2067c45201eb9bfbddcb1bbfc31fa80d1eb36f4c03b5bb70a",
+    "restoredByteExact": true
+  },
+  {
+    "id": "M3",
+    "file": "packages/destiny-core/src/systems/ziwei/profile.ts",
+    "beforeSha256": "c3b45c397d29eba556b52462d8cb4f619a18d2ef1db7e8ff74b8aec9d2711911",
+    "mutantSha256": "3b0d75e8cbeac6645c50f8770eb10776ef762fb851aa9193bb314e47bd8223bd",
+    "tests": [
+      "ziwei-golden-classical.test.ts"
+    ],
+    "exitCode": 1,
+    "failedAssertions": true,
+    "loadError": false,
+    "killed": true,
+    "restoredSha256": "c3b45c397d29eba556b52462d8cb4f619a18d2ef1db7e8ff74b8aec9d2711911",
+    "restoredByteExact": true
+  },
+  {
+    "id": "M4",
+    "file": "packages/destiny-core/src/systems/astrology/adapter.ts",
+    "beforeSha256": "24d17e983157349cbc80b28e88251a0b576a34671ac771f33d44546287ce49f8",
+    "mutantSha256": "c1b9e65dd581f081cfa93a2b271430d977f181c28e355da5e90128aa97e70bdc",
+    "tests": [
+      "astrology-golden-classical.test.ts",
+      "astrology-phase2.test.ts"
+    ],
+    "exitCode": 1,
+    "failedAssertions": true,
+    "loadError": false,
+    "killed": true,
+    "restoredSha256": "24d17e983157349cbc80b28e88251a0b576a34671ac771f33d44546287ce49f8",
+    "restoredByteExact": true
+  },
+  {
+    "id": "M5",
+    "file": "packages/destiny-core/src/systems/liuyao/effects.ts",
+    "beforeSha256": "b57e30323e240435904aded4f716c2efed48521eef23a63c1401eebe07c3a7d8",
+    "mutantSha256": "75f2a9b9ae17fbacaaed9238c97b6c47894548a34c14acc465b2c11253b0279b",
+    "tests": [
+      "liuyao-phase3.test.ts",
+      "phase3-boundaries.test.ts"
+    ],
+    "exitCode": 1,
+    "failedAssertions": true,
+    "loadError": false,
+    "killed": true,
+    "restoredSha256": "b57e30323e240435904aded4f716c2efed48521eef23a63c1401eebe07c3a7d8",
+    "restoredByteExact": true
+  }
+]

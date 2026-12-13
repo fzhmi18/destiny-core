@@ -1,0 +1,221 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ❯ packages/destiny-core/tests/qimen-golden-classical.test.ts (95 tests | 4 failed) 43ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dongzhi' yuan=+0 -> 'yang' 1 5ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dongzhi' yuan=1 -> 'yang' 7 1ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dongzhi' yuan=2 -> 'yang' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaohan' yuan=+0 -> 'yang' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaohan' yuan=1 -> 'yang' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaohan' yuan=2 -> 'yang' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dahan' yuan=+0 -> 'yang' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dahan' yuan=1 -> 'yang' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dahan' yuan=2 -> 'yang' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lichun' yuan=+0 -> 'yang' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lichun' yuan=1 -> 'yang' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lichun' yuan=2 -> 'yang' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'yushui' yuan=+0 -> 'yang' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'yushui' yuan=1 -> 'yang' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'yushui' yuan=2 -> 'yang' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'jingzhe' yuan=+0 -> 'yang' 1 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'jingzhe' yuan=1 -> 'yang' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'jingzhe' yuan=2 -> 'yang' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'chunfen' yuan=+0 -> 'yang' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'chunfen' yuan=1 -> 'yang' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'chunfen' yuan=2 -> 'yang' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'qingming' yuan=+0 -> 'yang' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'qingming' yuan=1 -> 'yang' 1 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'qingming' yuan=2 -> 'yang' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'guyu' yuan=+0 -> 'yang' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'guyu' yuan=1 -> 'yang' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'guyu' yuan=2 -> 'yang' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lixia' yuan=+0 -> 'yang' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lixia' yuan=1 -> 'yang' 1 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lixia' yuan=2 -> 'yang' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoman' yuan=+0 -> 'yang' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoman' yuan=1 -> 'yang' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoman' yuan=2 -> 'yang' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'mangzhong' yuan=+0 -> 'yang' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'mangzhong' yuan=1 -> 'yang' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'mangzhong' yuan=2 -> 'yang' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiazhi' yuan=+0 -> 'yin' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiazhi' yuan=1 -> 'yin' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiazhi' yuan=2 -> 'yin' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoshu' yuan=+0 -> 'yin' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoshu' yuan=1 -> 'yin' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoshu' yuan=2 -> 'yin' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dashu' yuan=+0 -> 'yin' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dashu' yuan=1 -> 'yin' 1 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'dashu' yuan=2 -> 'yin' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'liqiu' yuan=+0 -> 'yin' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'liqiu' yuan=1 -> 'yin' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'liqiu' yuan=2 -> 'yin' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'chushu' yuan=+0 -> 'yin' 1 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'chushu' yuan=1 -> 'yin' 4 2ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'chushu' yuan=2 -> 'yin' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'bailu' yuan=+0 -> 'yin' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'bailu' yuan=1 -> 'yin' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'bailu' yuan=2 -> 'yin' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'qiufen' yuan=+0 -> 'yin' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'qiufen' yuan=1 -> 'yin' 1 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'qiufen' yuan=2 -> 'yin' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'hanlu' yuan=+0 -> 'yin' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'hanlu' yuan=1 -> 'yin' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'hanlu' yuan=2 -> 'yin' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'shuangjiang' yuan=+0 -> 'yin' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'shuangjiang' yuan=1 -> 'yin' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'shuangjiang' yuan=2 -> 'yin' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lidong' yuan=+0 -> 'yin' 6 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lidong' yuan=1 -> 'yin' 9 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'lidong' yuan=2 -> 'yin' 3 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoxue' yuan=+0 -> 'yin' 5 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoxue' yuan=1 -> 'yin' 8 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'xiaoxue' yuan=2 -> 'yin' 2 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'daxue' yuan=+0 -> 'yin' 4 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'daxue' yuan=1 -> 'yin' 7 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical bureau 'daxue' yuan=2 -> 'yin' 1 0ms
+   × Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'xiazhi' hour=2 11ms
+     → expected [ [ 5 ], [ 6 ], [ 7 ], [ 8 ], …(5) ] to deeply equal [ [ 1 ], [ 2 ], [ 3 ], [ 9 ], …(5) ]
+   × Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'xiazhi' hour=3 2ms
+     → expected [ [ 5 ], [ 6 ], [ 7 ], [ 8 ], …(5) ] to deeply equal [ [ 1 ], [ 2 ], [ 3 ], [ 9 ], …(5) ]
+   × Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'bailu' hour=6 2ms
+     → expected [ [ 8 ], [ 9 ], [ 3 ], [ 2 ], …(5) ] to deeply equal [ [ 9 ], [ 8 ], [ 7 ], [ 6 ], …(5) ]
+   × Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'hanlu' hour=7 3ms
+     → expected [ [ 8 ], [ 9 ], [ 3 ], [ 2 ], …(5) ] to deeply equal [ [ 9 ], [ 8 ], [ 7 ], [ 6 ], …(5) ]
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Wu+Bing dragon_returns 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Bing+Wu bird_enters_nest 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Yi+Ding wonders_assist 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Yi+Xin dragon_escapes 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Xin+Yi white_tiger_rages 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Bing+Geng fire_enters_venus 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Geng+Bing venus_enters_fire 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Ding+Wu dragon_turns_light 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Ding+Gui bird_enters_river 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Ding+Ren five_spirits_combine 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Geng+Gui major_obstruction 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Geng+Ren minor_obstruction 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Xin+Ding prison_spirit_gets_wonder 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Ren+Wu snake_becomes_dragon 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Gui+Gui heaven_net_four_sides 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Ding+Geng year_month_day_hour_obstruction 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Jia(Wu)+Bing alias dragon_returns 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > classical shigan keying Bing+Jia(Wu) alias bird_enters_nest 0ms
+   ✓ Qimen Dunjia Independent Classical Golden Suite (94 Cases) > verifies Zhirun intercalary Mangzhong & Daxue blocks and Feipan Yang-1 / Yin-9 targets 1ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 91 passed (95)
+   Start at  09:52:14
+   Duration  2.38s (transform 491ms, setup 0ms, collect 1.22s, tests 43ms, environment 0ms, prepare 277ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/destiny-core/tests/qimen-golden-classical.test.ts > Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'xiazhi' hour=2
+ FAIL  packages/destiny-core/tests/qimen-golden-classical.test.ts > Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'xiazhi' hour=3
+AssertionError: expected [ [ 5 ], [ 6 ], [ 7 ], [ 8 ], …(5) ] to deeply equal [ [ 1 ], [ 2 ], [ 3 ], [ 9 ], …(5) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
++     5,
+    ],
+    [
+-     2,
++     6,
+    ],
+    [
+-     3,
++     7,
+    ],
+    [
+-     9,
++     8,
+    ],
+    [
+-     8,
++     9,
+    ],
+    [
+-     7,
++     3,
+    ],
+    [
+-     6,
++     2,
+    ],
+    [
+-     5,
++     1,
+    ],
+    [
+      4,
+    ],
+  ]
+
+ ❯ packages/destiny-core/tests/qimen-golden-classical.test.ts:190:52
+    188|     const chart = evaluateQimen(makeQimenTime(term as SolarTermCode, d…
+    189|     expect(chart.dun).toBe('yin');
+    190|     expect(chart.palaces.map((p) => p.earthStems)).toEqual(earth);
+       |                                                    ^
+    191|     expect(chart.gateTarget).toBe(gate);
+    192|     expect(chart.palaces.map((p) => p.spirits)).toEqual(spirits);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/destiny-core/tests/qimen-golden-classical.test.ts > Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'bailu' hour=6
+ FAIL  packages/destiny-core/tests/qimen-golden-classical.test.ts > Qimen Dunjia Independent Classical Golden Suite (94 Cases) > reverse yin plates 'hanlu' hour=7
+AssertionError: expected [ [ 8 ], [ 9 ], [ 3 ], [ 2 ], …(5) ] to deeply equal [ [ 9 ], [ 8 ], [ 7 ], [ 6 ], …(5) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     9,
++     8,
+    ],
+    [
+-     8,
++     9,
+    ],
+    [
+-     7,
++     3,
+    ],
+    [
+-     6,
++     2,
+    ],
+    [
+-     5,
++     1,
+    ],
+    [
+      4,
+    ],
+    [
+-     1,
++     5,
+    ],
+    [
+-     2,
++     6,
+    ],
+    [
+-     3,
++     7,
+    ],
+  ]
+
+ ❯ packages/destiny-core/tests/qimen-golden-classical.test.ts:190:52
+    188|     const chart = evaluateQimen(makeQimenTime(term as SolarTermCode, d…
+    189|     expect(chart.dun).toBe('yin');
+    190|     expect(chart.palaces.map((p) => p.earthStems)).toEqual(earth);
+       |                                                    ^
+    191|     expect(chart.gateTarget).toBe(gate);
+    192|     expect(chart.palaces.map((p) => p.spirits)).toEqual(spirits);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯

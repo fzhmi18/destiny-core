@@ -1,0 +1,52 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ❯ packages/destiny-core/tests/bazi-golden-200.test.ts (3 tests | 2 failed) 644ms
+   × Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part A (120 Cases): exhaustively covers all 120 Qiongtong (10 Day Masters x 12 Month Branches) grids 342ms
+     → expected [ 'gui', 'ren' ] to deeply equal [ 'ding', 'geng' ]
+   ✓ Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part B (60 Cases): exhaustively covers all 60 Jiazi Day Pillars, Shensha sets, Canon Jiazi verdicts, and 101-year Kline OHLC 288ms
+   × Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part C (40 Cases): verifies Special/Dominant/Follow/Transform/Broken-Rescued Patterns, Vault States, Naming Anti-Trap, and Dynamic Events 13ms
+     → expected 0.5438 to be greater than 0.5468
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  09:58:02
+   Duration  5.69s (transform 1.03s, setup 0ms, collect 4.52s, tests 644ms, environment 0ms, prepare 225ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/destiny-core/tests/bazi-golden-200.test.ts > Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part A (120 Cases): exhaustively covers all 120 Qiongtong (10 Day Masters x 12 Month Branches) grids
+AssertionError: expected [ 'gui', 'ren' ] to deeply equal [ 'ding', 'geng' ]
+
+- Expected
++ Received
+
+  [
+-   "ding",
+-   "geng",
++   "gui",
++   "ren",
+  ]
+
+ ❯ packages/destiny-core/tests/bazi-golden-200.test.ts:262:44
+    260|         if (expectedPair) {
+    261|           const [expPrimary, expSecondary] = expectedPair;
+    262|           expect(b6.qiongtongPrimaryStems).toEqual(expPrimary);
+       |                                            ^
+    263|           expect(b6.qiongtongSecondaryStems).toEqual(expSecondary);
+    264|           expect(b6.qiongtongMatchedBranch).toBe(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/destiny-core/tests/bazi-golden-200.test.ts > Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part C (40 Cases): verifies Special/Dominant/Follow/Transform/Broken-Rescued Patterns, Vault States, Naming Anti-Trap, and Dynamic Events
+AssertionError: expected 0.5438 to be greater than 0.5468
+ ❯ packages/destiny-core/tests/bazi-golden-200.test.ts:864:49
+    862|     expect(cb6Ziping.conflictNotes.some((n) => n.conflictCode === 'TIA…
+    863|     expect(cb6Tiaohou.dominantArbitrationLayer).toBe('extreme_tiaohou'…
+    864|     expect(cb6Tiaohou.finalElementWeights.fire).toBeGreaterThan(cb6Zip…
+       |                                                 ^
+    865|
+    866|     // 15 Additional Real-Calendar End-to-End Cases (ARCH-26 .. ARCH-4…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

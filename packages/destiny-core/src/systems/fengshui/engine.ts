@@ -1,3 +1,5 @@
+import type { ObservabilityLimitation } from '../../types/index.js';
+import { DestinyValidationError } from '../../types/errors.js';
 import {
   MOUNTAINS,
   UPSTREAM_MOUNTAINS,
@@ -10,15 +12,28 @@ import { evaluateXuankongPair } from './pairs.js';
 export { XUANKONG_PAIR_MATRIX };
 export { starTimeliness } from './pairs.js';
 import { required } from '../../primitives/checked.js';
-import {
-  buildChart,
-  chengMen,
-  annualFlyingStars,
-  monthlyFlyingStars,
-} from '@soul-atelier/xuankong';
+import { requireOptionalPeer } from '../../primitives/optional-peer.js';
 import { findSolarTermInYearUtcMs, type CanonicalTimeContext } from '../../kernel/index.js';
 import { getTrigramByMask, type Wuxing } from '../../primitives/index.js';
 import { mod, requireInteger } from '../liuyao/engine.js';
+
+import type * as XuankongApi from '@soul-atelier/xuankong';
+type XuankongModule = typeof XuankongApi;
+let xuankongMod: XuankongModule | null = null;
+let xuankongLoadError: unknown = null;
+try {
+  xuankongMod = await import('@soul-atelier/xuankong');
+} catch (err) {
+  xuankongLoadError = err;
+}
+function getXuankong(): XuankongModule {
+  return requireOptionalPeer(
+    xuankongMod,
+    '@soul-atelier/xuankong',
+    'destiny-core/systems/fengshui',
+    xuankongLoadError,
+  );
+}
 export function lifeGua(solarYear: number, gender: 'male' | 'female') {
   requireInteger(solarYear, 1800, 2399);
   if (gender !== 'male' && gender !== 'female') throw new TypeError('Invalid gender.');
@@ -93,13 +108,14 @@ export interface FengshuiResult {
     readonly monthIndex: number;
     readonly palaces: Readonly<Record<string, number>>;
   };
-  readonly observabilityLimitations: readonly ['external_landform_unobserved'];
+  readonly observabilityLimitations: readonly ObservabilityLimitation[];
   readonly adapterVersion: string;
 }
 export function evaluateFengshui(input: FengshuiInput): FengshuiResult {
+  const xk = getXuankong();
   const { index, offset, warnings } = resolveCompass(input);
   const solarYear = solarYearAtLichun(input.completionTime);
-  const chart = buildChart(solarYear, required(UPSTREAM_MOUNTAINS[index]));
+  const chart = xk.buildChart(solarYear, required(UPSTREAM_MOUNTAINS[index]));
   const overlay = input.overlayTime ?? input.completionTime;
   const overlayYear = solarYearAtLichun(overlay);
   const yearBranch = mod(overlayYear - 4, 12);
@@ -118,8 +134,8 @@ export function evaluateFengshui(input: FengshuiInput): FengshuiResult {
     '戌',
     '亥',
   ] as const;
-  const annual = annualFlyingStars(overlayYear);
-  const monthly = monthlyFlyingStars(
+  const annual = xk.annualFlyingStars(overlayYear);
+  const monthly = xk.monthlyFlyingStars(
     overlayYear,
     required(BRANCHES[yearBranch]),
     required(BRANCHES[overlay.pillars.month.branchIndex]),
@@ -158,11 +174,19 @@ export function evaluateFengshui(input: FengshuiInput): FengshuiResult {
     combinations: applicable
       ? chart.combinations.map((c) => ({ name: c.name, kind: c.kind, palaces: c.palaces ?? [] }))
       : [],
-    chengmen: applicable ? chengMen(period, chart.facing) : null,
+    chengmen: applicable ? xk.chengMen(period, chart.facing) : null,
     palaces,
     annual,
     monthly,
-    observabilityLimitations: ['external_landform_unobserved'] as const,
+    observabilityLimitations: [
+      {
+        code: 'UNOBSERVABLE_EXTERNAL_LUANTOU',
+        systemId: 'fengshui',
+        affectedNodeIds: ['fengshui:chart'],
+        severity: 'warning',
+        clauseKey: 'fengshui:external_landform',
+      },
+    ],
     adapterVersion: '@soul-atelier/xuankong@0.4.0',
   };
 }
@@ -173,11 +197,14 @@ function resolveCompass(input: FengshuiInput) {
     input.sittingDegrees < 0 ||
     input.sittingDegrees >= 360
   )
-    throw new RangeError('Sitting degrees must be in [0,360).');
+    throw new DestinyValidationError('ERR_OUT_OF_RANGE', 'Sitting degrees must be in [0,360).');
   if (input.chartMethod !== undefined && !['xiagua', 'replacement'].includes(input.chartMethod))
-    throw new RangeError('Unknown chart method.');
+    throw new DestinyValidationError('ERR_INVALID_PROFILE', 'Unknown chart method.');
   if (input.chartMethod === 'replacement')
-    throw new RangeError('Replacement stars require an edition-qualified substitution table.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Replacement stars require an edition-qualified substitution table.',
+    );
   const index = mod(Math.floor((input.sittingDegrees + 7.5) / 15), 24);
   const center = index * 15,
     offset = mod(input.sittingDegrees - center + 180, 360) - 180;

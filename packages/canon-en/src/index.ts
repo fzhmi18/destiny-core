@@ -43,6 +43,39 @@ export interface CanonEnLoader {
 }
 
 const BUILTIN_BOUNDARY_CLAUSES_EN: Readonly<Record<string, CanonEntryEn>> = {
+  'kernel:boundary.shichen_crossing': {
+    clauseKey: 'kernel:boundary.shichen_crossing',
+    sourceWorkEn: 'destiny-core Time and Ziwei Evidence Specification',
+    sourceBook: 'destiny-core Time and Ziwei Evidence Specification',
+    eraOrAuthor: 'destiny-core Project Authors',
+    editionNote: 'Original technical synthesis; no claim of a classical quotation',
+    licenseBasis: 'original_synthesis',
+    termEn: 'Double-hour transition',
+    summaryEn:
+      'The effective solar time lies near a double-hour boundary. Compare the adjacent hour pillars with the configured time precision.',
+  },
+  'kernel:boundary.dst_transition': {
+    clauseKey: 'kernel:boundary.dst_transition',
+    sourceWorkEn: 'destiny-core Time and Ziwei Evidence Specification',
+    sourceBook: 'destiny-core Time and Ziwei Evidence Specification',
+    eraOrAuthor: 'destiny-core Project Authors',
+    editionNote: 'Original technical synthesis; no claim of a classical quotation',
+    licenseBasis: 'original_synthesis',
+    termEn: 'Civil daylight-saving transition',
+    summaryEn:
+      'The civil timestamp is near a daylight-saving transition or falls in a gap or fold. Retain the selected offset and disambiguation as evidence.',
+  },
+  'ziwei:ziwei_transformation_signals': {
+    clauseKey: 'ziwei:ziwei_transformation_signals',
+    sourceWorkEn: 'destiny-core Time and Ziwei Evidence Specification',
+    sourceBook: 'destiny-core Time and Ziwei Evidence Specification',
+    eraOrAuthor: 'destiny-core Project Authors',
+    editionNote: 'Original technical synthesis; no claim of a classical quotation',
+    licenseBasis: 'original_synthesis',
+    termEn: 'Ziwei transformation signals',
+    summaryEn:
+      'Summarizes natal and flying transformations using the selected school table. Signals describe chart structure and do not establish observed events.',
+  },
   'kernel:boundary.solar_term_crossing': {
     clauseKey: 'kernel:boundary.solar_term_crossing',
     sourceWorkEn: 'Imperial Treatise on Calendar and Direction Selection',
@@ -141,7 +174,8 @@ export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
   ...attachProvenance(PHASE2_EN, {
     sourceBook: 'destiny-core Cross-System Synthesis Reference',
     eraOrAuthor: 'destiny-core Project Authors',
-    editionNote: 'Original English synthesis annotations bridging Bazi, Ziwei, and Western Astrology',
+    editionNote:
+      'Original English synthesis annotations bridging Bazi, Ziwei, and Western Astrology',
     licenseBasis: 'original_synthesis',
   }),
   ...attachProvenance(ASTROLOGY_LABELS_EN, {
@@ -231,7 +265,8 @@ function synthesizeParametricFallbackEn(clauseKey: ClauseKey): CanonEntryEn | un
       sourceWorkEn: 'Exhaustive Treasury of Elemental Mastery (Qiongtong Baojian)',
       sourceBook: 'Qiongtong Baojian',
       eraOrAuthor: 'Yu Chuntai (Qing Dynasty)',
-      editionNote: 'Original parametric English naming summary anchored to B6 useful-god arbitration',
+      editionNote:
+        'Original parametric English naming summary anchored to B6 useful-god arbitration',
       licenseBasis: 'original_synthesis',
       termEn: 'B6-Anchored Naming Alignment',
       summaryEn:

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import {
   executeDestinyDag,
   executePhase3Dag,
@@ -27,7 +28,7 @@ import {
 
 function integer(value: number, max: number): void {
   if (!Number.isInteger(value) || value < 0 || value > max)
-    throw new RangeError('Invalid printed case integer.');
+    throw new DestinyValidationError('ERR_OUT_OF_RANGE', 'Invalid printed case integer.');
 }
 /** Non-historical storage anchor, never used to infer missing calendrical facts. */
 const storageAnchor = () =>
@@ -61,7 +62,8 @@ function printedChart(seed: CanonCaseSeed): { payload: Record<string, unknown>; 
     };
   }
   if (input.kind !== 'bazi_pillars') throw new TypeError('Expected printed chart.');
-  if (input.pillars.length !== 4) throw new RangeError('Four printed pillars required.');
+  if (input.pillars.length !== 4)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Four printed pillars required.');
   input.pillars.forEach((p) => integer(p, 59));
   const pillars = input.pillars.map(pillarFromGanzhiIndex);
   const dayStem = input.pillars[2] % 10;
@@ -143,7 +145,10 @@ function computeCaseGraph(seed: CanonCaseSeed): DestinyGraph {
     const time = resolveCanonicalTimeContext({ ...input.time, ruleProfile });
     const houseSystem = ruleProfile.astrology.houseSystem;
     if (houseSystem === 'alcabitius' || houseSystem === 'regiomontanus')
-      throw new RangeError('Historical Regiomontanus reconstruction is not yet supported.');
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        'Historical Regiomontanus reconstruction is not yet supported.',
+      );
     const profile = {
       ...DEFAULT_ASTROLOGY_PROFILE,
       zodiac: ruleProfile.astrology.zodiacMode,
@@ -157,7 +162,7 @@ function computeCaseGraph(seed: CanonCaseSeed): DestinyGraph {
   }
   if (input.kind === 'fengshui_period') {
     if (!Number.isInteger(input.period) || input.period < 1 || input.period > 9)
-      throw new RangeError('Invalid period.');
+      throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid period.');
     const time = {
       localIso: `${1864 + (input.period - 1) * 20}-07-01T12:00:00`,
       explicitUtcOffsetMinutes: 480,

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import type { CanonicalTimeContext } from 'destiny-core/kernel';
 import { accumulateTaiyi, resolveTaiyiDun } from './accumulation.js';
 import { buildTaiyiAuxiliaries, buildTaiyiAnnualDoors } from './adornments.js';
@@ -14,9 +15,15 @@ import { buildTaiyiHourlyDoors, arrangeTaiyiDoorPlates } from './doors.js';
 
 export function resolveTaiyiProfile(input: TaiyiInput, profile: TaiyiRuleProfile) {
   if (input.accumulationScale && input.accumulationScale !== profile.calcMode)
-    throw new RangeError('Legacy accumulationScale must agree with explicit calcMode.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_PROFILE',
+      'Legacy accumulationScale must agree with explicit calcMode.',
+    );
   if (input.enableRendaoNatal && profile.calcMode !== 'life_chart')
-    throw new RangeError('Use explicit life_chart calcMode for natal calculations.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_PROFILE',
+      'Use explicit life_chart calcMode for natal calculations.',
+    );
   return profile;
 }
 export function calculateTaiyi(
@@ -80,7 +87,10 @@ function resolveGeometry(
 function resolveLife(time: CanonicalTimeContext, input: TaiyiInput, profile: TaiyiRuleProfile) {
   if (profile.calcMode !== 'life_chart') return null;
   if (!input.gender || !time.pillars.hour)
-    throw new RangeError('Life chart requires explicit gender and a known L0 hour.');
+    throw new DestinyValidationError(
+      'ERR_UNKNOWN_HOUR',
+      'Life chart requires explicit gender and a known L0 hour.',
+    );
   return buildTaiyiLifeChart(time, input.gender, profile.rendaoEpoch);
 }
 function resolveDoors(

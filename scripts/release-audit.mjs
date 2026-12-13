@@ -47,6 +47,7 @@ for (const [name, args] of [
 ])
   run(name, args);
 if (buildsPassed) {
+  run('clause-links', ['scripts/check-clause-links.mjs']);
   run('cases', ['scripts/build-rag-cases.mjs']);
   run('case-reproducibility', ['scripts/audit-cases.mjs']);
   run('bundles', ['scripts/audit-bundles.mjs']);

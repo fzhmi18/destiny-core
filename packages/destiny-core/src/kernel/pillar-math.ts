@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type { SolarDay } from 'tyme4ts';
 import type { ZiHourSplitMode } from '../types/index.js';
 import { deriveHourStemFromDayStem, evaluateZiHourPolicy } from './zi-hour-policy.js';
@@ -22,7 +23,10 @@ export function ganzhiFromStemBranch(stemIndex: number, branchIndex: number): Pi
   const s = ((stemIndex % 10) + 10) % 10;
   const b = ((branchIndex % 12) + 12) % 12;
   if (s % 2 !== b % 2) {
-    throw new RangeError(`Mismatched stem/branch parity: stem=${s}, branch=${b}.`);
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      `Mismatched stem/branch parity: stem=${s}, branch=${b}.`,
+    );
   }
   const k = ((s - b + 12) % 12) / 2;
   const ganzhiIndex = (k * 10 + s) % 60;

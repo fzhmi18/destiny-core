@@ -1,11 +1,8 @@
-import {
-  evaluateGraphPredicate,
-  type DestinyGraph,
-  type GraphPredicate,
-  type GraphQueryResult,
-} from '../graph/index.js';
+import { evaluateGraphPredicate } from '../graph/serializer.js';
+import type { DestinyGraph, GraphPredicate, GraphQueryResult } from '../graph/types.js';
 import { CONFIDENCE_RANK } from '../types/index.js';
 import { parseChineseFact } from './text-facts.js';
+import { splitClaimText } from './split-text.js';
 import type { ClauseKey } from '../types/index.js';
 
 export interface StructuredAiClaim {
@@ -27,8 +24,7 @@ export function verifyAiClaims(
   claimsOrText: readonly StructuredAiClaim[] | string,
 ): readonly ClaimVerificationReport[] {
   if (typeof claimsOrText === 'string') {
-    return claimsOrText
-      .split(/[\n。!?]+/u)
+    return splitClaimText(claimsOrText)
       .filter((s) => s.trim())
       .map((text, index) => {
         const fact = parseChineseFact(graph, text.trim());

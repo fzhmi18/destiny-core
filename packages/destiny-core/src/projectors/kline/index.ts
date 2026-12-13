@@ -1,3 +1,5 @@
+import { DestinyValidationError } from '../../types/errors.js';
+import { applyAnnualOverlay, effectiveRelations } from './overlay.js';
 import type { DagExecutionMode, DestinyGraph, InvariantViolation } from '../../graph/types.js';
 import type { Wuxing } from '../../primitives/index.js';
 import {
@@ -93,11 +95,12 @@ function extractBaziPayloadsFromGraph(graph: DestinyGraph): {
   const b6 = byId.get('bazi:b6:qiongtong_arbiter') as unknown as B6UsefulGodPayload | undefined;
 
   if (!b1 || !b2 || !b3 || !b5 || !b6) {
-    throw new RangeError(
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
       'DestinyGraph does not contain executed Bazi B1..B6 nodes for Kline projection.',
     );
   }
-  return { b1, b2, b3, b5, b6 };
+  return { b1, b2, b3: effectiveRelations(graph, b3), b5, b6 };
 }
 
 function selectDominantTheme(scores: FourDimensionLuckScores): ThemeDomain {
@@ -229,7 +232,10 @@ function normalizeKlineOptions(
   const startAge = opts.startAge ?? 0;
   const endAge = opts.endAge ?? 100;
   if (startAge < 0 || endAge < startAge || endAge > 130) {
-    throw new RangeError(`Invalid Kline age range [${startAge}, ${endAge}].`);
+    throw new DestinyValidationError(
+      'ERR_OUT_OF_RANGE',
+      `Invalid Kline age range [${startAge}, ${endAge}].`,
+    );
   }
   return {
     mode,
@@ -267,7 +273,10 @@ export function projectBaziKline(
   const annualBars: KlineCandleBar[] = [];
   let prevClose: number | null = null;
   for (let age = startAge; age <= endAge; age += 1) {
-    const ev = evaluateAnnualDynamicLuck(dynCtx, age, { includeEventsAndWindows: mode === 'full' });
+    const ev = applyAnnualOverlay(
+      graph,
+      evaluateAnnualDynamicLuck(dynCtx, age, { includeEventsAndWindows: mode === 'full' }),
+    );
     const bar = buildCandleFromAnnualEval(ev, prevClose, mode, natalEdgeIds, b6.qiongtongGridKey);
     prevClose = bar.close;
     annualBars.push(bar);

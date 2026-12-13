@@ -1,0 +1,37 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ❯ packages/destiny-core/tests/astrology-phase2.test.ts (4 tests | 1 failed) 44ms
+   ✓ Astrology numerical core > retains two near-station crossings inside one scan interval 2ms
+   ✓ Astrology numerical core > degrades polar Placidus with an explicit warning 34ms
+   × Astrology numerical core > uses opposite day/night fortune formulas and retains arcseconds 7ms
+     → expected 20 to be 320 // Object.is equality
+   ✓ Astrology numerical core > finds all three crossings of a retrograde loop without a 180 degree wrap false hit 1ms
+ ✓ packages/destiny-core/tests/astrology-golden-classical.test.ts (16 tests) 53ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 19 passed (20)
+   Start at  09:58:13
+   Duration  1.07s (transform 184ms, setup 0ms, collect 934ms, tests 97ms, environment 0ms, prepare 422ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/destiny-core/tests/astrology-phase2.test.ts > Astrology numerical core > uses opposite day/night fortune formulas and retains arcseconds
+AssertionError: expected 20 to be 320 // Object.is equality
+
+- Expected
++ Received
+
+- 320
++ 20
+
+ ❯ packages/destiny-core/tests/astrology-phase2.test.ts:26:48
+     24|   it('uses opposite day/night fortune formulas and retains arcseconds'…
+     25|     expect(computeFortune(350, 10, 40, true)).toBe(20);
+     26|     expect(computeFortune(350, 10, 40, false)).toBe(320);
+       |                                                ^
+     27|     const chart = computeAstrologyChart(Date.UTC(2000, 0, 1, 12), 0, 0…
+     28|       ...DEFAULT_ASTROLOGY_PROFILE,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

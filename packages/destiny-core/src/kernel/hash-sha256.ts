@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 /**
  * Zero-dependency, 100% isomorphic FIPS 180-4 SHA-256 & Canonical JSON serializer.
  * Identical byte output in Web Worker, Browser, Edge Runtime, and Node.js.
@@ -132,7 +133,8 @@ export function canonicalStringify(value: unknown): string {
   }
   if (t === 'number') {
     if (!Number.isFinite(value)) {
-      throw new RangeError(
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
         'Non-finite number (NaN or Infinity) forbidden in canonical graph data.',
       );
     }

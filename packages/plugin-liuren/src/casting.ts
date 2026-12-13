@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { deriveYuejiangBranchFromSolarLongitude } from 'destiny-core/kernel';
 import type { SystemExecutionContext } from 'destiny-core/plugin';
 import { buildLiurenChart } from './chart.js';
@@ -17,7 +18,11 @@ function resolveHour(ctx: SystemExecutionContext, input: LiurenInput) {
     lot: casting.kind === 'lot' ? ctx.rng.nextInt(0, 11) : undefined,
   };
   const hour = hours[casting.kind];
-  if (hour === undefined) throw new RangeError('Liuren clock casting requires a known hour.');
+  if (hour === undefined)
+    throw new DestinyValidationError(
+      'ERR_UNKNOWN_HOUR',
+      'Liuren clock casting requires a known hour.',
+    );
   return hour;
 }
 export function resolveCasting(
@@ -29,7 +34,10 @@ export function resolveCasting(
   const casting = input.casting;
   const hour = resolveHour(ctx, input);
   if (!time.hourKnown)
-    throw new RangeError('Liuren day/night classification requires a known clock hour.');
+    throw new DestinyValidationError(
+      'ERR_UNKNOWN_HOUR',
+      'Liuren day/night classification requires a known clock hour.',
+    );
   const clockHour = time.pillars.hour?.branchIndex;
   const terms = time.solarTerms;
   // Both policies share the same L0 apparent longitude system. Zhongqi uses the
@@ -43,7 +51,10 @@ export function resolveCasting(
       : deriveYuejiangBranchFromSolarLongitude(zhongqiLongitude);
   const clockDaytime = clockHour !== undefined && clockHour >= 3 && clockHour < 9;
   if (profile.dayNightBoundary === 'mao_you_fixed' && clockHour === undefined) {
-    throw new RangeError('Fixed day/night boundary requires the actual clock hour.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Fixed day/night boundary requires the actual clock hour.',
+    );
   }
   const isDaytime =
     profile.dayNightBoundary === 'local_sunrise_sunset' ? time.diurnal.isDaytime : clockDaytime;

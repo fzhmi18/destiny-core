@@ -1,3 +1,4 @@
+import type { ObservabilityLimitation } from 'destiny-core/types';
 import type { TaiyiThreeCounts } from './counts.js';
 
 interface GeometryHit {
@@ -31,7 +32,7 @@ export function classicalTaiyiAdvantage(counts: TaiyiThreeCounts, hits: readonly
     interpretation: 'conditional_classical_tendency',
     synthesisConvention:
       'operational_stalemate_is_modern; obstruction_does_not_establish_a_classical_draw',
-    observabilityLimitations: ['seasonal_rescue_not_evaluated', 'historical_outcome_unobserved'],
+    observabilityLimitations: advantageLimitations,
   };
 }
 function obstructionReason(family: string) {
@@ -62,3 +63,20 @@ function countSummary(counts: TaiyiThreeCounts) {
   };
   return countEvidence;
 }
+
+const advantageLimitations: readonly ObservabilityLimitation[] = [
+  {
+    code: 'TAIYI_PENDING_CLASSICAL_COLLATION',
+    systemId: 'taiyi',
+    affectedNodeIds: ['taiyi:TY3'],
+    severity: 'info',
+    clauseKey: 'taiyi:strategy.classical_advantage',
+  },
+  {
+    code: 'TAIYI_MODERN_EMPIRICAL_BOUNDARY',
+    systemId: 'taiyi',
+    affectedNodeIds: ['taiyi:TY3'],
+    severity: 'info',
+    clauseKey: 'taiyi:boundary.modern_empirical_scope',
+  },
+];

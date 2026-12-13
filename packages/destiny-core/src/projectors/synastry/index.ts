@@ -1,3 +1,10 @@
+import { DestinyValidationError } from '../../types/errors.js';
+import {
+  applyAnnualOverlay,
+  effectiveRelations,
+  overlayRelationShift,
+  overlayThemeShift,
+} from '../kline/overlay.js';
 import type { DestinyGraph } from '../../graph/types.js';
 import {
   detectBranchBanheOrGonghe,
@@ -67,6 +74,7 @@ export interface BaziSynastryReport {
 }
 
 interface ExtractedChartBundle {
+  readonly graph: DestinyGraph;
   readonly birthYear: number;
   readonly b1: B1NatalChartPayload;
   readonly b2: B2ShishenSilingPayload;
@@ -93,15 +101,17 @@ function extractBundle(graph: DestinyGraph): ExtractedChartBundle {
   const b7 = byId.get('bazi:b7:shensha') as unknown as B7ShenshaPayload | undefined;
 
   if (!b1 || !b2 || !b3 || !b4 || !b5 || !b6 || !b7) {
-    throw new RangeError(
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
       'Both DestinyGraphs must include executed Bazi B1..B7 nodes for Synastry.',
     );
   }
   return {
+    graph,
     birthYear: graph.timeContext.effectiveSolarDate.year,
     b1,
     b2,
-    b3,
+    b3: effectiveRelations(graph, b3),
     b4,
     b5,
     b6,
@@ -255,8 +265,8 @@ function buildFuture50YearCurve(
     const ageB = Math.max(0, year - b.birthYear);
     const evA = evaluateAnnualDynamicLuck(ctxA, ageA, { includeEventsAndWindows: false });
     const evB = evaluateAnnualDynamicLuck(ctxB, ageB, { includeEventsAndWindows: false });
-    const scoreA = evA.compositeScore;
-    const scoreB = evB.compositeScore;
+    const scoreA = applyAnnualOverlay(a.graph, evA).compositeScore;
+    const scoreB = applyAnnualOverlay(b.graph, evB).compositeScore;
     const syncIndex = Number(Math.max(0, 100 - Math.abs(scoreA - scoreB) * 1.4).toFixed(2));
     const jointComposite = Number(((scoreA + scoreB) / 2).toFixed(2));
 
@@ -306,7 +316,7 @@ export function projectBaziSynastry(
   const startYear = options?.startGregorianYear ?? Math.max(a.birthYear, b.birthYear) + 22;
 
   const usefulComp = scoreUsefulGodComplementarity(a, b);
-  const dayRes = scoreDayPillarResonance(a, b);
+  const dayRes = scoreEffectiveDayResonance(a, b);
   const nayinSs = scoreNayinAndShensha(a, b);
   const curve = buildFuture50YearCurve(a, b, startYear);
 
@@ -322,7 +332,13 @@ export function projectBaziSynastry(
       ? avgSync * 0.55 + goldenCount * 0.9 - riskCount * 0.8 + 18
       : avgSync * 0.35 + (goldenCount + hedgeCount) * 1.0 - riskCount * 0.9 + 26;
   const futureScore = clamp100(futureRaw);
-  const structureScore = scoreStructureSynergy(a, b);
+  const structureScore = clamp100(
+    scoreStructureSynergy(a, b) +
+      (overlayRelationShift(graphA) + overlayRelationShift(graphB)) / 2 +
+      (overlayThemeShift(graphA, 'career_authority') +
+        overlayThemeShift(graphB, 'career_authority')) /
+        2,
+  );
 
   const weights =
     mode === 'romance'
@@ -370,3 +386,18 @@ export function projectBaziSynastry(
   };
 }
 export * from './multi-system.js';
+
+function scoreEffectiveDayResonance(a: ExtractedChartBundle, b: ExtractedChartBundle) {
+  const base = scoreDayPillarResonance(a, b);
+  return {
+    ...base,
+    score: clamp100(
+      base.score +
+        (overlayRelationShift(a.graph) +
+          overlayRelationShift(b.graph) +
+          overlayThemeShift(a.graph, 'relationship_union') +
+          overlayThemeShift(b.graph, 'relationship_union')) /
+          2,
+    ),
+  };
+}

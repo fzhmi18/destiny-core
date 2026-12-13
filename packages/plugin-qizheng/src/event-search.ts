@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { signedAngularDifferenceDeg } from 'destiny-core/primitives';
 /** Bracketed roots on a circular coordinate; a discontinuity at the opposite point is rejected. */
 export function searchAngularContacts(params: {
@@ -18,7 +19,7 @@ export function searchAngularContacts(params: {
     const x = signedAngularDifferenceDeg(0, a),
       y = signedAngularDifferenceDeg(0, b);
     if (!Number.isFinite(x) || !Number.isFinite(y))
-      throw new RangeError('Nonfinite contact residual.');
+      throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Nonfinite contact residual.');
     if (x * y > 0 || Math.abs(x - y) >= 180) continue;
     const root = bisect(left, right, x, residual, params.toleranceSeconds * 1000);
     if (root < end && !roots.some((r) => Math.abs(r - root) <= params.toleranceSeconds * 2000))
@@ -33,9 +34,15 @@ function validateSearch(start: number, end: number, step: number, tolerance: num
     step <= 0 ||
     tolerance <= 0
   )
-    throw new RangeError('Invalid contact search interval or tolerance.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Invalid contact search interval or tolerance.',
+    );
   if (Math.ceil((end - start) / (step * 86400000)) > 20000)
-    throw new RangeError('Contact search exceeds the 20000-step execution budget.');
+    throw new DestinyValidationError(
+      'ERR_OUT_OF_RANGE',
+      'Contact search exceeds the 20000-step execution budget.',
+    );
 }
 function bisect(
   start: number,
@@ -53,7 +60,11 @@ function bisect(
   for (let i = 0; i < 64 && right - left > toleranceMs; i++) {
     const mid = (left + right) / 2,
       r = residual(mid);
-    if (r === null) throw new RangeError('Contact residual unavailable inside bracket.');
+    if (r === null)
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        'Contact residual unavailable inside bracket.',
+      );
     const y = signedAngularDifferenceDeg(0, r);
     if (x * y <= 0) right = mid;
     else {

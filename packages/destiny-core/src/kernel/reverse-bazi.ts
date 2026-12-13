@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { SolarDay } from 'tyme4ts';
 import type { ZiHourSplitMode } from '../types/index.js';
 import {
@@ -100,7 +101,10 @@ function resolveMatchingHourWindows(
 function resolveMonthJieBoundsUtc(solarYear: number, monthBranch: number): [number, number] {
   const pair = MONTH_BRANCH_JIE_PAIR[monthBranch];
   if (!pair) {
-    throw new RangeError(`Invalid month branch ${monthBranch}.`);
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      `Invalid month branch ${monthBranch}.`,
+    );
   }
   const [startCode, endCode, endYearCarry] = pair;
   const startGregYear = monthBranch === 1 ? solarYear + 1 : solarYear;
@@ -191,7 +195,7 @@ export function reverseBaziToSolarRanges(
   options: ReverseBaziOptions,
 ): readonly SolarTimeRangeMatch[] {
   if (options.endYear < options.startYear) {
-    throw new RangeError('endYear must be >= startYear.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'endYear must be >= startYear.');
   }
   const yP = pillarFromGanzhiIndex(query.yearGanzhiIndex);
   const mP = pillarFromGanzhiIndex(query.monthGanzhiIndex);

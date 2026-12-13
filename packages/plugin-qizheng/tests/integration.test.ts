@@ -82,17 +82,16 @@ it('mounts the four nodes, packs evidence, and passes actual graph invariant/ver
   expect(hashCanonical(make())).toBe(hashCanonical(graph));
 });
 it('detects tampered longitude, daytime, limits, body nodes and relation evidence', () => {
+  const graph = make();
   for (const id of ['qizheng:QZ1', 'qizheng:QZ2', 'qizheng:QZ3', 'qizheng:star:sun']) {
-    const graph = make(),
-      bad = {
-        ...graph,
-        nodes: graph.nodes.map((n) =>
-          n.nodeId === id ? { ...n, payload: { ...n.payload, tampered: true } } : n,
-        ),
-      };
+    const bad = {
+      ...graph,
+      nodes: graph.nodes.map((n) =>
+        n.nodeId === id ? { ...n, payload: { ...n.payload, tampered: true } } : n,
+      ),
+    };
     expect(checkQizhengInvariants(bad).some((x) => x.severity === 'error')).toBe(true);
   }
-  const graph = make();
   expect(
     checkQizhengInvariants({
       ...graph,

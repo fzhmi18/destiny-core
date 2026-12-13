@@ -25,7 +25,7 @@
     "check:zero-cjk": "node scripts/check-zero-cjk.mjs",
     "check:zero-corpus": "node scripts/check-zero-corpus.mjs",
     "check:kline-traces": "node scripts/check-kline-traces.mjs",
-    "gate": "corepack pnpm run check:licenses && corepack pnpm run check:zero-cjk && corepack pnpm run check:zero-corpus && corepack pnpm run lint && corepack pnpm run audit:lint && corepack pnpm run typecheck && corepack pnpm run build && corepack pnpm run test:coverage && corepack pnpm run check:kline-traces",
+    "gate": "corepack pnpm run check:licenses && corepack pnpm run check:zero-cjk && corepack pnpm run check:zero-corpus && corepack pnpm run lint && corepack pnpm run audit:lint && corepack pnpm run typecheck && corepack pnpm run build && corepack pnpm run test:coverage && corepack pnpm run check:kline-traces && corepack pnpm run check:clause-links",
     "build:cases": "node scripts/build-rag-cases.mjs",
     "build:liuren-cases": "node scripts/build-liuren-cases.mjs",
     "build:taiyi-cases": "node scripts/build-taiyi-cases.mjs",
@@ -34,7 +34,10 @@
     "audit:isomorphism": "node scripts/audit-isomorphism.mjs",
     "audit:lint": "node scripts/audit-lint.mjs",
     "docs:api": "node scripts/generate-api-docs.mjs",
-    "audit:release": "node scripts/release-audit.mjs"
+    "audit:release": "node scripts/release-audit.mjs",
+    "check:clause-links": "node scripts/check-clause-links.mjs",
+    "check:timezones": "node scripts/check-timezones.mjs",
+    "audit:freeze-mutations": "node scripts/check-freeze-mutations.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",

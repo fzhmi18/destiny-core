@@ -1,0 +1,12 @@
+[
+  {
+    "mutation": "M1",
+    "exitCode": 1,
+    "killed": true
+  },
+  {
+    "mutation": "M6",
+    "exitCode": 1,
+    "killed": true
+  }
+]

@@ -1,3 +1,5 @@
+import type { ObservabilityLimitation } from 'destiny-core/types';
+import { DestinyValidationError } from 'destiny-core/types';
 import {
   findExactLichunUtcMs,
   findSolarTermInYearUtcMs,
@@ -10,7 +12,7 @@ import { TAIYI_EPOCH_REGISTRY } from './registries/foundation.registry.js';
 
 export function resolveTaiyiDun(utcMs: number) {
   if (!Number.isFinite(utcMs) || !Number.isFinite(new Date(utcMs).getTime()))
-    throw new RangeError('Invalid UTC timestamp.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid UTC timestamp.');
   const y = new Date(utcMs).getUTCFullYear();
   const summer = findSolarTermInYearUtcMs(y, 'xiazhi');
   const winter = findSolarTermInYearUtcMs(y, 'dongzhi');
@@ -33,7 +35,8 @@ export function accumulateTaiyi(time: CanonicalTimeContext, profile: TaiyiRulePr
   const date = time.effectiveSolarDate;
   const ceYear = resolveYear(time, profile);
   const epoch = resolveEpoch(profile);
-  if (epoch.ceYearOffset === undefined) throw new RangeError('Custom epoch offset missing.');
+  if (epoch.ceYearOffset === undefined)
+    throw new DestinyValidationError('ERR_MISSING_EVIDENCE', 'Custom epoch offset missing.');
   const years = integer(ceYear + epoch.ceYearOffset, 1, Number.MAX_SAFE_INTEGER);
   const monthBranch = time.solarTerms.currentMonthJie.monthBranchIndex;
   const monthYear = date.year + (date.month === 12 && monthBranch === 0 ? 1 : 0);
@@ -67,7 +70,7 @@ export function accumulateTaiyi(time: CanonicalTimeContext, profile: TaiyiRulePr
     dayAnchorEpoch: profile.dayAnchorEpoch,
     dayAnchorStatus:
       profile.dayEpochOffset === undefined ? profile.dayAnchorEpoch.calibration : 'custom_offset',
-    observabilityLimitations: ['ancient_lunar_day_equivalence_disputed', 'L0_rollover_adaptation'],
+    observabilityLimitations: accumulationLimitations,
     ledger: [
       {
         formula: 'CE year + explicit epoch offset',
@@ -139,7 +142,7 @@ function resolveEpoch(profile: TaiyiRuleProfile) {
 }
 function requireHour(profile: TaiyiRuleProfile, hours: number | null) {
   if (profile.calcMode === 'hour' && hours === null)
-    throw new RangeError('Hour mode requires a known L0 hour.');
+    throw new DestinyValidationError('ERR_UNKNOWN_HOUR', 'Hour mode requires a known L0 hour.');
 }
 
 function accumulatedDays(time: CanonicalTimeContext, profile: TaiyiRuleProfile) {
@@ -156,3 +159,13 @@ function accumulatedDays(time: CanonicalTimeContext, profile: TaiyiRuleProfile) 
   const days = integer(rawDays + dayAlignment, 1, Number.MAX_SAFE_INTEGER);
   return { civilDay, dayOffset, rawDays, dayAlignment, days };
 }
+
+const accumulationLimitations: readonly ObservabilityLimitation[] = [
+  {
+    code: 'TAIYI_DAY_ANCHOR_PENDING_COLLATION',
+    systemId: 'taiyi',
+    affectedNodeIds: ['taiyi:TY1'],
+    severity: 'info',
+    clauseKey: 'taiyi:boundary.modern_empirical_scope',
+  },
+];

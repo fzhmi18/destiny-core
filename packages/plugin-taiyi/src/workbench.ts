@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { EvidencePacker, verifyAiClaims } from 'destiny-core';
 import { diffDestinyGraphs, executeDestinyDag } from 'destiny-core/graph';
 import type { DestinyGraph } from 'destiny-core/graph';
@@ -8,7 +9,8 @@ import { taiyiPlugin } from './plugin.js';
 export function createTaiyiWorkbench(graph: DestinyGraph) {
   const payload = (id: string) => {
     const found = graph.nodes.find((n) => n.nodeId === `taiyi:${id}`);
-    if (!found) throw new RangeError(`Missing Taiyi node ${id}.`);
+    if (!found)
+      throw new DestinyValidationError('ERR_MISSING_EVIDENCE', `Missing Taiyi node ${id}.`);
     return found.payload;
   };
   return {

@@ -1,3 +1,4 @@
+import { mansionSummary, palaceSummary } from './qizheng-interpretation.registry.js';
 import { MANSIONS_28 } from 'destiny-core/primitives';
 import type { RawCanonEntryEn } from '../index.js';
 const stars = [
@@ -67,6 +68,7 @@ function entry(
   term: string,
   summary: string,
   status: RawCanonEntryEn['interpretationStatus'] = 'structural_only',
+  synthesized = false,
 ): RawCanonEntryEn {
   return {
     clauseKey: key,
@@ -74,35 +76,28 @@ function entry(
     termEn: term,
     summaryEn: summary,
     interpretationStatus: status,
+    ...(synthesized
+      ? {
+          sourceBook: 'destiny-core Qizheng Structural Commentary; Guolao Xingzong terminology',
+          eraOrAuthor: 'destiny-core Project Authors',
+          editionNote:
+            'Original English synthesis of symbolic roles; no classical verdict or quotation',
+          licenseBasis: 'original_synthesis' as const,
+        }
+      : {}),
   };
 }
 export const QIZHENG_EN: Readonly<Record<string, RawCanonEntryEn>> = Object.fromEntries([
   ...stars.flatMap((s) =>
     palaces.map((p) => {
       const key = `qizheng:placement.${s}.${p}` as const;
-      return [
-        key,
-        entry(
-          key,
-          `${s} in ${p}`,
-          'Inspect palace ruler, mansion ruler, occupants and directed element relations. The specific classical interpretation is pending collation.',
-          'pending_collation',
-        ),
-      ];
+      return [key, entry(key, `${s} in ${p}`, palaceSummary(s, p), 'structural_only', true)];
     }),
   ),
   ...stars.flatMap((s) =>
     MANSIONS_28.map((m) => {
       const key = `qizheng:mansion.${s}.${m.code}` as const;
-      return [
-        key,
-        entry(
-          key,
-          `${s} in ${m.code}`,
-          'Use explicit calibrated boundaries for the mansion offset. This index does not establish a historical boundary table or a life prediction.',
-          'pending_collation',
-        ),
-      ];
+      return [key, entry(key, `${s} in ${m.code}`, mansionSummary(s, m), 'structural_only', true)];
     }),
   ),
   ...Array.from({ length: 10 }, (_, stem) =>

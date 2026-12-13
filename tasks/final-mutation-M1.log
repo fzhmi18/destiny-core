@@ -1,0 +1,47 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ❯ packages/destiny-core/tests/kernel-invariants.test.ts (9 tests | 2 failed) 114ms
+   × L0 Kernel Spatiotemporal & Astronomical Invariants > anchors apparent-minus-mean EoT at 2024-02-11 and a 03:02 hour boundary 8ms
+     → expected 851.660724513772 to be less than or equal to -800
+   × L0 Kernel Spatiotemporal & Astronomical Invariants > anchors apparent-minus-mean EoT at 2024-11-03 and a 03:02 hour boundary 1ms
+     → expected -987.0294514348309 to be greater than or equal to 940
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > verifies Lichun, Xiazhi, and Dongzhi exact solar longitudes to sub-second precision 10ms
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > switches Month Pillar strictly at all 12 Jie and never at the 12 Zhongqi (while Yuejiang switches at Zhongqi) 13ms
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > satisfies Five-Tiger Dun (120 pairs) and Five-Rat Dun (120 pairs) algebraic identities 9ms
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > determines exact sunrise/sunset diurnal transitions across Northern & Southern hemispheres 51ms
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > enforces immutable True Solar Time lock and blocks any secondary correction 2ms
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > aligns Jieqi, Lunar New Year, and Gregorian annual slices and flags Spring-Lichun stagger 1ms
+   ✓ L0 Kernel Spatiotemporal & Astronomical Invariants > round-trips Four Pillars via reverseBaziToSolarRanges and replays SeededRng identically 17ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  09:52:11
+   Duration  1.68s (transform 306ms, setup 0ms, collect 632ms, tests 114ms, environment 0ms, prepare 325ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/destiny-core/tests/kernel-invariants.test.ts > L0 Kernel Spatiotemporal & Astronomical Invariants > anchors apparent-minus-mean EoT at 2024-02-11 and a 03:02 hour boundary
+AssertionError: expected 851.660724513772 to be less than or equal to -800
+ ❯ packages/destiny-core/tests/kernel-invariants.test.ts:32:23
+     30|       const seconds = computeEquationOfTimeSeconds(Date.parse(`${date}…
+     31|       expect(seconds).toBeGreaterThanOrEqual(min);
+     32|       expect(seconds).toBeLessThanOrEqual(max);
+       |                       ^
+     33|       // Central meridian, fixed offset, no DST: only EoT moves 03:02 …
+     34|       const ctx = resolveCanonicalTimeContext({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/destiny-core/tests/kernel-invariants.test.ts > L0 Kernel Spatiotemporal & Astronomical Invariants > anchors apparent-minus-mean EoT at 2024-11-03 and a 03:02 hour boundary
+AssertionError: expected -987.0294514348309 to be greater than or equal to 940
+ ❯ packages/destiny-core/tests/kernel-invariants.test.ts:31:23
+     29|     (date, min, max, hourBranch) => {
+     30|       const seconds = computeEquationOfTimeSeconds(Date.parse(`${date}…
+     31|       expect(seconds).toBeGreaterThanOrEqual(min);
+       |                       ^
+     32|       expect(seconds).toBeLessThanOrEqual(max);
+     33|       // Central meridian, fixed offset, no DST: only EoT moves 03:02 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

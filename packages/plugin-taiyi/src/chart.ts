@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { SIXTEEN_DEITY_RING } from 'destiny-core/primitives';
 import { at, integer, mod } from './math.js';
 import {
@@ -14,7 +15,11 @@ export type TaiyiDun = 'yang' | 'yin';
 export function taiyiPalaceRingIndex(palace: number): number {
   integer(palace, 1, 9);
   const index = TAIYI_PALACE_RING.findIndex((p) => p === palace);
-  if (index < 0) throw new RangeError('Central palace has no ring coordinate.');
+  if (index < 0)
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Central palace has no ring coordinate.',
+    );
   return index * 2;
 }
 export function taiyiSlotPalace(ringIndex: number): number | null {
@@ -42,7 +47,8 @@ export function buildTaiyiLayout(
 ) {
   integer(bureau, 1, 72);
   integer(activeBranch, 0, 11);
-  if (dun !== 'yang' && dun !== 'yin') throw new RangeError('Unknown dun.');
+  if (dun !== 'yang' && dun !== 'yin')
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Unknown dun.');
   const travel = dun === 'yang' ? TAIYI_YANG_TRAVEL : TAIYI_YIN_TRAVEL;
   const variant = dun === 'yang' ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [9, 8, 7, 6, 5, 4, 3, 2, 1];
   const cycle = middlePalacePolicy === 'skip_five' ? travel : variant;

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type { Wuxing } from './wuxing-ganzhi.js';
 
 export type TrigramCode = 'kun' | 'zhen' | 'kan' | 'dui' | 'gen' | 'li' | 'xun' | 'qian';
@@ -115,7 +116,10 @@ export function transformHexagramLines(mask6: number, movingLines1To6: readonly 
   let next = mask6 & 63;
   for (const line of movingLines1To6) {
     if (line < 1 || line > 6) {
-      throw new RangeError(`Hexagram line index ${line} out of [1, 6].`);
+      throw new DestinyValidationError(
+        'ERR_OUT_OF_RANGE',
+        `Hexagram line index ${line} out of [1, 6].`,
+      );
     }
     next ^= 1 << (line - 1);
   }

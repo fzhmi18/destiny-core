@@ -1,3 +1,5 @@
+import { DestinyValidationError } from '../../types/errors.js';
+import { overlayElementShift, overlayRelationShift } from '../kline/overlay.js';
 import type { DestinyGraph } from '../../graph/types.js';
 import { getWuxingInteraction, WUXING_ORDER, type Wuxing } from '../../primitives/index.js';
 import type {
@@ -87,7 +89,10 @@ function extractNamingBaziNodes(graph: DestinyGraph): {
   const b4 = byId.get('bazi:b4:strength_ledger') as unknown as B4StrengthPayload | undefined;
   const b6 = byId.get('bazi:b6:qiongtong_arbiter') as unknown as B6UsefulGodPayload | undefined;
   if (!b2 || !b4 || !b6) {
-    throw new RangeError('DestinyGraph must contain Bazi B2, B4, B6 nodes for NamingAdvisor.');
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      'DestinyGraph must contain Bazi B2, B4, B6 nodes for NamingAdvisor.',
+    );
   }
   return { b2, b4, b6 };
 }
@@ -221,14 +226,15 @@ export function recommendNamingProfile(graph: DestinyGraph): NamingProfileRecomm
       ? 'cooling_water'
       : 'balanced';
 
+  const preferred = preferredNamingElements(graph, b6);
   const samples = Object.values(BUILTIN_NAMING_CHARS)
-    .filter((c) => c.wuxing === b6.primaryUsefulElement)
+    .filter((c) => c.wuxing === preferred[0])
     .slice(0, 8);
 
   return {
     anchoredToB6Primary: b6.primaryUsefulElement,
-    recommendedPrimaryElement: b6.primaryUsefulElement,
-    recommendedSecondaryElements: b6.secondaryJoyElements,
+    recommendedPrimaryElement: preferred[0] ?? b6.primaryUsefulElement,
+    recommendedSecondaryElements: preferred.slice(1),
     strictlyAvoidElements: b6.tabooElements,
     climateTuningNeeded,
     missingElementsInNatal: b4.missingElements,
@@ -289,7 +295,10 @@ export function evaluatePersonalName(
   const surnameChars = Array.from(params.surname.trim());
   const givenChars = Array.from(params.givenName.trim());
   if (surnameChars.length === 0 || givenChars.length === 0) {
-    throw new RangeError('Both surname and givenName must be non-empty strings.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Both surname and givenName must be non-empty strings.',
+    );
   }
 
   const surnameRecs = surnameChars.map((c) => resolveCharacterMeta(c, params.dictionaryAdapter));
@@ -301,7 +310,10 @@ export function evaluatePersonalName(
     : undefined;
 
   // B6 Wuxing & Tiaohou dominates (>= 85%); Sancai Wuge is strictly auxiliary (<= 15%)
-  const b6CoreScore = coreEval.alignmentScore * 0.78 + coreEval.flowScore * 0.22;
+  const b6CoreScore =
+    coreEval.alignmentScore * 0.78 +
+    coreEval.flowScore * 0.22 +
+    namingOverlayScore(graph, givenRecs);
   const totalScore = clamp100(
     sancaiWuge ? b6CoreScore * 0.86 + sancaiWuge.wugeScore * 0.14 : b6CoreScore,
   );
@@ -338,7 +350,10 @@ export function evaluateBrandName(
   const { b4, b6 } = extractNamingBaziNodes(graph);
   const chars = Array.from(params.brandName.trim());
   if (chars.length === 0) {
-    throw new RangeError('brandName must be a non-empty string.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'brandName must be a non-empty string.',
+    );
   }
 
   const recs = chars.map((c) => resolveCharacterMeta(c, params.dictionaryAdapter));
@@ -347,7 +362,10 @@ export function evaluateBrandName(
     params.industryElement !== undefined ? b6.finalElementWeights[params.industryElement] * 10 : 0;
 
   const totalScore = clamp100(
-    coreEval.alignmentScore * 0.75 + coreEval.flowScore * 0.25 + industryBoost,
+    coreEval.alignmentScore * 0.75 +
+      coreEval.flowScore * 0.25 +
+      industryBoost +
+      namingOverlayScore(graph, recs),
   );
 
   const clauseKeys: ClauseKey[] = [
@@ -367,4 +385,25 @@ export function evaluateBrandName(
     confidence: 'heuristic',
     clauseKeys,
   };
+}
+
+function namingOverlayScore(
+  graph: DestinyGraph,
+  records: readonly CharacterLookupRecord[],
+): number {
+  if (records.length === 0) return 0;
+  return (
+    overlayRelationShift(graph) +
+    records.reduce((s, r) => s + overlayElementShift(graph, r.wuxing), 0) / records.length
+  );
+}
+function preferredNamingElements(graph: DestinyGraph, b6: B6UsefulGodPayload): readonly Wuxing[] {
+  const original = [b6.primaryUsefulElement, ...b6.secondaryJoyElements];
+  if (!WUXING_ORDER.some((e) => overlayElementShift(graph, e) !== 0)) return original;
+  return WUXING_ORDER.filter((e) => !b6.tabooElements.includes(e)).sort(
+    (a, b) =>
+      b6.finalElementWeights[b] +
+      overlayElementShift(graph, b) / 10 -
+      (b6.finalElementWeights[a] + overlayElementShift(graph, a) / 10),
+  );
 }

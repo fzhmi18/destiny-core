@@ -1,15 +1,33 @@
-import { astro } from 'iztro';
+import { DestinyValidationError } from '../../types/errors.js';
+import type { astro as IztroAstro } from 'iztro';
 import { LunarDay } from 'tyme4ts';
 import type { CanonicalTimeContext } from '../../kernel/index.js';
+import { requireOptionalPeer } from '../../primitives/optional-peer.js';
 import { DEFAULT_ZIWEI_PROFILE, validateZiweiProfile, type ZiweiRuleProfile } from './profile.js';
+
+let iztroAstro: typeof IztroAstro | null = null;
+let iztroLoadError: unknown = null;
+try {
+  const mod = await import('iztro');
+  iztroAstro = mod.astro;
+} catch (err) {
+  iztroLoadError = err;
+}
 
 export function adaptIztro(
   time: CanonicalTimeContext,
   gender: 'male' | 'female',
   profile: ZiweiRuleProfile = DEFAULT_ZIWEI_PROFILE,
 ) {
+  const astro = requireOptionalPeer(
+    iztroAstro,
+    'iztro',
+    'destiny-core/systems/ziwei',
+    iztroLoadError,
+  );
   validateZiweiProfile(profile);
-  if (!time.hourKnown) throw new RangeError('Ziwei requires a known birth hour.');
+  if (!time.hourKnown)
+    throw new DestinyValidationError('ERR_UNKNOWN_HOUR', 'Ziwei requires a known birth hour.');
   const date = time.effectiveSolarDate;
   const hour = Math.floor(date.secondsSinceMidnight / 3600);
   const timeIndex = hour === 23 ? 12 : Math.floor((hour + 1) / 2);
@@ -58,7 +76,10 @@ function resolvePlacementDate(
   if (!lunar.isLeapMonth || profile.leapMonthPolicy !== 'as_next_month' || lunar.lunarDay > 15)
     return physical;
   if (lunar.lunarMonth === 12)
-    throw new RangeError('Leap twelfth-month normalization needs an explicit year-stem policy.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Leap twelfth-month normalization needs an explicit year-stem policy.',
+    );
   const solar = LunarDay.fromYmd(
     lunar.lunarYear,
     lunar.lunarMonth + 1,

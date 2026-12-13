@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import {
   createSeededRng,
   guardNoSecondarySolarCorrection,
@@ -191,7 +192,8 @@ function buildPluginSteps(params: {
     dependsOnSteps: ['01_kernel_pillars_and_relations'],
     execute(): DagStepOutput {
       if (plugin.requiresQuestionDomain && !params.questionDomain) {
-        throw new RangeError(
+        throw new DestinyValidationError(
+          'ERR_QUESTION_DOMAIN_REQUIRED',
           `Paradigm B system "${plugin.systemId}" requires explicit questionDomain.`,
         );
       }

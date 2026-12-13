@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { buildTaiyiLayout } from './chart.js';
 import { computeTaiyiCount } from './counts.js';
 import { at, integer, mod } from './math.js';
@@ -15,13 +16,15 @@ function lodgeRing(ring: number): number {
 }
 function palaceBranch(palace: number) {
   const branch = RENDAO_PALACE_BRANCH[palace];
-  if (branch === undefined) throw new RangeError('No natal branch lodging for palace.');
+  if (branch === undefined)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'No natal branch lodging for palace.');
   return branch;
 }
 function generals(total: number, host: boolean) {
   if (total % 10 === 5) {
     const general = (host ? RENDAO_HOST_CENTER : RENDAO_GUEST_CENTER)[total];
-    if (general === undefined) throw new RangeError('Unknown central count.');
+    if (general === undefined)
+      throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Unknown central count.');
     return { general, deputy: mod(general + 6, 12) };
   }
   const number = total % 10 || Math.floor(total / 10);

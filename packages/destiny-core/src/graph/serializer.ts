@@ -107,6 +107,7 @@ export function evaluateGraphPredicate(
   graph: DestinyGraph,
   predicate: GraphPredicate,
 ): GraphQueryResult {
+  if (predicate.kind === 'not') return evaluateNegativePredicate(graph, predicate);
   if (predicate.kind === 'all' || predicate.kind === 'any')
     return evaluateCompositePredicate(graph, predicate);
   if (predicate.kind === 'has_node') {
@@ -120,19 +121,63 @@ export function evaluateGraphPredicate(
   }
 
   if (predicate.kind === 'node_field_equals') {
-    const hit = graph.nodes.find((n) => n.nodeId === predicate.nodeId);
-    const matches = Boolean(
-      hit && readPayloadPath(hit.payload, predicate.field) === predicate.expected,
-    );
-    return {
-      matched: matches,
-      matchedNodeIds: matches && hit ? [hit.nodeId] : [],
-      matchedEdgeIds: [],
-      effectiveConfidence: matches && hit ? hit.confidence : null,
-    };
+    return evaluateFieldPredicate(graph, predicate);
   }
 
   return evaluateEdgePredicate(graph, predicate);
+}
+
+function evaluateFieldPredicate(
+  graph: DestinyGraph,
+  predicate: Extract<GraphPredicate, { kind: 'node_field_equals' }>,
+): GraphQueryResult {
+  const hit = graph.nodes.find((n) => n.nodeId === predicate.nodeId);
+  const matches = Boolean(
+    hit && readPayloadPath(hit.payload, predicate.field) === predicate.expected,
+  );
+  return {
+    matched: matches,
+    matchedNodeIds: matches && hit ? [hit.nodeId] : [],
+    matchedEdgeIds: [],
+    effectiveConfidence: matches && hit ? hit.confidence : null,
+  };
+}
+
+function evaluateNegativePredicate(
+  graph: DestinyGraph,
+  predicate: Extract<GraphPredicate, { kind: 'not' }>,
+): GraphQueryResult {
+  const evidence = predicate.evidenceNodeIds.map((id) => graph.nodes.find((n) => n.nodeId === id));
+  const complete =
+    evidence.length > 0 &&
+    evidence.every((node) => node !== undefined) &&
+    predicateFieldsAvailable(graph, predicate.predicate);
+  const matched = complete && !evaluateGraphPredicate(graph, predicate.predicate).matched;
+  const nodes = matched ? evidence.filter((node) => node !== undefined) : [];
+  return {
+    matched,
+    matchedNodeIds: nodes.map((node) => node.nodeId),
+    matchedEdgeIds: [],
+    effectiveConfidence: nodes.length
+      ? minConfidence(...nodes.map((node) => node.confidence))
+      : null,
+  };
+}
+
+function predicateFieldsAvailable(graph: DestinyGraph, predicate: GraphPredicate): boolean {
+  if (predicate.kind === 'all' || predicate.kind === 'any')
+    return (
+      predicate.predicates.length > 0 &&
+      predicate.predicates.every((part) => predicateFieldsAvailable(graph, part))
+    );
+  if (predicate.kind === 'not') return predicateFieldsAvailable(graph, predicate.predicate);
+  if (predicate.kind !== 'node_field_equals') return true;
+  const node = graph.nodes.find((entry) => entry.nodeId === predicate.nodeId);
+  const value = readPayloadPath(node?.payload, predicate.field);
+  return (
+    typeof value === typeof predicate.expected &&
+    (typeof value !== 'number' || Number.isFinite(value))
+  );
 }
 
 function evaluateEdgePredicate(

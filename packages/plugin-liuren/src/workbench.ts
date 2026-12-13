@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { diffDestinyGraphs, executeDestinyDag } from 'destiny-core/graph';
 import type { DestinyGraph } from 'destiny-core/graph';
 import { EvidencePacker, verifyAiClaims } from 'destiny-core';
@@ -8,7 +9,7 @@ import type { LiurenRuleProfile } from './profile.js';
 
 export function createLiurenWorkbench(graph: DestinyGraph) {
   if (!graph.nodes.some((n) => n.nodeId === 'liuren:LR4'))
-    throw new RangeError('Graph contains no Liuren workbench.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Graph contains no Liuren workbench.');
   return {
     foundation: graph.nodes.find((n) => n.nodeId === 'liuren:LR1')?.payload,
     rules: graph.nodes.find((n) => n.nodeId === 'liuren:LR2')?.payload,

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { resolveLegacyProfiles } from './phase3-profiles.js';
 import { required } from '../primitives/checked.js';
 import { executeDestinyDag, type DagStepDefinition, type DagStepOutput } from './dag-executor.js';
@@ -343,7 +344,10 @@ export function buildPhase3Steps(
 ): readonly DagStepDefinition[] {
   const hasB = [systems.liuyao, systems.qimen, systems.meihua, systems.cards].some(Boolean);
   if (hasB && !ALL_QUESTION_DOMAINS.includes(questionDomain as QuestionDomain))
-    throw new RangeError('Phase 3 divination requires QuestionDomain.');
+    throw new DestinyValidationError(
+      'ERR_QUESTION_DOMAIN_REQUIRED',
+      'Phase 3 divination requires QuestionDomain.',
+    );
   const steps: DagStepDefinition[] = [];
   if (systems.liuyao)
     steps.push(...liuyaoSteps(time, systems.liuyao, required(questionDomain), seed));

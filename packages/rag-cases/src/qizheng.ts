@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { hashCanonical } from 'destiny-core/kernel';
 import { ALL_THEME_DOMAINS } from 'destiny-core/types';
 import type { RagFeatureSignature } from 'destiny-core/graph';
@@ -27,7 +28,10 @@ export function indexPrintedQizhengCase(seed: PrintedQizhengCase): RagCanonicalC
     !seed.sourceUrl ||
     !seed.facts.length
   )
-    throw new RangeError('Printed Qizheng case requires source provenance and recorded facts.');
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      'Printed Qizheng case requires source provenance and recorded facts.',
+    );
   const discreteTokens = seed.facts
     .map((f) => `qizheng:printed:${f.subject}:${f.field}:${f.value}`)
     .sort();

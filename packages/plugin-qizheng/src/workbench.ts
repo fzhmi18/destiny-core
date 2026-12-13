@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { required } from './checked.js';
 import { EvidencePacker, verifyAiClaims, synthesizeEvidence } from 'destiny-core';
 import type { LifeDomainEvidence } from 'destiny-core';
@@ -12,7 +13,10 @@ import { STAR_ELEMENTS } from './registries/foundation.registry.js';
 
 export function createQizhengWorkbench(graph: DestinyGraph) {
   if (!graph.nodes.some((n) => n.nodeId === 'qizheng:QZ4'))
-    throw new RangeError('Graph contains no Qizheng workbench.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Graph contains no Qizheng workbench.',
+    );
   return {
     foundation: required(graph.nodes.find((n) => n.nodeId === 'qizheng:QZ1')).payload,
     relations: required(graph.nodes.find((n) => n.nodeId === 'qizheng:QZ2')).payload,
@@ -46,7 +50,7 @@ export function synthesizeQizhengEvidence(
   other: readonly LifeDomainEvidence[],
 ) {
   if (qizheng.some((e) => e.systemId !== 'qizheng'))
-    throw new RangeError('Qizheng evidence owner mismatch.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Qizheng evidence owner mismatch.');
   return synthesizeEvidence([...qizheng, ...other]);
 }
 export function qizhengNeutralEvidence(graph: DestinyGraph): LifeDomainEvidence[] {
@@ -68,7 +72,10 @@ export function compareQizhengCharts(left: QizhengChart, right: QizhengChart) {
     left.profile.zodiacAndMansionBasis !== right.profile.zodiacAndMansionBasis ||
     left.profile.siderealOffsetDeg !== right.profile.siderealOffsetDeg
   )
-    throw new RangeError('Synastry requires the same explicit zodiac frame.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Synastry requires the same explicit zodiac frame.',
+    );
   return {
     leftLifeRuler: left.lifeRuler,
     rightLifeRuler: right.lifeRuler,

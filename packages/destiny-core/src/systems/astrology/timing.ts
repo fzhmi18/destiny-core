@@ -1,5 +1,5 @@
-import { Engine, lunarEclipses, solarEclipses, voidOfCourse } from 'caelus';
-import { embeddedData } from 'caelus/data-embedded';
+import { DestinyValidationError } from '../../types/errors.js';
+import { getCaelus, getCaelusEngine } from './peer-caelus.js';
 import {
   computeAstrologyChart,
   houseOf,
@@ -98,11 +98,15 @@ function validateSearch(
     stepDays <= 0 ||
     (end - start) / (stepDays * DAY) > 1000000
   )
-    throw new RangeError('Invalid transit search window or step.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Invalid transit search window or step.',
+    );
 }
 function samplePosition(position: (utcMs: number) => number, utcMs: number): number {
   const value = position(utcMs);
-  if (!Number.isFinite(value)) throw new RangeError('Nonfinite transit ephemeris sample.');
+  if (!Number.isFinite(value))
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Nonfinite transit ephemeris sample.');
   return value;
 }
 function bisect(
@@ -152,7 +156,7 @@ export function secondaryProgressions(
     Object.keys(chart.bodies)
       .filter((name) => name !== 'south_node')
       .map((name) => {
-        const position = new Engine(embeddedData).longitude(
+        const position = getCaelusEngine().longitude(
           progressionBodyId(name, chart),
           utcToJd(progressed),
         );
@@ -180,7 +184,10 @@ export function solarArcDirections(
 }
 export function annualProfection(chart: AstrologyChart, completedAge: number) {
   if (!Number.isInteger(completedAge) || completedAge < 0)
-    throw new RangeError('Profection age must be completed whole years.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Profection age must be completed whole years.',
+    );
   const sign = (Math.floor(chart.angles.asc / 30) + completedAge) % 12;
   const rulers = [
     'mars',
@@ -199,14 +206,15 @@ export function annualProfection(chart: AstrologyChart, completedAge: number) {
   return { house: (completedAge % 12) + 1, sign, lordOfYear: rulers[sign] as string };
 }
 export function eclipseHouseEvents(chart: AstrologyChart, start: number, end: number) {
-  const engine = new Engine(embeddedData);
+  const engine = getCaelusEngine();
+  const c = getCaelus();
   const events = [
-    ...solarEclipses(engine, utcToJd(start), utcToJd(end)).map((e) => ({
+    ...c.solarEclipses(engine, utcToJd(start), utcToJd(end)).map((e) => ({
       ...e,
       body: 'sun',
       kind: 'solar',
     })),
-    ...lunarEclipses(engine, utcToJd(start), utcToJd(end)).map((e) => ({
+    ...c.lunarEclipses(engine, utcToJd(start), utcToJd(end)).map((e) => ({
       ...e,
       body: 'moon',
       kind: 'lunar',
@@ -236,7 +244,7 @@ export function evaluateElection(
       : chart.profile.zodiac === 'sidereal_lahiri'
         ? 'sidereal:lahiri'
         : 'sidereal:fagan_bradley';
-  const moonVoid = voidOfCourse(new Engine(embeddedData), utcToJd(chart.utcMs), zodiac);
+  const moonVoid = getCaelus().voidOfCourse(getCaelusEngine(), utcToJd(chart.utcMs), zodiac);
   const retrogrades = avoidRetrograde.filter((name) => chart.bodies[name]?.retrograde);
   return {
     moonVoid: moonVoid.isVoid,

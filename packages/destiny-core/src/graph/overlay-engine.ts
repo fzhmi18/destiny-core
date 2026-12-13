@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type {
   OverlayActionAst,
   OverlayConditionAst,
@@ -79,7 +80,10 @@ function applySingleOverlayAction(
 ): string | null {
   if (action.kind === 'emit_derived_node') {
     if (state.nodesById.has(action.nodeId))
-      throw new Error(`Overlay conflict: node ${action.nodeId} already exists.`);
+      throw new DestinyValidationError(
+        'ERR_OVERLAY_CONFLICT',
+        `Overlay conflict: node ${action.nodeId} already exists.`,
+      );
     const newNode: GraphNode = {
       nodeId: action.nodeId,
       systemId: 'overlay',
@@ -109,7 +113,10 @@ function applySingleOverlayAction(
   if (action.kind === 'override_edge_state') {
     const existing = state.edgesById.get(action.edgeId);
     if (!existing) {
-      throw new Error(`Overlay missing edge: ${action.edgeId}`);
+      throw new DestinyValidationError(
+        'ERR_OVERLAY_CONFLICT',
+        `Overlay missing edge: ${action.edgeId}`,
+      );
     }
     state.edgesById.set(action.edgeId, {
       ...existing,
@@ -127,7 +134,7 @@ function applySingleOverlayAction(
     ).toFixed(6),
   );
   if (!Number.isFinite(state.themeWeights[action.theme]))
-    throw new RangeError('Overlay weight overflow.');
+    throw new DestinyValidationError('ERR_INVALID_OVERLAY', 'Overlay weight overflow.');
   return `theme:${action.theme}`;
 }
 
@@ -158,14 +165,7 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
     }
     const affected: string[] = [];
     for (const act of rule.then) {
-      if (act.kind === 'override_edge_state') {
-        if (
-          edgeWrites.has(act.edgeId) ||
-          graph.overlayHitTrace.some((h) => h.affectedIds.includes(act.edgeId))
-        )
-          throw new Error(`Overlay conflict: multiple writes to edge ${act.edgeId}`);
-        edgeWrites.add(act.edgeId);
-      }
+      checkEdgeWrite(act, edgeWrites, graph);
       const hitId = applySingleOverlayAction(
         act,
         rule.customRuleId,
@@ -210,6 +210,7 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
         version: overlay.version,
         overlayHash: hashRuleOverlay(overlay),
         baseGraphHash: graph.graphHash,
+        baseThemeWeights: graph.themeWeights,
       },
     ],
     ragSignature: nextRag,
@@ -223,7 +224,24 @@ export function applyRuleOverlay(graph: DestinyGraph, overlay: RuleOverlay): Des
 
 function checkOverlayBinding(graph: DestinyGraph, overlay: RuleOverlay): void {
   if (overlay.targetGraphHash && overlay.targetGraphHash !== graph.graphHash)
-    throw new Error('Overlay graph binding mismatch.');
+    throw new DestinyValidationError('ERR_OVERLAY_CONFLICT', 'Overlay graph binding mismatch.');
   if (graph.overlayBindings?.some((b) => b.overlayId === overlay.overlayId))
-    throw new Error(`Duplicate overlay: ${overlay.overlayId}`);
+    throw new DestinyValidationError(
+      'ERR_OVERLAY_CONFLICT',
+      `Duplicate overlay: ${overlay.overlayId}`,
+    );
+}
+
+function checkEdgeWrite(act: OverlayActionAst, edgeWrites: Set<string>, graph: DestinyGraph): void {
+  if (act.kind === 'override_edge_state') {
+    if (
+      edgeWrites.has(act.edgeId) ||
+      graph.overlayHitTrace.some((h) => h.affectedIds.includes(act.edgeId))
+    )
+      throw new DestinyValidationError(
+        'ERR_OVERLAY_CONFLICT',
+        `Overlay conflict: multiple writes to edge ${act.edgeId}`,
+      );
+    edgeWrites.add(act.edgeId);
+  }
 }

@@ -1,3 +1,5 @@
+import type { ObservabilityLimitation } from '../../types/index.js';
+import { DestinyValidationError } from '../../types/errors.js';
 import { required } from '../../primitives/checked.js';
 import { describeHexagram, nuclearHexagramMask, getTrigramByMask } from '../../primitives/index.js';
 import { getWuxingInteraction } from '../../primitives/index.js';
@@ -40,7 +42,10 @@ export function evaluateMeihua(input: { readonly cast: MeihuaCast; readonly mont
   if (input.cast.method === 'direction') {
     const { upperPalace, lowerPalace, moving } = input.cast;
     if (!(upperPalace in PALACE_MASK) || !(lowerPalace in PALACE_MASK))
-      throw new RangeError('Direction must be a noncentral Luoshu palace.');
+      throw new DestinyValidationError(
+        'ERR_INVALID_ARGUMENT',
+        'Direction must be a noncentral Luoshu palace.',
+      );
     cast = castHexagram({
       method: 'numbers',
       upper: getTrigramByMask(required(PALACE_MASK[upperPalace])).earlyHeavenNumber,
@@ -89,7 +94,17 @@ export function evaluateMeihua(input: { readonly cast: MeihuaCast; readonly mont
     body,
     use,
     stages,
-    observabilityLimitations: ['external_omen_unobserved'],
+    observabilityLimitations: meihuaLimitations,
     ruleProfile: 'fixed_original_body_v1',
   };
 }
+
+const meihuaLimitations: readonly ObservabilityLimitation[] = [
+  {
+    code: 'UNOBSERVABLE_MEIHUA_OMEN',
+    systemId: 'meihua',
+    affectedNodeIds: ['meihua:chart'],
+    severity: 'warning',
+    clauseKey: 'meihua:external_omen',
+  },
+];

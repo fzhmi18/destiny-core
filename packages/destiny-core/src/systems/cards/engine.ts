@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import { required } from '../../primitives/checked.js';
 import type { SeededRng } from '../../kernel/index.js';
 export type CardSpread =
@@ -145,7 +146,8 @@ export interface CardLink {
   kind: 'flow' | 'crosses' | 'mirror' | 'knight' | 'row' | 'column' | 'diagonal';
 }
 export function drawCards(input: CardsInput, rng: SeededRng) {
-  if (!Object.hasOwn(ROLES, input.spread)) throw new RangeError('Unknown spread.');
+  if (!Object.hasOwn(ROLES, input.spread))
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Unknown spread.');
   const lenormand = input.spread.startsWith('lenormand') || input.spread === 'grand_tableau';
   const deck = lenormand ? LENORMAND_DECK : TAROT_DECK;
   const roles = ROLES[input.spread],

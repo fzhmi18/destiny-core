@@ -1,4 +1,4 @@
-import { aspectPhase } from 'caelus';
+import { getCaelus } from './peer-caelus.js';
 import type { AstrologyChart, AstrologyBody } from './adapter.js';
 import { angularDistance, type AstrologyRuleProfile } from './profile.js';
 export const ASPECT_ANGLES = {
@@ -62,7 +62,7 @@ export function compareAspectBodies(
           aspect,
           angle,
           errorDegrees,
-          phase: aspectPhase(a.longitude, a.speed, b.longitude, b.speed, angle),
+          phase: getCaelus().aspectPhase(a.longitude, a.speed, b.longitude, b.speed, angle),
         },
       ];
     });

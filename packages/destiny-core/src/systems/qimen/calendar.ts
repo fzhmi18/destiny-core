@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import { QIMEN_HALF_TERMS } from './foundation.registry.js';
 import { findSolarTermInYearUtcMs, computeEquationOfTimeSeconds } from '../../kernel/index.js';
 import type { CanonicalTimeContext, SolarTermCode } from '../../kernel/index.js';
@@ -21,7 +22,7 @@ export function resolveZhirunHalfYear(day: number, half: ZhirunHalfYear) {
     day < half.startDay ||
     day >= half.endDay
   )
-    throw new RangeError('Invalid Zhirun half-year or day.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid Zhirun half-year or day.');
   const elapsed = day - half.startDay;
   const block = Math.floor(elapsed / 15);
   return {

@@ -23,7 +23,9 @@ it('switches into period 9 at the exact Lichun instant', () => {
   });
   expect(before.period).toBe(8);
   expect(after.period).toBe(9);
-  expect(after.observabilityLimitations).toEqual(['external_landform_unobserved']);
+  expect(after.observabilityLimitations).toEqual([
+    expect.objectContaining({ code: 'UNOBSERVABLE_EXTERNAL_LUANTOU', systemId: 'fengshui' }),
+  ]);
   expect(XUANKONG_PAIR_MATRIX).toHaveLength(81);
 });
 it('maps male/female five to Kun/Gen and all other life guas to real trigrams', () => {

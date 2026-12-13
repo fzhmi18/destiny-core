@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { executeDestinyDag, type ExecuteDestinyDagParams } from './dag-executor.js';
 import {
   hashCanonical,
@@ -84,6 +85,9 @@ function astrologyFromRuleProfile(profile: RuleProfile | undefined): AstrologyRu
   if (!profile) return DEFAULT_ASTROLOGY_PROFILE;
   const houseSystem = profile.astrology.houseSystem;
   if (houseSystem === 'alcabitius' || houseSystem === 'regiomontanus')
-    throw new RangeError('Phase 2 adapter requires one of its five supported house systems.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Phase 2 adapter requires one of its five supported house systems.',
+    );
   return { ...DEFAULT_ASTROLOGY_PROFILE, zodiac: profile.astrology.zodiacMode, houseSystem };
 }

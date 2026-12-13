@@ -1,0 +1,78 @@
+[
+  {
+    "mutation": "M7",
+    "exitCode": 1,
+    "failedTests": [
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (9, 9) in Period 1 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (8, 8) in Period 9 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 1) in Period 2 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 6) in Period 1 -> mountainTimeliness=current, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 6) in Period 6 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 6) in Period 9 -> mountainTimeliness=next, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 4) in Period 1 -> mountainTimeliness=current, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 4) in Period 4 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (1, 4) in Period 9 -> mountainTimeliness=next, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (2, 5) in Period 2 -> mountainTimeliness=current, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (2, 5) in Period 8 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (2, 5) in Period 9 -> mountainTimeliness=future, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (5, 2) in Period 5 -> mountainTimeliness=current, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (5, 2) in Period 8 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (5, 2) in Period 9 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (3, 7) in Period 3 -> mountainTimeliness=current, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (3, 7) in Period 7 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (3, 7) in Period 9 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (6, 8) in Period 8 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (6, 8) in Period 9 -> mountainTimeliness=retired, polarity=adverse",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (7, 9) in Period 9 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (7, 9) in Period 8 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (4, 9) in Period 4 -> mountainTimeliness=current, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (4, 9) in Period 9 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (4, 9) in Period 8 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (8, 9) in Period 9 -> mountainTimeliness=retired, polarity=mixed",
+      "Xuankong Fengshui Independent Classical Golden Suite (72 Cases) pair (8, 9) in Period 1 -> mountainTimeliness=retired, polarity=adverse",
+      "evaluates all 81 ordered pairs in all nine observation periods with dynamic meanings"
+    ],
+    "killed": true,
+    "restored": true,
+    "restoredSha256": "aafc32ac8f33173256c9ee74d887ef907b634f8431124a98ff64d0b5e6327cda"
+  },
+  {
+    "mutation": "M8a",
+    "exitCode": 1,
+    "failedTests": [
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-023 \u5360\u9a8c\u4e00\u3001\u4e59\u9149\u4e03\u6708\u5e9a\u5b50\u65e5\u7532\u7533\u65f6\uff0c\u626c\u5dde\u5175\u76d0\u9053\u8bb3\u6c49\u5f0f\u5218\u516c\u7956\u5360\uff0c\u4e0d\u8a00\u67d0\u4e8b\uff0c\u6d89\u5bb3\u3001\u987e\u7956\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-031 \u5360\u9a8c\u56db\u3001\u4e01\u4e11\u6b63\u6708\u5df1\u5df3\u65e5\u5df1\u5df3\u65f6\u5b50\u5c06\uff0c\u6ed5\u53bf\u8bb3\u76db\u7f8e\u5f20\u516c\u7956\u6709\u516b\u95e8\u751f\u4f1a\u8bd5\uff0c\u8bf7\u516d\u58ec\u8bf8\u53cb\u6240\u65ad\u4e4b\u8bfe\u6301\u51fa\u4e0e\u4f59\u5360\uff0c\u65e0\u7984\uff0c\u620c\u4ea5\u7a7a\u3001\u5348\u672a\u843d\u7a7a\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-034 \u5360\u9a8c\u4e03\u3001\u4e01\u4e11\u4e8c\u6708\u7678\u672a\u65e5\u620a\u5348\u65f6\uff0c\u540c\u4e61\u5b5d\u5ec9\u5b59\u5927\u5b9c\u5148\u751f\u53e3\u62a5\u5348\u65f6\uff0c\u5360\u4f1a\u8bd5\u4e2d\u5426\uff0c\u4e88\u8896\u4f20\u4e00\u8bfe\uff0c\u6d89\u5bb3\u3001\u4ece\u9769\uff0c\u7533\u9149\u7a7a\u3001\u5b50\u4e11\u843d\u7a7a\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-040 \u5360\u9a8c\u4e09\u3001\u620a\u8fb0\u5341\u4e8c\u6708\u5e9a\u5bc5\u65e5\u5e9a\u8fb0\u65f6\uff0c\u5fbd\u5dde\u6c6a\u4ed9\u6c11\u3001\u90b5\u65e0\u5947\u5728\u4eac\uff0c\u5360\u5c11\u5b97\u4f2f\u9a6c\u5eb7\u5e84\u80fd\u5165\u76f8\u5426\uff0c\u6d89\u5bb3\u3001\u987e\u7956\uff0c\u5348\u672a\u7a7a\u3001\u5bc5\u536f\u843d\u7a7a\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-048 \u5360\u9a8c\u5341\u4e00\u3001\u7678\u9149\u4e8c\u6708\u7532\u5b50\u65e5\u5df1\u5df3\u65f6\uff0c\u4e39\u9633\u8d3a\u4e2d\u601c\u5148\u751f\u5c45\u5927\u5bc5\u53f0\u65f6\u8bf7\u5360\uff0c\u53cd\u541f\u3001\u7384\u80ce\u3001\u89c1\u673a\uff0c\u620c\u4ea5\u7a7a\u3001\u8fb0\u5df3\u843d\u7a7a\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-070 \u5360\u9a8c\u4e09\u5341\u4e09\u3001\u58ec\u5348\u5341\u6708\u8f9b\u672a\u65e5\u7532\u5348\u65f6\uff0c\u6850\u57ce\u5927\u4e2d\u4e1e\u65b9\u6f5c\u592b\u5148\u751f\u5949\u8bcf\u8fdb\u4eac\uff0c\u4f4f\u6768\u67f3\u5df7\u7f57\u5b85\u7d22\u5360\uff0c\u65e0\u8def\u3001\u65e0\u7984\uff0c\u620c\u4ea5\u7a7a\u3001\u5df3\u5348\u843d\u7a7a\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-100 \u5360\u9a8c\u4e8c\u3001\u4e19\u5bc5\u4e11\u6708\u7532\u7533\u7678\u9149\u65f6\uff0c\u5357\u4eac\u9648\u5f00\u5b50\u3001\u5c71\u53f3\u53f8\u5316\u5357\u76f8\u987e\u95f4\uff0c\u76f8\u95ee\u5f7c\u8896\u4e2d\u662f\u4f55\u7269\u4ef6\uff0c\u4e88\u8896\u4f20\u4e00\u8bfe\u4ee5\u5c04\u4e4b\uff0c\u6d89\u5bb3\u3001\u987e\u7956\u3002",
+      "Public-domain Zhinan printed classical plates, independent expectations zhinan-110 \u5360\u9a8c\u4e94\u3001\u8f9b\u672a\u516d\u6708\u7678\u536f\u65e5\u4e59\u536f\u65f6\uff0c\u53f0\u4e2d\u738b\u65cb\u5b98\u7236\u5e08\u5360\u4e0a\u758f\uff0c\u4ece\u9769\u3001\u7edd\u55e3\uff0c\u8fb0\u5df3\u7a7a\u3001\u7533\u9149\u843d\u7a7a\u3002"
+    ],
+    "killed": true,
+    "restored": true,
+    "restoredSha256": "4f7db650c20f0b58dabe6bfb0cab9a6ac92767a3c37b3bb9d28d0e3a67184d21"
+  },
+  {
+    "mutation": "M8b",
+    "exitCode": 1,
+    "failedTests": [
+      "computes explicit Ziqi anchor, quarter cycle, whole cycle and negative time",
+      "publishes the Qing Ziqi sexagesimal anchor and exact rate-derived cycle"
+    ],
+    "killed": true,
+    "restored": true,
+    "restoredSha256": "31e61999651ec8b23cd6c41d35386e64a0c25437b5f0421badbaaa34c9c838df"
+  },
+  {
+    "mutation": "M8c",
+    "exitCode": 1,
+    "failedTests": [
+      "switches at L0 dongzhi within one second",
+      "switches at L0 xiazhi within one second"
+    ],
+    "killed": true,
+    "restored": true,
+    "restoredSha256": "f74b8dbec727ed80e35fcb9b0cc8ec5ad6ea941c986c710968368458f1a18a21"
+  }
+]

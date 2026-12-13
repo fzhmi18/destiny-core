@@ -1,0 +1,322 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ❯ packages/destiny-core/tests/liuyao-phase3.test.ts (9 tests | 1 failed) 14ms
+   × Phase 3 Liuyao permissions > reproduces the Kun to Jin positional-return example in chapter 15 8ms
+     → expected false to be true // Object.is equality
+   ✓ Phase 3 Liuyao permissions > replays unbiased three-coin casts 1ms
+   ✓ Phase 3 Liuyao permissions > assigns all 64 hexagrams exactly six Najia lines 2ms
+   ✓ Phase 3 Liuyao permissions > uses the seasonal controller as Si and the controlled season as Qiu 0ms
+   ✓ Phase 3 Liuyao permissions > preserves a moving month-broken officer as conditional instead of deleting its capability 0ms
+   ✓ Phase 3 Liuyao permissions > applies the chapter 26 seasonal true-void rule 2/+0 0ms
+   ✓ Phase 3 Liuyao permissions > applies the chapter 26 seasonal true-void rule 5/11 0ms
+   ✓ Phase 3 Liuyao permissions > applies the chapter 26 seasonal true-void rule 8/40 0ms
+   ✓ Phase 3 Liuyao permissions > applies the chapter 26 seasonal true-void rule 11/20 0ms
+ ❯ packages/destiny-core/tests/phase3-boundaries.test.ts (134 tests | 64 failed) 129ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'zi' at +0 degrees 4ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'gui' at 15 degrees 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'chou' at 30 degrees 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'gen' at 45 degrees 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'yin' at 60 degrees 2ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'jia' at 75 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'mao' at 90 degrees 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'yi' at 105 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'chen' at 120 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'xun' at 135 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'si' at 150 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'bing' at 165 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'wu' at 180 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'ding' at 195 degrees 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'wei' at 210 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'kun' at 225 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'shen' at 240 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'geng' at 255 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'you' at 270 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'xin' at 285 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'xu' at 300 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'qian' at 315 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'hai' at 330 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > mountain center 'ren' at 345 degrees 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'zi' does not produce a definitive formation 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'gui' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'chou' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'gen' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'yin' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'jia' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'mao' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'yi' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'chen' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'xun' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'si' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'bing' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'wu' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'ding' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'wei' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'kun' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'shen' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'geng' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'you' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'xin' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'xu' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'qian' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'hai' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > void line after 'ren' does not produce a definitive formation 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing -360 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing -1 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing 360 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing 361 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing NaN 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing Infinity 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects invalid measured bearing -Infinity 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1864 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1884 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1904 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1924 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1944 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1964 1ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 1984 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 2004 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > exact Lichun period transition 2024 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > uses the Qian house eight wandering stars in compass order 0ms
+   ✓ Phase 3 environment boundaries (independent geometric and epoch expectations) > rejects unsupported replacement charts and invalid resident sex/year 1ms
+   × Divination input and permission boundaries > all moving subsets of original mask 0 preserve positional return permission 8ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 1 preserve positional return permission 1ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 2 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 3 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 4 preserve positional return permission 1ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 5 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 6 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 7 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 8 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 9 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 10 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 11 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 12 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 13 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 14 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 15 preserve positional return permission 1ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 16 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 17 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 18 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 19 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 20 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 21 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 22 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 23 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 24 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 25 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 26 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 27 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 28 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 29 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 30 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 31 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 32 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 33 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 34 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 35 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 36 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 37 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 38 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 39 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 40 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 41 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 42 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 43 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 44 preserve positional return permission 1ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 45 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 46 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 47 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 48 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 49 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 50 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 51 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 52 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 53 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 54 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 55 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 56 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 57 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 58 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 59 preserve positional return permission 1ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 60 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 61 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 62 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   × Divination input and permission boundaries > all moving subsets of original mask 63 preserve positional return permission 0ms
+     → expected false to be true // Object.is equality
+   ✓ Divination input and permission boundaries > validates cast indices, missing rng, UTC response anchors and domain 4ms
+   ✓ Divination input and permission boundaries > keeps direction casting and month strength explicit 0ms
+   ✓ Divination input and permission boundaries > conserves all rotating plates across sixty hour pillars and both center lodgings 14ms
+   ✓ Divination input and permission boundaries > calendar index outputs stay bounded across a full Jiazi and all solar-month branches 47ms
+
+ Test Files  2 failed (2)
+      Tests  65 failed | 78 passed (143)
+   Start at  09:58:15
+   Duration  1.60s (transform 534ms, setup 0ms, collect 1.47s, tests 143ms, environment 0ms, prepare 458ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 65 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/destiny-core/tests/liuyao-phase3.test.ts > Phase 3 Liuyao permissions > reproduces the Kun to Jin positional-return example in chapter 15
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/destiny-core/tests/liuyao-phase3.test.ts:26:7
+     24|         .filter((e) => e.tier === 3)
+     25|         .every((e) => e.source.split(':')[1] === e.target.split(':')[1…
+     26|     ).toBe(true);
+       |       ^
+     27|     expect(chart.effects.some((e) => e.tier === 2 && e.target.startsWi…
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/65]⎯
+
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 0 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 1 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 2 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 3 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 4 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 5 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 6 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 7 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 8 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 9 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 10 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 11 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 12 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 13 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 14 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 15 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 16 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 17 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 18 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 19 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 20 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 21 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 22 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 23 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 24 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 25 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 26 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 27 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 28 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 29 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 30 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 31 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 32 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 33 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 34 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 35 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 36 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 37 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 38 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 39 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 40 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 41 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 42 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 43 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 44 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 45 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 46 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 47 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 48 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 49 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 50 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 51 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 52 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 53 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 54 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 55 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 56 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 57 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 58 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 59 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 60 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 61 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 62 preserve positional return permission
+ FAIL  packages/destiny-core/tests/phase3-boundaries.test.ts > Divination input and permission boundaries > all moving subsets of original mask 63 preserve positional return permission
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/destiny-core/tests/phase3-boundaries.test.ts:155:11
+    153|             .filter((e) => e.tier === 3)
+    154|             .every((e) => e.source.replace('changed:', '') === e.targe…
+    155|         ).toBe(true);
+       |           ^
+    156|         expect(
+    157|           c.effects
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/65]⎯

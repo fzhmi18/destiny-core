@@ -1,19 +1,18 @@
+import { DestinyValidationError } from '../types/errors.js';
 import { LunarDay } from 'tyme4ts';
 import type { LunarInputParts } from './canonical-time.types.js';
 import type { CivilDateTimeParts } from './dst-china.js';
 
-export class InvalidCalendarDateError extends RangeError {
-  public readonly code = 'ERR_INVALID_CALENDAR_DATE' as const;
+export class InvalidCalendarDateError extends DestinyValidationError {
   public constructor(message = 'Invalid calendar date or clock fields.') {
-    super(message);
+    super('ERR_INVALID_CALENDAR_DATE', message);
     this.name = 'InvalidCalendarDateError';
   }
 }
 
-export class InvalidCoordinateError extends RangeError {
-  public readonly code = 'ERR_INVALID_COORDINATE' as const;
+export class InvalidCoordinateError extends DestinyValidationError {
   public constructor(message: string) {
-    super(message);
+    super('ERR_INVALID_COORDINATE', message);
     this.name = 'InvalidCoordinateError';
   }
 }

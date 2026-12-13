@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { DestinyGraph } from '../../graph/types.js';
 import { ziweiPairFlying, type ZiweiPairChart } from '../../systems/ziwei/dynamic.js';
 import type { ZiweiRuleProfile } from '../../systems/ziwei/profile.js';
@@ -68,7 +69,11 @@ function frozenAstrologyChart(
   graph: DestinyGraph,
 ): Pick<AstrologyChart, 'bodies' | 'angles' | 'profile'> {
   const chart = graph.nodes.find((n) => n.nodeId === 'astrology:a1:chart');
-  if (!chart) throw new RangeError('Astrology graph is missing its natal chart.');
+  if (!chart)
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      'Astrology graph is missing its natal chart.',
+    );
   const bodyOrder = [
     'sun',
     'moon',

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { hashCanonical } from 'destiny-core/kernel';
 import { ALL_THEME_DOMAINS } from 'destiny-core/types';
 import type { RagFeatureSignature } from 'destiny-core/graph';
@@ -30,17 +31,23 @@ export function indexPrintedTaiyiCase(seed: PrintedTaiyiCase): RagCanonicalCase 
     ![seed.sourceUrl, seed.sourceSection, seed.caseId].every(Boolean) ||
     !Object.keys(seed.facts).length
   )
-    throw new RangeError('Printed Taiyi facts require complete provenance.');
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      'Printed Taiyi facts require complete provenance.',
+    );
   if (
     seed.rights !== 'public_domain_original_numeric_facts_only' ||
     Object.values(seed.facts).some((n) => !Number.isSafeInteger(n))
   )
-    throw new RangeError('Printed Taiyi cases require original public-domain integer facts.');
+    throw new DestinyValidationError(
+      'ERR_OUT_OF_RANGE',
+      'Printed Taiyi cases require original public-domain integer facts.',
+    );
   if (
     seed.bureau !== undefined &&
     (!Number.isInteger(seed.bureau) || seed.bureau < 1 || seed.bureau > 72)
   )
-    throw new RangeError('Taiyi bureau must be 1 through 72.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Taiyi bureau must be 1 through 72.');
   const discreteTokens = [
     ...Object.entries(seed.facts).map(([field, value]) => `taiyi:printed:${field}:${value}`),
     ...(seed.bureau === undefined ? [] : [`taiyi:bureau:${seed.bureau}`]),

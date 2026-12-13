@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 export const ZIWEI_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'] as const;
 export type ZiweiStem = (typeof ZIWEI_STEMS)[number];
 export type SihuaTuple = readonly [string, string, string, string];
@@ -44,16 +45,47 @@ export const DEFAULT_ZIWEI_PROFILE: ZiweiRuleProfile = {
   monthlyMethod: 'doujun',
   borrowedStarFactor: 0.5,
 };
+export type ZiweiSchoolPreset = 'sanhe' | 'zhongzhou' | 'qintian' | 'feixing';
+/** Creates a ZiweiRuleProfile with the matching school and explicit Sihua edition. */
+export function createZiweiProfile(
+  preset: ZiweiSchoolPreset,
+  overrides: Partial<ZiweiRuleProfile> = {},
+): ZiweiRuleProfile {
+  const base: ZiweiRuleProfile =
+    preset === 'zhongzhou'
+      ? {
+          ...DEFAULT_ZIWEI_PROFILE,
+          school: 'zhongzhou',
+          sihuaTable: ZHONGZHOU_SIHUA,
+          sihuaSource: 'Zhongzhou school sihua edition (Wu-Sun, Geng-Tianfu)',
+        }
+      : preset === 'qintian'
+        ? {
+            ...DEFAULT_ZIWEI_PROFILE,
+            school: 'feixing',
+            sihuaTable: QINTIAN_SIHUA,
+            sihuaSource: 'Qintian sihua edition (Ren-Zuofu)',
+          }
+        : preset === 'feixing'
+          ? {
+              ...DEFAULT_ZIWEI_PROFILE,
+              school: 'feixing',
+            }
+          : DEFAULT_ZIWEI_PROFILE;
+  const profile = { ...base, ...overrides };
+  validateZiweiProfile(profile);
+  return profile;
+}
 export function validateZiweiProfile(profile: ZiweiRuleProfile): void {
   if (
     !Number.isFinite(profile.borrowedStarFactor) ||
     profile.borrowedStarFactor < 0 ||
     profile.borrowedStarFactor > 1
   )
-    throw new RangeError('Borrowing factor must be in [0,1].');
+    throw new DestinyValidationError('ERR_OUT_OF_RANGE', 'Borrowing factor must be in [0,1].');
   for (const stem of ZIWEI_STEMS) {
     const row = profile.sihuaTable[stem];
     if (!row || row.length !== 4 || row.some((star) => !star))
-      throw new RangeError(`Incomplete sihua row: ${stem}`);
+      throw new DestinyValidationError('ERR_INVALID_ARGUMENT', `Incomplete sihua row: ${stem}`);
   }
 }

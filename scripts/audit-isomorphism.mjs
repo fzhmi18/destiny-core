@@ -9,20 +9,21 @@ mkdirSync(resolve(root, 'tasks/audit'), { recursive: true });
 await build({
   entryPoints: [resolve(root, 'packages/destiny-core/src/primitives/checked.ts')],
   outfile: resolve(root, 'tasks/audit/checked.mjs'),
+  bundle: true,
   platform: 'neutral',
   format: 'esm',
 });
 await build({
   stdin: {
-    contents: `export * from './packages/destiny-core/dist/index.js';
-  export { required } from './packages/destiny-core/src/primitives/checked.ts';`,
+    contents: `import * as core from './packages/destiny-core/dist/index.js';
+  import { required } from './packages/destiny-core/src/primitives/checked.ts';
+  globalThis.DestinyWorkerCore = { ...core, required };`,
     resolveDir: root,
   },
   outfile: resolve(root, 'tasks/audit/browser-core.js'),
   bundle: true,
   platform: 'browser',
-  format: 'iife',
-  globalName: 'DestinyWorkerCore',
+  format: 'esm',
   target: 'es2022',
   logLevel: 'silent',
 });
@@ -91,7 +92,7 @@ writeFileSync(
   JSON.stringify(
     {
       scope:
-        'Every test suite run against compiled Node ESM and browser-platform IIFE in a fresh VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.',
+        'Every test suite run against compiled Node ESM and browser-platform bundle in an awaited async VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.',
       runs,
       suites: files.length,
       reportedSuites: reported.length,

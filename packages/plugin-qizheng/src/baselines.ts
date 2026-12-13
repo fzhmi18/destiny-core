@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { MANSIONS_28 } from 'destiny-core/primitives';
 import type { MansionRegistry } from './profile.js';
 import { ANCIENT_MANSION_WIDTHS, QING_MANSION_BASELINE } from './registries/baselines.registry.js';
@@ -23,7 +24,10 @@ export function ancientMansionBaseline(): MansionRegistry {
 }
 export function mansionBaselineAtUtc(table: MansionRegistry, utcMs: number): MansionRegistry {
   if (!Number.isFinite(utcMs) || !Number.isFinite(new Date(utcMs).getTime()))
-    throw new RangeError('Invalid mansion evaluation timestamp.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Invalid mansion evaluation timestamp.',
+    );
   if (!table.epochUtcIso || table.precessionArcsecondsPerYear === undefined) return table;
   const years = (utcMs - Date.parse(table.epochUtcIso)) / (365.25 * 86400000);
   const totalShift = Math.round(years * table.precessionArcsecondsPerYear);

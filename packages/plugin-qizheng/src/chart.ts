@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { required } from './checked.js';
 import type { CanonicalTimeContext } from 'destiny-core/kernel';
 import {
@@ -36,7 +37,7 @@ const mansionLord = (index: number): QizhengStar => {
 };
 export function arrangeHuayao(stemIndex: number, p: QizhengRuleProfile) {
   if (!Number.isInteger(stemIndex) || stemIndex < 0 || stemIndex > 9)
-    throw new RangeError('Invalid year stem.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid year stem.');
   return HUAYAO_ROLES.map((role, i) => ({
     role,
     star: required(required(p.huayaoTable[stemIndex])[i]),
@@ -68,8 +69,12 @@ function buildFoundationChart(time: CanonicalTimeContext, raw: QizhengRuleProfil
   const parsed = QizhengRuleProfileSchema.parse(raw);
   const p = profileAtTime(parsed, time.utcEpochMs);
   if (!time.hourKnown || !time.pillars.hour)
-    throw new RangeError('Qizheng requires a known birth hour.');
-  if (!time.trueSolarAudit.applied) throw new RangeError('Qizheng requires L0 true solar time.');
+    throw new DestinyValidationError('ERR_UNKNOWN_HOUR', 'Qizheng requires a known birth hour.');
+  if (!time.trueSolarAudit.applied)
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Qizheng requires L0 true solar time.',
+    );
   const utcMs = time.utcEpochMs,
     sun = qizhengPosition('sun', utcMs, p).longitudeDeg as number;
   const sunSign = Math.floor(sun / 30),

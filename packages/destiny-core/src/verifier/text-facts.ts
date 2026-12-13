@@ -1,4 +1,5 @@
 import type { DestinyGraph, GraphPredicate } from '../graph/types.js';
+import { parseBooleanFact } from './negative-facts.js';
 
 const SLOTS: Readonly<Record<string, string>> = { 年: 'year', 月: 'month', 日: 'day', 时: 'hour' };
 const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
@@ -92,6 +93,7 @@ export function parseChineseFact(graph: DestinyGraph, text: string): GraphPredic
       SHISHEN[shishen[2] as string] as string,
     );
   return (
+    parseBooleanFact(text) ??
     parseAstrologyFact(text) ??
     parseZiweiFact(graph, text) ??
     parseRelationFact(text) ??

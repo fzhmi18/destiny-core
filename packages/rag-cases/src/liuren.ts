@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import { hashCanonical } from 'destiny-core/kernel';
 import { ALL_THEME_DOMAINS } from 'destiny-core/types';
 import type { RagFeatureSignature } from 'destiny-core/graph';
@@ -41,20 +42,26 @@ export function indexLiurenClassicalCase(
   readonly chartHash: string;
 } {
   if (seed.rights !== 'public_domain_original_facts_only' || seed.sourceBlobSha.length !== 40) {
-    throw new RangeError('Classical source provenance is required.');
+    throw new DestinyValidationError(
+      'ERR_MISSING_EVIDENCE',
+      'Classical source provenance is required.',
+    );
   }
   if (
     seed.input.dayGanzhiIndex !== chart.dayGanzhiIndex ||
     seed.input.heavenOffset !== chart.offset
   ) {
-    throw new RangeError('Printed chart input mismatch.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Printed chart input mismatch.');
   }
   const printed = {
     transmissions: chart.transmission.branches,
     lessonUppers: chart.lessons.map((l) => l.upper),
   };
   if (hashCanonical(printed) !== hashCanonical(seed.expected))
-    throw new RangeError('Printed chart facts do not reproduce.');
+    throw new DestinyValidationError(
+      'ERR_INVALID_ARGUMENT',
+      'Printed chart facts do not reproduce.',
+    );
   const discreteTokens = [
     `liuren:method:${chart.transmission.method}`,
     `liuren:subtype:${chart.transmission.subtype}`,

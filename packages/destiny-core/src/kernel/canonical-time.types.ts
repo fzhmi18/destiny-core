@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../types/errors.js';
 import type {
   ClauseKey,
   ConfidenceLevel,
@@ -15,10 +16,9 @@ export const CANONICAL_TIME_BRAND: unique symbol = Symbol.for(
   'destiny-core.kernel.CanonicalTimeContext',
 );
 
-export class DoubleTimeCorrectionError extends Error {
-  public readonly code = 'ERR_DOUBLE_TRUE_SOLAR_CORRECTION' as const;
+export class DoubleTimeCorrectionError extends DestinyValidationError {
   public constructor(message = 'True solar time correction has already been applied and locked.') {
-    super(message);
+    super('ERR_DOUBLE_TRUE_SOLAR_CORRECTION', message);
     this.name = 'DoubleTimeCorrectionError';
   }
 }

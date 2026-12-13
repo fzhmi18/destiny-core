@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   alignTemporalSlices,
   computeSolarEclipticLongitudeDeg,
+  computeEquationOfTimeSeconds,
   createSeededRng,
   deriveHourStemFromDayStem,
   deriveMonthStemFromYearStem,
@@ -20,6 +21,29 @@ import {
 } from 'destiny-core/kernel';
 
 describe('L0 Kernel Spatiotemporal & Astronomical Invariants', () => {
+  it.each([
+    ['2024-02-11', -900, -800, 1],
+    ['2024-11-03', 940, 1020, 2],
+  ] as const)(
+    'anchors apparent-minus-mean EoT at %s and a 03:02 hour boundary',
+    (date, min, max, hourBranch) => {
+      const seconds = computeEquationOfTimeSeconds(Date.parse(`${date}T12:00:00Z`));
+      expect(seconds).toBeGreaterThanOrEqual(min);
+      expect(seconds).toBeLessThanOrEqual(max);
+      // Central meridian, fixed offset, no DST: only EoT moves 03:02 across 03:00.
+      const ctx = resolveCanonicalTimeContext({
+        localIso: `${date}T03:02:00`,
+        explicitUtcOffsetMinutes: 480,
+        latitudeDeg: 30,
+        longitudeDeg: 120,
+        useTrueSolarTime: true,
+      });
+      expect(ctx.pillars.hour?.branchIndex).toBe(hourBranch);
+      const flippedSeconds = 3 * 3600 + 120 - ctx.trueSolarAudit.equationOfTimeSeconds;
+      expect(Math.floor((flippedSeconds + 3600) / 7200) % 12).not.toBe(hourBranch);
+    },
+  );
+
   it('verifies Lichun, Xiazhi, and Dongzhi exact solar longitudes to sub-second precision', () => {
     for (const year of [1905, 1949, 1984, 2000, 2024, 2044, 2099]) {
       const lichunMs = findExactLichunUtcMs(year);

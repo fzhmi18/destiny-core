@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import {
   getBranchMeta,
   getStemMeta,
@@ -14,5 +15,6 @@ export const controls = (a: Wuxing, b: Wuxing): boolean => wuxingControls(a) ===
 export const interaction = (a: number, b: number) =>
   getWuxingInteraction(branchElement(a), branchElement(b));
 export function assertIndex(n: number, max: number, name: string): void {
-  if (!Number.isInteger(n) || n < 0 || n > max) throw new RangeError(`Invalid ${name}: ${n}`);
+  if (!Number.isInteger(n) || n < 0 || n > max)
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', `Invalid ${name}: ${n}`);
 }

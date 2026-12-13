@@ -1,3 +1,4 @@
+import { DestinyValidationError } from 'destiny-core/types';
 import {
   Body,
   GeoMoonState,
@@ -78,7 +79,7 @@ export function computeZiqiLongitude(
     !Number.isFinite(epoch.periodDays) ||
     epoch.periodDays <= 0
   )
-    throw new RangeError('Invalid Ziqi epoch, UTC or period.');
+    throw new DestinyValidationError('ERR_INVALID_ARGUMENT', 'Invalid Ziqi epoch, UTC or period.');
   return norm(epoch.anchorLongitudeDeg + (((utcMs - anchor) / 86400000) * 360) / epoch.periodDays);
 }
 function remainderLongitude(

@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { IztroChart } from './adapter.js';
 import { lookupSixtySystem } from './sixty-systems.js';
 
@@ -12,7 +13,7 @@ export interface ZiweiPatternAudit {
 /** Explicit sufficient-condition candidates. Historical readings are never predictions. */
 export function auditZiweiPatterns(chart: IztroChart) {
   const life = chart.palaces.find((p) => p.name === '命宫');
-  if (!life) throw new RangeError('Missing life palace.');
+  if (!life) throw new DestinyValidationError('ERR_MISSING_EVIDENCE', 'Missing life palace.');
   const indices = [0, 4, 6, 8].map((offset) => (life.index + offset) % 12);
   const surrounding = chart.palaces.filter((p) => indices.includes(p.index));
   const all = surrounding.flatMap((p) => [...p.majorStars, ...p.minorStars]);

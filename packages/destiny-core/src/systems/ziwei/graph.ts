@@ -1,3 +1,4 @@
+import { DestinyValidationError } from '../../types/errors.js';
 import type { DagStepDefinition, GraphEdge, GraphNode } from '../../graph/index.js';
 import type { CanonicalTimeContext } from '../../kernel/index.js';
 import type { ThemeDomain } from '../../types/index.js';
@@ -196,7 +197,11 @@ export function flyingTransformations(chart: IztroChart, profile: ZiweiRuleProfi
   return chart.palaces.flatMap((p) =>
     profile.sihuaTable[p.heavenlyStem as ZiweiStem].map((name, index) => {
       const destination = locations.get(name);
-      if (destination === undefined) throw new RangeError(`Transformation star not found: ${name}`);
+      if (destination === undefined)
+        throw new DestinyValidationError(
+          'ERR_INVALID_ARGUMENT',
+          `Transformation star not found: ${name}`,
+        );
       return ziweiEdge(
         `fly:${p.index}:${index}`,
         'SIHUA_FLY',

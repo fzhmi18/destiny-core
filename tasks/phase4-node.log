@@ -1,8 +1,8 @@
 JSON report written to D:/AI/Github/mingli/destiny-core/tasks/audit/node-tests.json
-▲ [WARNING] Ignoring this import because "packages/destiny-core/dist/chunk-NXUICFD2.js" was marked as having no side effects [ignored-bare-import]
+▲ [WARNING] Ignoring this import because "packages/destiny-core/dist/chunk-QHATAYNY.js" was marked as having no side effects [ignored-bare-import]
 
-    packages/destiny-core/dist/index.js:25:7:
-      25 │ import './chunk-NXUICFD2.js';
+    packages/destiny-core/dist/index.js:17:7:
+      17 │ import './chunk-QHATAYNY.js';
          ╵        ~~~~~~~~~~~~~~~~~~~~~
 
   "sideEffects" is false in the enclosing "package.json" file:
@@ -11,3 +11,14 @@ JSON report written to D:/AI/Github/mingli/destiny-core/tasks/audit/node-tests.j
       7 │   "sideEffects": false,
         ╵   ~~~~~~~~~~~~~
 
+▲ [WARNING] Ignoring this import because "packages/destiny-core/dist/chunk-EGBERUFY.js" was marked as having no side effects [ignored-bare-import]
+
+    packages/destiny-core/dist/index.js:28:7:
+      28 │ import './chunk-EGBERUFY.js';
+         ╵        ~~~~~~~~~~~~~~~~~~~~~
+
+  "sideEffects" is false in the enclosing "package.json" file:
+
+    packages/destiny-core/package.json:7:2:
+      7 │   "sideEffects": false,
+        ╵   ~~~~~~~~~~~~~
