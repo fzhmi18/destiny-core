@@ -5,6 +5,11 @@
 First stable release of the deterministic, isomorphic destiny-core library and
 six companion packages. All seven packages use version 1.0.0 and the MIT license.
 
+### Security
+
+- Upgrade Zod to 4.6.6 to fix GHSA-mrhx-c7xc-m3w5 while preserving nested
+  schema defaults and string-keyed overlay payload validation.
+
 ### Added
 
 - Twelve systems: Bazi, Ziwei, Western astrology, Liuyao, Qimen, Meihua, cards,

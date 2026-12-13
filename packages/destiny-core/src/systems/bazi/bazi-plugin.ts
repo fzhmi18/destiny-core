@@ -56,7 +56,7 @@ const baziOptionsZod = z
     transitionWindowYears: z.number().min(0.5).max(3).default(1.5),
     enableHourSensitivityScan: z.boolean().default(true),
   })
-  .default({});
+  .prefault({});
 
 function synthesizeTwelveCandidateSlices(
   timeCtx: CanonicalTimeContext,

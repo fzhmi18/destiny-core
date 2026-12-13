@@ -73,7 +73,7 @@ const action = z.discriminatedUnion('kind', [
       confidence: z.enum(['derived', 'heuristic']),
       clauseKey: clause,
       themeTags: z.array(theme).optional(),
-      payload: z.record(scalar),
+      payload: z.record(z.string(), scalar),
     })
     .strict(),
   z

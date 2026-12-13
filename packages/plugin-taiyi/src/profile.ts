@@ -38,7 +38,7 @@ export const TaiyiRuleProfileSchema = z
         annualFen: safeInteger.positive().default(3652425),
       })
       .strict()
-      .default({}),
+      .prefault({}),
   })
   .strict()
   .superRefine((p, ctx) => {

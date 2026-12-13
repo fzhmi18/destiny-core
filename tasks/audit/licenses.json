@@ -71,7 +71,7 @@
         "allowed": true
       },
       {
-        "id": "zod@3.25.76",
+        "id": "zod@4.6.6",
         "license": "MIT",
         "allowed": true
       }
@@ -1324,7 +1324,7 @@
         "allowed": true
       },
       {
-        "id": "zod@3.25.76",
+        "id": "zod@4.6.6",
         "license": "MIT",
         "allowed": true
       }
