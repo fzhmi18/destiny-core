@@ -2,8 +2,8 @@
 
 历史版权声明：Copyright (c) 2026 destiny-core contributors。现有贡献的再授权权限须由维护者核实。
 
-版权及授权主体：[YOUR_COMPANY_OR_OWNER_NAME]
-商务联系：[licensing@lchj.cc]（占位，尚未确认可用）
+版权及授权主体：[DestinyKLine]
+商务联系：[admin@lchj.cc] 
 官网：https://lchj.cc/
 
 ## 双协议选择

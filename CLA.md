@@ -1,6 +1,6 @@
 # Contributor License Agreement (CLA)
 
-Licensor: [YOUR_COMPANY_OR_OWNER_NAME]. Contact: [licensing@lchj.cc] (placeholder).
+Licensor: [DestinyKLine]. Contact: [admin@lchj.cc] (placeholder).
 
 Before any external contribution is merged, the contributor must explicitly accept this agreement in the pull request and the maintainer must record that acceptance. Merely opening a pull request does not establish acceptance. Employer-owned contributions require an authorized corporate representative's consent.
 
