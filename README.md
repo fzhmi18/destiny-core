@@ -12,11 +12,18 @@
 面向 Node.js、Web Worker 与 Edge 的确定性术数计算内核。ESM、TypeScript 声明、按子路径导入；
 数值引擎与原典语料分离，图节点保留信心等级、证据及不可观测限制。
 
-当前主库版本为 `1.1.0`，**完整发布门禁已通过，生产依赖审计无已知漏洞**。
-`main` 与 [`v1.0.0` 标签](https://github.com/fzhmi18/destiny-core/tree/v1.0.0)
+当前主库版本为 `1.2.0`，**完整发布门禁已通过，生产依赖审计无已知漏洞**。
+`main` 与 [`v1.0.0`](https://github.com/fzhmi18/destiny-core/tree/v1.0.0) / [`v1.1.0`](https://github.com/fzhmi18/destiny-core/tree/v1.1.0) / [`v1.2.0`](https://github.com/fzhmi18/destiny-core/tree/v1.2.0) 标签
 已推送至 GitHub 私有仓库，并核对远端哈希一致；尚未执行 npm 发布。
-依赖许可证执行生产与开发双口径门禁，历史审计见 [Phase 4 验收报告](tasks/phase4-acceptance.md)。
-各术数已实现能力与仍缺失的流派/原典校勘见 [Phase 3 报告](tasks/phase3-acceptance.md)。
+依赖许可证执行生产与开发双口径门禁，最新发布验收见 [v1.2.0 门禁报告](tasks/v1.2/gates.json)。
+当前能力、规则约定与观测边界见 [API 文档](docs/API.md) 和 [v1.2.0 原生 API 接入说明](docs/v1.2-api.md)；MCP、CLI 与 Skill 验收见 [Phase 6B 报告](tasks/phase6b-acceptance.md)。
+
+v1.2.0 新增宿曜二十七宿与八宅个人吉方原生 API（也从 `destiny-core` 根入口导出）：
+
+- `destiny-core/systems/mansion27`：`resolveMansion27ForBirth(timeContext)` 解析本命宿，`evaluateMansion27Relation(left, right)` 计算双向宿曜关系。
+- `destiny-core/systems/fengshui`：`evaluateBazhaiPersonalDirections({ birthYear, gender })` 返回命卦、东/西四命及四吉四凶方；`birthYear` 使用立春太阳年。
+
+参数、返回结构、历法约定及对应 MCP 工具见 [v1.2.0 接入说明](docs/v1.2-api.md)。
 
 ```ts
 import { executeDestinyDag } from 'destiny-core/graph';
@@ -36,7 +43,7 @@ console.log(graph.graphHash, series.annualBars.length);
 |---|---|
 | `destiny-core/kernel`、`primitives` | 时区、历法、天文、时间政策、干支五行、纯 JS SHA-256 |
 | `destiny-core/graph`、`graph/invariants`、`plugin` | DAG、图哈希、RAG、RuleOverlay、图不变量与插件协议 |
-| `destiny-core/systems/{bazi,ziwei,astrology,liuyao,qimen,meihua,cards,almanac,fengshui}` | 各体系明确参数的计算入口 |
+| `destiny-core/systems/{bazi,ziwei,astrology,liuyao,qimen,meihua,cards,almanac,fengshui,mansion27}` | 各体系明确参数的计算入口，含宿曜二十七宿与八宅个人吉方 |
 | `destiny-core/projectors/{workbench,kline,synastry,naming,auspicious}`、`synthesis`、`verifier` | 工作台、投影、合参、证据与结构化声明核验 |
 | `@destiny-core/canon-zh`、`@destiny-core/canon-en` | 独立的原典术语/释义加载器；English 包执行 zero-CJK 门禁 |
 | `@destiny-core/rag-cases` | 194 条首批古例特征、来源、引擎锁、JSONL 与 SQL 导入模板 |

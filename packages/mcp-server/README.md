@@ -4,7 +4,7 @@ Official showcase: https://lchj.cc/ — live chart and destiny K-line experience
 
 Dual license: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial. Free use requires compliance with AGPL; closed-source SaaS and enterprise exemptions require a commercial agreement. See [commercial licensing](LICENSE-COMMERCIAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Independent stdio MCP adapter for the frozen destiny-core 1.0.0 packages. No algorithm changes.
+Independent stdio MCP adapter for destiny-core 1.2.0. Native Mansion27 and Bazhai tools are documented in the [v1.2.0 API guide](../../docs/v1.2-api.md); see the [Phase 6B acceptance report](../../tasks/phase6b-acceptance.md) and [v1.2.0 acceptance gates](../../tasks/v1.2/gates.json) for current validation.
 
 Build from the repository root with `corepack pnpm install && corepack pnpm build`.
 Run `node packages/mcp-server/dist/bin.js`, or the installed `destiny-mcp` bin.

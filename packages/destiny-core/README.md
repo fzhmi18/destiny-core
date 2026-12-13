@@ -6,6 +6,8 @@ Dual license: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial. Free use requi
 
 Isomorphic, deterministic DAG metaphysics computation engine for master analysis and commercial SaaS.
 
-See the [root README](../../README.md), [API reference](../../docs/API.md) and [Phase 4 audit](../../tasks/phase4-acceptance.md).
+Current version: `1.2.0`. Native APIs include `resolveMansion27ForBirth` and `evaluateMansion27Relation` from `destiny-core/systems/mansion27`, and `evaluateBazhaiPersonalDirections` from `destiny-core/systems/fengshui`. All three are also exported from `destiny-core`.
+
+See the [root README](../../README.md), [API reference](../../docs/API.md), [v1.2.0 native API guide](../../docs/v1.2-api.md) and [v1.2.0 acceptance gates](../../tasks/v1.2/gates.json).
 
 License: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial.

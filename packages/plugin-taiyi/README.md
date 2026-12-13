@@ -1,6 +1,6 @@
 # @destiny-core/plugin-taiyi
 
-Independent dual-licensed Taiyi calculation plugin, version 0.3.0. TY1–TY4 are executable.
+Independent dual-licensed Taiyi calculation plugin, version 1.2.0. TY1–TY4 are executable. Current release validation: [v1.2.0 acceptance gates](../../tasks/v1.2/gates.json).
 This release provides a verified foundation, **not the complete requested master-grade classical corpus**.
 
 ```ts

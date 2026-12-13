@@ -1,6 +1,6 @@
 # @destiny-core/plugin-qizheng
 
-Phase 5B, dual licensed, ESM, Node/Web Worker compatible. Version 0.2.0.
+Phase 5B, dual licensed, ESM, Node/Web Worker compatible. Version 1.2.0. Current release validation: [v1.2.0 acceptance gates](../../tasks/v1.2/gates.json).
 
 This release implements the deterministic astronomy, explicit configuration and four-node plugin pipeline. Sprint B adds executable named mansion, Ziqi, dignity and limit baselines; historical edition limits remain explicit. `pending_collation` is part of the public result, not an implicit replacement with modern or guessed values. See [Sprint B sources and conventions](../../docs/SPRINT_B_SOURCES.md) and [SOURCES.md](SOURCES.md) and the [acceptance report](../../tasks/phase5b-acceptance.md).
 
