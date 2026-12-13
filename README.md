@@ -3,7 +3,9 @@
 面向 Node.js、Web Worker 与 Edge 的确定性术数计算内核。ESM、TypeScript 声明、按子路径导入；
 数值引擎与原典语料分离，图节点保留信心等级、证据及不可观测限制。
 
-当前主库版本字段为 `1.0.0`，**本地发版审计未全部通过，尚未发布**。
+当前主库版本为 `1.0.0`，**完整发布门禁已通过，生产依赖审计无已知漏洞**。
+`main` 与 [`v1.0.0` 标签](https://github.com/fzhmi18/destiny-core/tree/v1.0.0)
+已推送至 GitHub 私有仓库，并核对远端哈希一致；尚未执行 npm 发布。
 依赖许可证执行生产与开发双口径门禁，历史审计见 [Phase 4 验收报告](tasks/phase4-acceptance.md)。
 各术数已实现能力与仍缺失的流派/原典校勘见 [Phase 3 报告](tasks/phase3-acceptance.md)。
 
