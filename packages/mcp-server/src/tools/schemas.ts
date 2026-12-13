@@ -31,6 +31,16 @@ const ref = z.object({
   natal: natalSchema.optional().describe('Stateless alternative to graphHash'),
 });
 export const schemas = {
+  destiny_resolve_mansion27: z.object({ time: timeSchema }),
+  destiny_evaluate_mansion27_relation: z.object({
+    left: z.number().int().min(0).max(26),
+    right: z.number().int().min(0).max(26),
+  }),
+  destiny_bazhai_personal_directions: z.object({
+    birthYear: z.number().int().min(1800).max(2399),
+    gender: z.enum(['male', 'female']),
+    ruleProfile: z.literal('lichun_life_gua').optional(),
+  }),
   destiny_calculate_natal: natalSchema,
   destiny_calculate_divination: z.object({
     time: timeSchema,

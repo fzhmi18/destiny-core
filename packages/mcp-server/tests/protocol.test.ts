@@ -17,7 +17,7 @@ it('discovers tools/resources and handles natal/invalid dates through MCP', asyn
   await server.connect(a);
   await client.connect(b);
   try {
-    expect((await client.listTools()).tools).toHaveLength(12);
+    expect((await client.listTools()).tools).toHaveLength(15);
     expect((await client.listResources()).resources).toHaveLength(2);
     expect(
       (await client.callTool({ name: 'destiny_calculate_natal', arguments: natal })).isError,
@@ -63,7 +63,7 @@ it('starts a real stdio child and negotiates protocol without stdout pollution',
   const client = new Client({ name: 'stdio-test', version: '1.0.0' }, { capabilities: {} });
   try {
     await client.connect(transport);
-    expect((await client.listTools()).tools).toHaveLength(12);
+    expect((await client.listTools()).tools).toHaveLength(15);
   } finally {
     await client.close();
   }
@@ -136,4 +136,13 @@ it('evicts least recently used graph and refreshes accesses', () => {
   cache.put({ ...graph, graphHash: 'c' });
   expect(() => cache.get('b')).toThrow();
   expect(cache.get('a').graphHash).toBe('a');
+});
+it('serves the three native v1.2 tools with validation', () => {
+  const h = new ToolHandlers();
+  expect(h.handle('destiny_resolve_mansion27', { time }).ok).toBe(true);
+  expect(h.handle('destiny_evaluate_mansion27_relation', { left: 0, right: 3 }).ok).toBe(true);
+  expect(
+    h.handle('destiny_bazhai_personal_directions', { birthYear: 1990, gender: 'male' }).ok,
+  ).toBe(true);
+  expect(h.handle('destiny_evaluate_mansion27_relation', { left: -1, right: 3 }).ok).toBe(false);
 });

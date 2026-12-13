@@ -109,6 +109,36 @@ const BUILTIN_BOUNDARY_CLAUSES_ZH: Readonly<Record<string, CanonEntryZh>> = {
 };
 
 export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
+  'mansion27:birth': {
+    clauseKey: 'mansion27:birth',
+    sourceBook: 'Sukuyokyo',
+    eraOrAuthor: 'Tang Dynasty, Amoghavajra',
+    editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
+    licenseBasis: 'original_synthesis',
+    canonTitle: '宿曜经',
+    modernSummaryZh:
+      '依月十五望宿顺逆计日；闰月复用同名月为项目明示约定。',
+  },
+  'mansion27:relation': {
+    clauseKey: 'mansion27:relation',
+    sourceBook: 'Sukuyokyo',
+    eraOrAuthor: 'Tang Dynasty, Amoghavajra',
+    editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
+    licenseBasis: 'original_synthesis',
+    canonTitle: '宿曜经',
+    modernSummaryZh:
+      '依三九法推双向角色，每九宿复现，保留双方角色与环形距离。',
+  },
+  'fengshui:bazhai_personal': {
+    clauseKey: 'fengshui:bazhai_personal',
+    sourceBook: 'Bazhai Mingjing',
+    eraOrAuthor: 'Qing Dynasty',
+    editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
+    licenseBasis: 'original_synthesis',
+    canonTitle: '八宅明镜',
+    modernSummaryZh:
+      '依据命卦推八方游年；输入年以立春划分，与风水主引擎一致。',
+  },
   ...attachProvenance(TAIYI_ZH, {
     sourceBook: '太乙金镜式经 / 太乙统宗宝鉴',
     eraOrAuthor: '唐·王希明 / 元·晓山老人',

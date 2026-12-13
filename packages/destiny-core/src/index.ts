@@ -15,3 +15,5 @@ export * from './systems/almanac/index.js';
 export * from './systems/fengshui/index.js';
 export * from './types/index.js';
 export * from './verifier/index.js';
+
+export * from './systems/mansion27/index.js';

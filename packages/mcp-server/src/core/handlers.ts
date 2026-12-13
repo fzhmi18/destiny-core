@@ -104,6 +104,22 @@ export class ToolHandlers {
   }
   private lookup(tool: ToolName, input: unknown): unknown {
     switch (tool) {
+      case 'destiny_resolve_mansion27':
+        return core.resolveMansion27ForBirth(
+          core.resolveCanonicalTimeContext(schemas[tool].parse(input).time),
+        );
+      case 'destiny_evaluate_mansion27_relation': {
+        const p = schemas[tool].parse(input);
+        return core.evaluateMansion27Relation(p.left, p.right);
+      }
+      case 'destiny_bazhai_personal_directions': {
+        const p = schemas[tool].parse(input);
+        return core.evaluateBazhaiPersonalDirections({
+          birthYear: p.birthYear,
+          gender: p.gender,
+          ...(p.ruleProfile ? { ruleProfile: p.ruleProfile } : {}),
+        });
+      }
       case 'destiny_lookup_canon': {
         const p = schemas[tool].parse(input);
         const loader = p.locale === 'zh' ? createCanonZhLoader() : createCanonEnLoader();

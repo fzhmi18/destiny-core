@@ -26,6 +26,7 @@ export default defineConfig({
     'systems/meihua/index': 'src/systems/meihua/index.ts',
     'systems/cards/index': 'src/systems/cards/index.ts',
     'systems/almanac/index': 'src/systems/almanac/index.ts',
+    'systems/mansion27/index': 'src/systems/mansion27/index.ts',
     'systems/fengshui/index': 'src/systems/fengshui/index.ts',
     'synthesis/index': 'src/synthesis/index.ts',
     'projectors/index': 'src/projectors/index.ts',

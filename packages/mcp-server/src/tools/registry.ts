@@ -12,6 +12,9 @@ const time = {
 };
 const natal = { time, gender: 'male', systems: ['bazi'] };
 export const examples: Record<ToolName, Record<string, unknown>> = {
+  destiny_resolve_mansion27: { time },
+  destiny_evaluate_mansion27_relation: { left: 0, right: 1 },
+  destiny_bazhai_personal_directions: { birthYear: 1990, gender: 'male' },
   destiny_calculate_natal: natal,
   destiny_calculate_divination: {
     time,
@@ -40,6 +43,10 @@ export const examples: Record<ToolName, Record<string, unknown>> = {
   destiny_verify_ai_claims: { natal, text: 'node[bazi:b1:natal_chart].missing = true' },
 };
 const descriptions: Record<ToolName, string> = {
+  destiny_resolve_mansion27: 'Resolve lunar birth mansion with source evidence.',
+  destiny_evaluate_mansion27_relation: 'Evaluate reciprocal mansion roles on the 27-position ring.',
+  destiny_bazhai_personal_directions:
+    'Evaluate personal eight directions from a Lichun birth year.',
   destiny_calculate_natal: 'Calculate natal evidence graphs.',
   destiny_calculate_divination: 'Calculate a seeded or explicitly cast divination graph.',
   destiny_calculate_environment: 'Calculate environment and calendar evidence.',

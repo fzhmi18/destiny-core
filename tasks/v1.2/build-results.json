@@ -1,0 +1,66 @@
+[
+  {
+    "name": "build-destiny-core",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-destiny-core",
+    "exitCode": 0
+  },
+  {
+    "name": "build-canon-en",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-canon-en",
+    "exitCode": 0
+  },
+  {
+    "name": "build-canon-zh",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-canon-zh",
+    "exitCode": 0
+  },
+  {
+    "name": "build-mcp-server",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-mcp-server",
+    "exitCode": 0
+  },
+  {
+    "name": "build-plugin-liuren",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-plugin-liuren",
+    "exitCode": 0
+  },
+  {
+    "name": "build-plugin-qizheng",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-plugin-qizheng",
+    "exitCode": 0
+  },
+  {
+    "name": "build-plugin-taiyi",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-plugin-taiyi",
+    "exitCode": 0
+  },
+  {
+    "name": "build-rag-cases",
+    "exitCode": 0
+  },
+  {
+    "name": "typecheck-rag-cases",
+    "exitCode": 0
+  }
+]

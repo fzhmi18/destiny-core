@@ -1,6 +1,6 @@
 {
   "name": "@destiny-core/rag-cases",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Public-domain classical chart cases pre-indexed with deterministic RagFeatureSignatures for pgvector/RAG.",
   "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",

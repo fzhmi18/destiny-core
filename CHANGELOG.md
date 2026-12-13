@@ -1,3 +1,10 @@
+## 1.2.0
+
+- Add native lunar birth mansion and reciprocal 27-mansion relationship APIs, bilingual canon clauses, and MCP tools.
+- Add personal Bazhai directions without a dwelling input, sharing existing life-gua and wandering-star rules.
+- Preserve all 194 v1.1.0 case graph hashes. Native trigonometry remains unchanged to preserve historical precision and hashes.
+- Synchronize eight workspace versions and controlled package artifacts.
+
 # Changelog
 
 ## [1.1.0] - 2026-12-13

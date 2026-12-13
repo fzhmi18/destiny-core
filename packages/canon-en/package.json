@@ -1,6 +1,6 @@
 {
   "name": "@destiny-core/canon-en",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-CJK English scholarly terminology and structured clause glossaries for global SaaS integrations.",
   "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",

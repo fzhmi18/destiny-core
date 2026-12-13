@@ -1,6 +1,6 @@
 {
   "name": "destiny-core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Isomorphic, deterministic DAG metaphysics computation engine for master analysis and commercial SaaS.",
   "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
@@ -124,6 +124,10 @@
     "./kline": {
       "types": "./dist/projectors/kline/index.d.ts",
       "import": "./dist/projectors/kline/index.js"
+    },
+    "./systems/mansion27": {
+      "types": "./dist/systems/mansion27/index.d.ts",
+      "import": "./dist/systems/mansion27/index.js"
     }
   },
   "scripts": {

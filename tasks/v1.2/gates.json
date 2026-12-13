@@ -1,0 +1,183 @@
+{
+  "build": [
+    {
+      "name": "build-destiny-core",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-destiny-core",
+      "exitCode": 0
+    },
+    {
+      "name": "build-canon-en",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-canon-en",
+      "exitCode": 0
+    },
+    {
+      "name": "build-canon-zh",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-canon-zh",
+      "exitCode": 0
+    },
+    {
+      "name": "build-mcp-server",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-mcp-server",
+      "exitCode": 0
+    },
+    {
+      "name": "build-plugin-liuren",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-plugin-liuren",
+      "exitCode": 0
+    },
+    {
+      "name": "build-plugin-qizheng",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-plugin-qizheng",
+      "exitCode": 0
+    },
+    {
+      "name": "build-plugin-taiyi",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-plugin-taiyi",
+      "exitCode": 0
+    },
+    {
+      "name": "build-rag-cases",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck-rag-cases",
+      "exitCode": 0
+    }
+  ],
+  "results": [
+    {
+      "name": "lint",
+      "exitCode": 0
+    },
+    {
+      "name": "audit-lint",
+      "exitCode": 0
+    },
+    {
+      "name": "check-licenses",
+      "exitCode": 0
+    },
+    {
+      "name": "check-zero-cjk",
+      "exitCode": 0
+    },
+    {
+      "name": "check-zero-corpus",
+      "exitCode": 0
+    },
+    {
+      "name": "check-clause-links",
+      "exitCode": 0
+    },
+    {
+      "name": "vitest",
+      "exitCode": 0
+    },
+    {
+      "name": "audit-cases",
+      "exitCode": 0
+    },
+    {
+      "name": "audit-isomorphism",
+      "exitCode": 0
+    }
+  ],
+  "prodAudit": {
+    "exitCode": 0,
+    "knownVulnerabilities": 0,
+    "log": "prod-audit.log"
+  },
+  "passed": true,
+  "hashPreservation": {
+    "baseline": "v1.1.0",
+    "cases": 194,
+    "unchanged": 194,
+    "drift": 0
+  },
+  "isomorphism": {
+    "scope": "Every test suite run against compiled Node ESM and browser-platform bundle in an awaited async VM worker global; no process/require/Buffer in worker. No actual browser or worker thread claim.",
+    "runs": [
+      {
+        "mode": "node",
+        "exitCode": 0
+      },
+      {
+        "mode": "worker",
+        "exitCode": 0
+      }
+    ],
+    "suites": 79,
+    "reportedSuites": 79,
+    "capturedSuites": {
+      "node": 79,
+      "worker": 79
+    },
+    "testsPerRuntime": 1735,
+    "graphComparisons": 562,
+    "mismatches": [],
+    "passed": true
+  },
+  "artifacts": [
+    {
+      "sha256": "fc42b1e3542597a3f4332c95bf7c49172c2ede7cfc7850ad625c063f384dda41",
+      "bytes": 500458,
+      "file": "destiny-core-1.2.0.tgz"
+    },
+    {
+      "sha256": "2dc860a0221698a627f3b481a56de3e5ed39af87aae7f1ee1b9f5fec32e82fb6",
+      "bytes": 62605,
+      "file": "destiny-core-canon-en-1.2.0.tgz"
+    },
+    {
+      "sha256": "4a9e57e85deb9c20f6f1d7a94691c28222010b62de3af32292cdde44ac013719",
+      "bytes": 74765,
+      "file": "destiny-core-canon-zh-1.2.0.tgz"
+    },
+    {
+      "sha256": "551748d7861e0b71a9be764a54640c365656be9c0d102687864c61f5403a5b2e",
+      "bytes": 34475,
+      "file": "destiny-core-mcp-server-1.2.0.tgz"
+    },
+    {
+      "sha256": "8f66901b92fde2459e18cc8c2cf383edf784eeec2edb8e980b349cc269f32bdf",
+      "bytes": 46524,
+      "file": "destiny-core-plugin-liuren-1.2.0.tgz"
+    },
+    {
+      "sha256": "5f0ad84abc9b6f630540183c18892c528551c04248e2ac2e2056b8cde3f1d2a1",
+      "bytes": 57606,
+      "file": "destiny-core-plugin-qizheng-1.2.0.tgz"
+    },
+    {
+      "sha256": "39dbcb875bf29ab9991c5d028ea911f766ce460a7a1bdd8799ae7c1ac0bf5f9e",
+      "bytes": 54176,
+      "file": "destiny-core-plugin-taiyi-1.2.0.tgz"
+    },
+    {
+      "sha256": "e3c667472876e2a5b9bcd8fbcfdb79b2ed5fc3220dddfda2fe4248d50bc4f352",
+      "bytes": 135223,
+      "file": "destiny-core-rag-cases-1.2.0.tgz"
+    }
+  ]
+}

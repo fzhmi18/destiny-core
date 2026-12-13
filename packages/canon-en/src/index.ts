@@ -123,6 +123,38 @@ const BUILTIN_BOUNDARY_CLAUSES_EN: Readonly<Record<string, CanonEntryEn>> = {
 };
 
 export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
+  'mansion27:birth': {
+    clauseKey: 'mansion27:birth',
+    sourceBook: 'Sukuyokyo',
+    eraOrAuthor: 'Tang Dynasty, Amoghavajra',
+    editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
+    licenseBasis: 'original_synthesis',
+    sourceWorkEn: 'Sukuyokyo',
+    termEn: 'mansion27:birth',
+    summaryEn:
+      'Lunar month full-moon anchors; nominal leap month repeated by explicit project convention.',
+  },
+  'mansion27:relation': {
+    clauseKey: 'mansion27:relation',
+    sourceBook: 'Sukuyokyo',
+    eraOrAuthor: 'Tang Dynasty, Amoghavajra',
+    editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
+    licenseBasis: 'original_synthesis',
+    sourceWorkEn: 'Sukuyokyo',
+    termEn: 'mansion27:relation',
+    summaryEn:
+      'Three nines: directed roles repeat every nine positions; paired roles are reciprocal.',
+  },
+  'fengshui:bazhai_personal': {
+    clauseKey: 'fengshui:bazhai_personal',
+    sourceBook: 'Bazhai Mingjing',
+    eraOrAuthor: 'Qing Dynasty',
+    editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
+    licenseBasis: 'original_synthesis',
+    sourceWorkEn: 'Bazhai Mingjing',
+    termEn: 'fengshui:bazhai_personal',
+    summaryEn: 'Life gua and eight wandering-star directions; input year is the Lichun solar year.',
+  },
   ...attachProvenance(TAIYI_EN, {
     sourceBook: 'Taiyi Jinjing Shijing & Taiyi Tongzong Baojian',
     eraOrAuthor: 'Wang Ximing (Tang Dynasty) / Xiaoshan Laoren (Yuan Dynasty)',

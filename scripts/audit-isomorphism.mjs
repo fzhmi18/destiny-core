@@ -39,6 +39,7 @@ for (const mode of ['node', 'worker']) {
     [
       'node_modules/vitest/vitest.mjs',
       'run',
+      '--maxWorkers=2',
       '--config',
       'vitest.audit.config.ts',
       '--reporter=json',
