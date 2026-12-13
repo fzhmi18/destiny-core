@@ -1,0 +1,21 @@
+{
+  "accessDate": "2026-12-13",
+  "usage": "Independent source collation only; scans not shipped in packages.",
+  "witnesses": [
+    {
+      "file": "kongming-witness.pdf",
+      "bytes": 23256706,
+      "sha256": "7e764c977993f97644a7ae9807dfd28c25aa4de03308eab37e8c68206da0661a"
+    },
+    {
+      "file": "bone-witness.pdf",
+      "bytes": 13183252,
+      "sha256": "c2cfcb19532d8da51ea0d2d4f7485f1a52e532a5703b91fd495f1e6e418d8339"
+    },
+    {
+      "file": "bone-supplement.pdf",
+      "bytes": 64465107,
+      "sha256": "27bb6e9b172617b6cd3ddf41fb19fb99df517a2e49a20d6ae7dec9194618f856"
+    }
+  ]
+}

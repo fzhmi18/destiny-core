@@ -4,6 +4,42 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
+      'destiny-core/systems/bone-weight': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/bone-weight/index.ts',
+      ),
+      'destiny-core/systems/kongming': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/kongming/index.ts',
+      ),
+      'destiny-core/systems/zhuge': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/zhuge/index.ts',
+      ),
+      'destiny-core/systems/temple-lots': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/temple-lots/index.ts',
+      ),
+      'destiny-core/systems/xiaoliuren': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/xiaoliuren/index.ts',
+      ),
+      'destiny-core/systems/jinkoujue': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/jinkoujue/index.ts',
+      ),
+      'destiny-core/systems/huangji-jingshi': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/huangji-jingshi/index.ts',
+      ),
+      'destiny-core/systems/wuyun-liuqi': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/wuyun-liuqi/index.ts',
+      ),
+      'destiny-core/systems/cards': resolve(
+        __dirname,
+        'packages/destiny-core/src/systems/cards/index.ts',
+      ),
       'destiny-core/systems/liuyao': resolve(
         __dirname,
         'packages/destiny-core/src/systems/liuyao/index.ts',

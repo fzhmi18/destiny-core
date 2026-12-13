@@ -7,6 +7,10 @@ export default defineConfig({
     execFileSync(process.execPath, ['../../scripts/stamp-core-build.mjs']);
   },
   entry: {
+    'systems/bone-weight/index': 'src/systems/bone-weight/index.ts',
+    'systems/kongming/index': 'src/systems/kongming/index.ts',
+    'systems/zhuge/index': 'src/systems/zhuge/index.ts',
+    'systems/temple-lots/index': 'src/systems/temple-lots/index.ts',
     // Force hashing into its own chunk so selective imports cannot retain calendar side effects.
     'internal/hash': 'src/kernel/hash-sha256.ts',
     'internal/overlay': 'src/graph/overlay-engine.ts',

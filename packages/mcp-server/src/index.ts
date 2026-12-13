@@ -34,7 +34,7 @@ const resources = [
 export function createServer(): Server {
   const handlers = new ToolHandlers();
   const server = new Server(
-    { name: '@destiny-core/mcp-server', version: '1.1.0' },
+    { name: '@destiny-core/mcp-server', version: '1.3.0' },
     { capabilities: { tools: {}, resources: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, () => ({
@@ -60,6 +60,20 @@ export function createServer(): Server {
           dictionary: z.toJSONSchema(profileSchema),
         }
       : {
+          nativeSystems: [
+            'bone_weight',
+            'kongming',
+            'zhuge',
+            'temple_lots',
+            'xiaoliuren',
+            'jinkoujue',
+            'huangji_jingshi',
+            'wuyun_liuqi',
+            'tarot',
+            'lenormand',
+            'runes',
+            'jiazi_oracle',
+          ],
           systems: [
             'bazi',
             'ziwei',

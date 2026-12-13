@@ -1,0 +1,133 @@
+
+ RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
+
+ ✓ packages/destiny-core/tests/phase3-boundaries.test.ts (134 tests) 763ms
+ ✓ packages/destiny-core/tests/auspicious-golden-classical.test.ts (62 tests) 435ms
+ ✓ packages/destiny-core/tests/fengshui-golden-classical.test.ts (73 tests) 293ms
+ ✓ packages/rag-cases/tests/cases.test.ts (196 tests) 937ms
+ ✓ packages/plugin-liuren/tests/rules.test.ts (8 tests) 725ms
+   ✓ Declarative registry and source derived Bifa conditions > evaluates every pattern with all required structural fields across 720 plates  601ms
+ ✓ packages/destiny-core/tests/phase2-integration.test.ts (3 tests) 978ms
+   ✓ Phase 2 integrated graph > combines three systems with invariant-safe evidence and fact checks  619ms
+   ✓ Phase 2 integrated graph > finds an actual direct-retrograde-direct Saturn transit cycle  352ms
+ ✓ packages/destiny-core/tests/bazi-dag-projectors-canon.test.ts (5 tests) 1180ms
+   ✓ Phase 1 Bazi DAG (B1-B7), Static/Dynamic Engines, Projectors & Canon Parity > verifies 100% key parity between @destiny-core/canon-zh and zero-CJK @destiny-core/canon-en and catches tampered Bazi invariants  679ms
+ ✓ packages/destiny-core/tests/wuyun-liuqi.test.ts (9 tests) 291ms
+ ✓ packages/destiny-core/tests/golden-extreme-cases.test.ts (69 tests) 445ms
+ ✓ packages/destiny-core/tests/bazi-golden-200.test.ts (3 tests) 1943ms
+   ✓ Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part A (120 Cases): exhaustively covers all 120 Qiongtong (10 Day Masters x 12 Month Branches) grids  1047ms
+   ✓ Phase 1 Bazi Golden Regression Suite (220 Distinct Golden Cases) > Part B (60 Cases): exhaustively covers all 60 Jiazi Day Pillars, Shensha sets, Canon Jiazi verdicts, and 101-year Kline OHLC  728ms
+ ✓ packages/destiny-core/tests/phase2-reference-160.test.ts (160 tests) 4103ms
+ ✓ packages/destiny-core/tests/extended-worker.test.ts (1 test) 2312ms
+   ✓ matches exact JSON between Node and an actual Worker running the browser bundle  2311ms
+ ✓ packages/destiny-core/tests/ziwei-phase2.test.ts (3 tests) 676ms
+   ✓ Ziwei DAG > does not mutate iztro defaults between rule profiles  322ms
+ ✓ packages/destiny-core/tests/phase2-dynamic-contracts.test.ts (13 tests) 3227ms
+   ✓ Phase 2 temporal and relationship contracts > maps five Ziwei scopes, six axes and all sixty positional systems  463ms
+   ✓ Phase 2 temporal and relationship contracts > evaluates progressions, solar arcs, annual lords, eclipses and election criteria  1367ms
+ ✓ packages/destiny-core/tests/kernel-invariants.test.ts (9 tests) 207ms
+ ✓ packages/destiny-core/tests/dag-graph-plugin.test.ts (5 tests) 407ms
+ ✓ packages/destiny-core/tests/ziwei-golden-classical.test.ts (2 tests) 375ms
+ ✓ packages/destiny-core/tests/astrology-golden-classical.test.ts (16 tests) 188ms
+ ✓ packages/plugin-liuren/tests/boundaries.test.ts (5 tests) 303ms
+ ✓ packages/plugin-qizheng/tests/integration.test.ts (5 tests) 3427ms
+   ✓ mounts the four nodes, packs evidence, and passes actual graph invariant/verifier protocols  1068ms
+   ✓ detects tampered longitude, daytime, limits, body nodes and relation evidence  1925ms
+   ✓ compares both directions in synastry without changing coordinate frames  318ms
+ ✓ packages/plugin-liuren/tests/liuren.test.ts (7 tests) 810ms
+   ✓ Liuren independent chart kernel > exhausts all 720 standard charts: depth_then_mengzhongji  394ms
+   ✓ Liuren independent chart kernel > exhausts all 720 standard charts: mengzhongji_direct  399ms
+ ✓ packages/plugin-liuren/tests/integration.test.ts (4 tests) 349ms
+ ✓ packages/destiny-core/tests/overlay-projectors.test.ts (4 tests) 491ms
+ ✓ packages/plugin-qizheng/tests/golden.test.ts (80 tests) 207ms
+ ✓ packages/destiny-core/tests/astrology-phase2.test.ts (4 tests) 104ms
+ ✓ packages/destiny-core/tests/v1.2-native-api.test.ts (5 tests) 470ms
+ ✓ packages/mcp-server/tests/protocol.test.ts (6 tests) 3058ms
+   ✓ starts a real stdio child and negotiates protocol without stdout pollution  2641ms
+ ✓ packages/plugin-qizheng/tests/qizheng-golden-classical.test.ts (32 tests) 356ms
+ ✓ packages/plugin-taiyi/tests/integration.test.ts (6 tests) 366ms
+ ✓ packages/destiny-core/tests/qimen-sprint-b.test.ts (5 tests) 187ms
+ ✓ packages/plugin-taiyi/tests/rendao-completion.test.ts (4 tests) 131ms
+ ✓ packages/destiny-core/tests/integration-phase3.test.ts (2 tests) 143ms
+ ✓ packages/plugin-qizheng/tests/boundaries.test.ts (6 tests) 292ms
+ ✓ packages/plugin-qizheng/tests/sprint-b-defaults.test.ts (4 tests) 125ms
+ ✓ packages/plugin-taiyi/tests/invariants.test.ts (10 tests) 277ms
+ ✓ packages/destiny-core/tests/overlay-phase4.test.ts (5 tests) 94ms
+ ✓ packages/destiny-core/tests/environment-phase3.test.ts (5 tests) 221ms
+ ✓ packages/destiny-core/tests/extended-part2-canon.test.ts (1 test) 96ms
+ ✓ packages/destiny-core/tests/extended-canon.test.ts (2 tests) 240ms
+ ✓ packages/destiny-core/tests/phase3-audit.test.ts (6 tests) 223ms
+ ✓ packages/plugin-qizheng/tests/chart.test.ts (58 tests) 117ms
+ ✓ packages/destiny-core/tests/astrology-topology.test.ts (14 tests) 37ms
+ ✓ packages/destiny-core/tests/primitives-algebra.test.ts (6 tests) 101ms
+ ✓ packages/destiny-core/tests/auspicious-phase3.test.ts (3 tests) 49ms
+ ✓ packages/destiny-core/tests/phase3-classical-reference.test.ts (186 tests) 133ms
+ ✓ packages/destiny-core/tests/calendar-validation.test.ts (22 tests) 59ms
+ ✓ packages/plugin-qizheng/tests/limits.test.ts (2 tests) 63ms
+ ✓ packages/destiny-core/tests/extended-folk.test.ts (5 tests) 115ms
+ ✓ packages/plugin-taiyi/tests/life-chart-integration.test.ts (3 tests) 181ms
+ ✓ packages/plugin-qizheng/tests/dignities-default.test.ts (1 test) 112ms
+ ✓ packages/plugin-qizheng/tests/relations.test.ts (2 tests) 105ms
+ ✓ packages/destiny-core/tests/fengshui-sprint-b.test.ts (1 test) 52ms
+ ✓ packages/destiny-core/tests/validation-contract.test.ts (32 tests) 156ms
+ ✓ packages/destiny-core/tests/extended-calendar.test.ts (6 tests) 62ms
+ ✓ packages/mcp-server/tests/native.test.ts (2 tests) 90ms
+ ✓ packages/canon-en/__tests__/freeze-contract.test.ts (3 tests) 69ms
+ ✓ packages/destiny-core/tests/extended-zhuge.test.ts (3 tests) 77ms
+ ✓ packages/destiny-core/tests/verifier-phase2.test.ts (3 tests) 90ms
+ ✓ packages/plugin-liuren/tests/rag.test.ts (2 tests) 50ms
+ ✓ packages/destiny-core/tests/extended-cards.test.ts (58 tests) 47ms
+ ✓ packages/destiny-core/tests/qimen-golden-classical.test.ts (95 tests) 80ms
+ ✓ packages/plugin-qizheng/tests/astronomy.test.ts (28 tests) 78ms
+ ✓ packages/destiny-core/tests/extended-temple-lots.test.ts (4 tests) 45ms
+ ✓ packages/plugin-taiyi/tests/observability-contract.test.ts (1 test) 59ms
+ ✓ packages/destiny-core/tests/huangji-jingshi.test.ts (4 tests) 102ms
+ ✓ packages/destiny-core/tests/sprint-b-canon.test.ts (1 test) 47ms
+ ✓ packages/destiny-core/tests/extended-errors.test.ts (18 tests) 25ms
+ ✓ packages/plugin-taiyi/tests/golden.test.ts (100 tests) 35ms
+ ✓ packages/plugin-qizheng/tests/profile.test.ts (2 tests) 32ms
+ ✓ packages/destiny-core/tests/verifier-negation.test.ts (26 tests) 35ms
+ ✓ packages/destiny-core/tests/casting-phase3.test.ts (3 tests) 35ms
+ ✓ packages/destiny-core/tests/liuyao-phase3.test.ts (9 tests) 25ms
+ ✓ packages/destiny-core/tests/qizheng-ephemeris.test.ts (1 test) 17ms
+ ✓ packages/destiny-core/tests/qimen-phase3.test.ts (3 tests) 18ms
+ ✓ packages/destiny-core/tests/synthesis-phase2.test.ts (2 tests) 10ms
+ ✓ packages/plugin-taiyi/tests/doors-strategy.test.ts (3 tests) 13ms
+ ✓ packages/plugin-liuren/tests/classical.test.ts (118 tests) 73ms
+ ✓ packages/plugin-taiyi/tests/classical-strategy.test.ts (1 test) 18ms
+ ✓ packages/plugin-taiyi/tests/geometry.test.ts (3 tests) 8ms
+ ✓ packages/plugin-taiyi/tests/accumulation.test.ts (6 tests) 25ms
+ ✓ packages/plugin-taiyi/tests/huayao.test.ts (3 tests) 15ms
+ ✓ packages/plugin-qizheng/tests/canon-rag.test.ts (2 tests) 18ms
+ ✓ packages/destiny-core/tests/replay-rng.test.ts (6 tests) 12ms
+ ✓ packages/plugin-taiyi/tests/canon-rag.test.ts (2 tests) 34ms
+ ✓ packages/plugin-taiyi/tests/compound.test.ts (2 tests) 21ms
+ ✓ packages/destiny-core/tests/verifier-semantic-facts.test.ts (3 tests) 11ms
+ ✓ packages/plugin-taiyi/tests/rendao-accumulation.test.ts (2 tests) 8ms
+ ✓ packages/plugin-taiyi/tests/life.test.ts (1 test) 4ms
+ ✓ packages/plugin-qizheng/tests/event-search.test.ts (2 tests) 11ms
+ ✓ packages/destiny-core/tests/license-policy.test.ts (3 tests) 11ms
+ ✓ packages/plugin-taiyi/tests/chart.test.ts (3 tests) 6ms
+ ✓ packages/mcp-server/tests/cli.test.ts (17 tests) 52320ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 0  5543ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 1  6760ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 2  2786ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 3  2271ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 4  2252ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 5  2083ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 6  2024ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 7  2185ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 8  2065ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 9  2035ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 10  2097ms
+   ✓ matches actual stdio MCP/CLI/Skill bytes for system 11  2085ms
+   ✓ matches all 12 tools including cached participant operations in a CLI session  2487ms
+   ✓ completes Skill natal/canon/cases/claim correction loop through all transports  2272ms
+   ✓ discovers exact schemas and reports malformed inputs and unknown tools  12039ms
+   ✓ accepts UTF-8 BOM input files with spaces from an unrelated cwd  676ms
+   ✓ continues a session after errors while retaining nonzero exit status  657ms
+
+ Test Files  92 passed (92)
+      Tests  1865 passed (1865)
+   Start at  23:41:02
+   Duration  56.75s (transform 7.20s, setup 0ms, collect 93.66s, tests 86.47s, environment 38ms, prepare 34.48s)

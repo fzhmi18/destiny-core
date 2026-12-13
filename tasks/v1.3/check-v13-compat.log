@@ -1,0 +1,6 @@
+
+> destiny-core-monorepo@1.3.0 check:v13-compat D:\AI\Github\mingli\destiny-core
+> node scripts/check-v13-legacy.mjs && node scripts/check-v13-public-api.mjs
+
+Legacy hashes: 12 graphs; 194 frozen cases; exact equality.
+Public package exports: 10 subpaths, 16 functions; 8 native calculations passed.

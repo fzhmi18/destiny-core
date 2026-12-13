@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import console from 'node:console';
 const api = {};
 const exports = {
+  'systems/bone-weight': ['evaluateBoneWeight'],
+  'systems/kongming': ['evaluateKongming'],
+  'systems/zhuge': ['evaluateZhuge'],
+  'systems/temple-lots': ['evaluateTempleLots', 'createTempleLotsEngine'],
   kernel: ['createReplayRng', 'createSamplingRecorder', 'resolveCanonicalTimeContext'],
   'systems/cards': ['drawTarot', 'drawLenormand', 'drawJiaziOracle', 'drawRunes'],
   'systems/xiaoliuren': ['evaluateXiaoliuren'],
@@ -35,4 +39,4 @@ const results = [
 assert.equal(results.length, 8);
 assert.ok(results.every((result) => result.ruleVersion && result.clauseKeys.length));
 assert.equal(api.createReplayRng([0.5]).nextInt(1, 24), 13);
-console.log('Public package exports: 6 subpaths, 11 functions; 8 native calculations passed.');
+console.log('Public package exports: 10 subpaths, 16 functions; 8 native calculations passed.');

@@ -1,6 +1,6 @@
 {
   "name": "destiny-core",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Isomorphic, deterministic DAG metaphysics computation engine for master analysis and commercial SaaS.",
   "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
@@ -144,6 +144,22 @@
     "./systems/mansion27": {
       "types": "./dist/systems/mansion27/index.d.ts",
       "import": "./dist/systems/mansion27/index.js"
+    },
+    "./systems/bone-weight": {
+      "types": "./dist/systems/bone-weight/index.d.ts",
+      "import": "./dist/systems/bone-weight/index.js"
+    },
+    "./systems/kongming": {
+      "types": "./dist/systems/kongming/index.d.ts",
+      "import": "./dist/systems/kongming/index.js"
+    },
+    "./systems/zhuge": {
+      "types": "./dist/systems/zhuge/index.d.ts",
+      "import": "./dist/systems/zhuge/index.js"
+    },
+    "./systems/temple-lots": {
+      "types": "./dist/systems/temple-lots/index.d.ts",
+      "import": "./dist/systems/temple-lots/index.js"
     }
   },
   "scripts": {

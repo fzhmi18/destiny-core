@@ -1,3 +1,12 @@
+## 1.3.0 — 2026-12-13
+
+- Add native bone-weight, Kongming 32-figure, Zhuge 384-lot and extensible temple-lot engines, with CanonicalTimeContext and actual seeded/replay consumption records. SSGW supports the requested inclusive 1–92 range.
+- Retain Part 1 native Xiao Liu Ren, Jin Kou Jue, Huangji Jingshi, Wuyun Liuqi and Tarot/Lenormand/Jiazi/rune APIs and their published contracts.
+- Add traced Kangxi dictionary injection and external temple-text edition adapters. Register all bilingual clause links with original structured reading frameworks; SSGW/Zhuge texts explicitly require an external edition adapter.
+- Independently transcribe 1946 bone-weight tables and verses 22–71, with lazy Chinese text and original English thematic readings; record the witness's verse-21 omission and numerical variants. Collate Kongming coin/name/grade facts against a 1919 scan. See docs/v1.3-sources.md.
+- Add destiny_evaluate_native to MCP/CLI for all 12 new native families; preserve native observability limitations. Publish full contracts in docs/v1.3-api.md.
+- Synchronize all eight packages and internal core peer requirements to 1.3.0. Refresh engine pin and manifest provenance while checking the frozen 194 case hashes. Produce controlled archives and SHA-256 manifest locally; no publication is implied.
+
 ## 1.2.0
 
 - Add native lunar birth mansion and reciprocal 27-mansion relationship APIs, bilingual canon clauses, and MCP tools.

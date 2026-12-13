@@ -1,4 +1,7 @@
 import type { DestinyGraph, ObservabilityLimitation } from 'destiny-core';
+export type EnvelopeLimitation = Pick<ObservabilityLimitation, 'severity' | 'clauseKey'> & {
+  readonly code: string;
+};
 export type Envelope =
   | {
       ok: true;
@@ -7,7 +10,7 @@ export type Envelope =
       graphHash?: string;
       ruleProfile?: unknown;
       data: unknown;
-      observabilityLimitations: readonly ObservabilityLimitation[];
+      observabilityLimitations: readonly EnvelopeLimitation[];
       warnings: string[];
     }
   | { ok: false; tool: string; error: { code: string; message: string; details?: unknown } };

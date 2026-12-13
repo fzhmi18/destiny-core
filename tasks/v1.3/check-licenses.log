@@ -1,0 +1,4 @@
+[LICENSE FIRST-PARTY] 8/8 workspaces + root; passed=true
+[LICENSE PRODUCTION] 105 packages; 0 violations; 0 optional packages absent; passed=true
+[LICENSE DEVELOPMENT] 248 packages; 0 violations; 50 optional packages absent; passed=true
+[LICENSE GATE PASSED] 8/8 workspaces; zero external copyleft required in both scopes.

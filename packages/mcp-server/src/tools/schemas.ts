@@ -31,6 +31,27 @@ const ref = z.object({
   natal: natalSchema.optional().describe('Stateless alternative to graphHash'),
 });
 export const schemas = {
+  destiny_evaluate_native: z.object({
+    time: timeSchema.extend({
+      useTrueSolarTime: z.boolean().optional(),
+      ziHourMode: z.enum(['roll_day_at_23', 'split_early_late_23', 'roll_day_at_00']).optional(),
+    }),
+    system: z.enum([
+      'bone_weight',
+      'kongming',
+      'zhuge',
+      'temple_lots',
+      'xiaoliuren',
+      'jinkoujue',
+      'huangji_jingshi',
+      'wuyun_liuqi',
+      'tarot',
+      'lenormand',
+      'runes',
+      'jiazi_oracle',
+    ]),
+    input: objectSchema,
+  }),
   destiny_resolve_mansion27: z.object({ time: timeSchema }),
   destiny_evaluate_mansion27_relation: z.object({
     left: z.number().int().min(0).max(26),

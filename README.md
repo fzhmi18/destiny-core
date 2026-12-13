@@ -14,11 +14,13 @@
 面向 Node.js、Web Worker 与 Edge 的确定性术数计算内核。ESM、TypeScript 声明、按子路径导入；
 数值引擎与原典语料分离，图节点保留信心等级、证据及不可观测限制。
 
-当前主库版本为 `1.2.0`，**完整发布门禁已通过，生产依赖审计无已知漏洞**，主包 [`destiny-core`](https://www.npmjs.com/package/destiny-core) 与全部 7 个 [`@destiny-core/*`](https://www.npmjs.com/org/destiny-core) 子包均已发布至 npm。
-`main` 与 [`v1.0.0`](https://github.com/fzhmi18/destiny-core/tree/v1.0.0) / [`v1.1.0`](https://github.com/fzhmi18/destiny-core/tree/v1.1.0) / [`v1.2.0`](https://github.com/fzhmi18/destiny-core/tree/v1.2.0) 标签
-已推送至 GitHub 并核对远端哈希一致。
-依赖许可证执行生产与开发双口径门禁，最新发布验收见 [v1.2.0 门禁报告](tasks/v1.2/gates.json)。
-当前能力、规则约定与观测边界见 [API 文档](docs/API.md) 和 [v1.2.0 原生 API 接入说明](docs/v1.2-api.md)；MCP、CLI 与 Skill 验收见 [Phase 6B 报告](tasks/phase6b-acceptance.md)。
+当前工作区版本为 `1.3.0`，本分支包含 Part 1 与 Part 2 的原生扩展。受控制品位于 `artifacts/v1.3.0/`，实际验收结果见 [v1.3.0 门禁报告](tasks/v1.3/gates.json)。这表示本地封版制品，不表示已发布 npm 或推送远端标签。
+
+完整接入路径、类型、规则和错误码见 [v1.3.0 API 文档](docs/v1.3-api.md)，独立来源、版本异文与缺文记录见 [来源校勘记录](docs/v1.3-sources.md)。新增称骨、孔明32卦、诸葛384签号、可扩展灵签（内置三山国王1–92范围），以及 Part 1 的四种牌卡和四项传统原生计算。所有随机抽取支持真实消费记录与重放。
+
+三山国王及诸葛签文使用可追溯的外部底本适配器；双语 canon 已完整注册结构条目并标明底本待注入。称骨采用1946年竹林本数表；该本21钱缺文，22–71钱独立转录按需加载，保留版本异文，不伪造古诗文。核心主包不含大文本语料，英文 canon 保持0 CJK。既有194例通过冻结基线与重建门禁核对。
+
+此前已发布的 `v1.2.0` 能力仍可使用；当前完整能力见 [API 文档](docs/API.md)。
 
 v1.2.0 新增宿曜二十七宿与八宅个人吉方原生 API（也从 `destiny-core` 根入口导出）：
 

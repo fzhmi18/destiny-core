@@ -4,11 +4,11 @@ import { resolve, relative } from 'node:path';
 import { TextEncoder, TextDecoder } from 'node:util';
 import { afterAll, expect } from 'vitest';
 import * as native from '../packages/destiny-core/dist/index.js';
-import { required } from '../tasks/audit/checked.mjs';
+import * as testInternals from '../tasks/audit/checked.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const mode = process.env.DESTINY_AUDIT_RUNTIME ?? 'node';
-let api = { ...native, required };
+let api = { ...native, ...testInternals };
 if (mode === 'worker') {
   const sandbox = {
     console,

@@ -17,7 +17,7 @@ it('discovers tools/resources and handles natal/invalid dates through MCP', asyn
   await server.connect(a);
   await client.connect(b);
   try {
-    expect((await client.listTools()).tools).toHaveLength(15);
+    expect((await client.listTools()).tools).toHaveLength(16);
     expect((await client.listResources()).resources).toHaveLength(2);
     expect(
       (await client.callTool({ name: 'destiny_calculate_natal', arguments: natal })).isError,
@@ -63,7 +63,7 @@ it('starts a real stdio child and negotiates protocol without stdout pollution',
   const client = new Client({ name: 'stdio-test', version: '1.0.0' }, { capabilities: {} });
   try {
     await client.connect(transport);
-    expect((await client.listTools()).tools).toHaveLength(15);
+    expect((await client.listTools()).tools).toHaveLength(16);
   } finally {
     await client.close();
   }

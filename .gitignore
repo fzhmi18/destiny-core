@@ -13,3 +13,5 @@ tasks/audit/case-rebuild-*/
 .pnpm-store/
 .cache/
 .turbo/
+tasks/v1.3/sources/*.pdf
+tasks/v1.3/sources/*.png

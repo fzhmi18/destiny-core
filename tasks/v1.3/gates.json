@@ -1,0 +1,221 @@
+{
+  "version": "1.3.0",
+  "branch": "feat/v1.3-extended-divination-cards",
+  "passed": true,
+  "gates": [
+    {
+      "name": "typecheck",
+      "command": "corepack pnpm run typecheck",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 34885,
+      "log": "tasks/v1.3/typecheck.log"
+    },
+    {
+      "name": "build",
+      "command": "corepack pnpm run build",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 35463,
+      "log": "tasks/v1.3/build.log"
+    },
+    {
+      "name": "check-licenses",
+      "command": "node scripts/check-licenses.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 814,
+      "log": "tasks/v1.3/check-licenses.log"
+    },
+    {
+      "name": "check-zero-cjk",
+      "command": "node scripts/check-zero-cjk.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 116,
+      "log": "tasks/v1.3/check-zero-cjk.log"
+    },
+    {
+      "name": "check-zero-corpus",
+      "command": "node scripts/check-zero-corpus.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 177,
+      "log": "tasks/v1.3/check-zero-corpus.log"
+    },
+    {
+      "name": "check-clause-links",
+      "command": "node scripts/check-clause-links.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 1540,
+      "log": "tasks/v1.3/check-clause-links.log"
+    },
+    {
+      "name": "check-v13-compat",
+      "command": "corepack pnpm run check:v13-compat",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 1459,
+      "log": "tasks/v1.3/check-v13-compat.log"
+    },
+    {
+      "name": "audit-cases",
+      "command": "node scripts/audit-cases.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 2068,
+      "log": "tasks/v1.3/audit-cases.log"
+    },
+    {
+      "name": "lint",
+      "command": "corepack pnpm run lint",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 3676,
+      "log": "tasks/v1.3/lint.log"
+    },
+    {
+      "name": "audit-lint",
+      "command": "node scripts/audit-lint.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 3220,
+      "log": "tasks/v1.3/audit-lint.log"
+    },
+    {
+      "name": "audit-isomorphism",
+      "command": "node scripts/audit-isomorphism.mjs",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 131260,
+      "log": "tasks/v1.3/audit-isomorphism.log"
+    },
+    {
+      "name": "vitest",
+      "command": "corepack pnpm exec vitest run",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 58254,
+      "log": "tasks/v1.3/vitest.log"
+    },
+    {
+      "name": "audit-prod",
+      "command": "pnpm audit --prod",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 1632,
+      "log": "tasks/v1.3/audit-prod-runtime.log",
+      "packageManagerVersion": "11.25.0",
+      "runtimeNodeVersion": "24.24.0"
+    },
+    {
+      "name": "pack-canon-en",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 507,
+      "log": "tasks/v1.3/pack-canon-en.log"
+    },
+    {
+      "name": "pack-canon-zh",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 514,
+      "log": "tasks/v1.3/pack-canon-zh.log"
+    },
+    {
+      "name": "pack-destiny-core",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 685,
+      "log": "tasks/v1.3/pack-destiny-core.log"
+    },
+    {
+      "name": "pack-mcp-server",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 556,
+      "log": "tasks/v1.3/pack-mcp-server.log"
+    },
+    {
+      "name": "pack-plugin-liuren",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 510,
+      "log": "tasks/v1.3/pack-plugin-liuren.log"
+    },
+    {
+      "name": "pack-plugin-qizheng",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 488,
+      "log": "tasks/v1.3/pack-plugin-qizheng.log"
+    },
+    {
+      "name": "pack-plugin-taiyi",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 512,
+      "log": "tasks/v1.3/pack-plugin-taiyi.log"
+    },
+    {
+      "name": "pack-rag-cases",
+      "command": "corepack pnpm pack --pack-destination \"D:\\AI\\Github\\mingli\\destiny-core\\artifacts\\v1.3.0\"",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 557,
+      "log": "tasks/v1.3/pack-rag-cases.log"
+    }
+  ],
+  "editionBoundary": "SSGW and Zhuge require external edition adapters. Bone verse 21 is absent in the selected witness.",
+  "frozenCases": {
+    "count": 194,
+    "jsonlSha256": "965d77176ec6d8f87672c3ac11d6ce15cea9a0df69e3037478b8e931b1897d97",
+    "graphHashDrift": 0,
+    "verification": "audit-cases recomputes records twice; check-v13-legacy compares the accepted baseline."
+  },
+  "editionBoundaryAccepted": true,
+  "artifacts": {
+    "destiny-core-1.3.0.tgz": "079584cc659a79c291bf57bb27e820854fc6b32763722a8b469ab70a7659b631",
+    "destiny-core-canon-en-1.3.0.tgz": "077c94cb482655240c4f471f10155af48ae0790405bf6ae6c2ab2de408b61897",
+    "destiny-core-canon-zh-1.3.0.tgz": "16f8ed99cfcacf14d17a38f873b705ce8903d50949b36fdabf439b4e85a0f01f",
+    "destiny-core-mcp-server-1.3.0.tgz": "c9ffe057c8170fc3fdeb3567b2ea0239930e2f0876ae68ab7a3b83f0fc37a356",
+    "destiny-core-plugin-liuren-1.3.0.tgz": "f8a6cddab1ffcf4197a994a2897051aabb731dc61021dec4018641ed12a93c4b",
+    "destiny-core-plugin-qizheng-1.3.0.tgz": "a776e7d39a024961ff62ce7b7e2b668ed0ab3f671e0244674ee3cf05e674f61e",
+    "destiny-core-plugin-taiyi-1.3.0.tgz": "b4a8b9915d7590f10c385e666191a317d1a767f8d37d4422bbc273eea0f3db4e",
+    "destiny-core-rag-cases-1.3.0.tgz": "8a59bbc33119c8d0bc9d95d710874ee15cc3b2fde5c1db4a519cdb320e69b8f8"
+  },
+  "lintSummary": {
+    "errors": 0,
+    "warnings": 0,
+    "maxLinesEscapes": 0
+  },
+  "acceptanceSummary": {
+    "testFiles": 92,
+    "tests": 1865,
+    "nodeWorkerGraphComparisons": 562,
+    "isomorphismMismatches": 0,
+    "frozenCases": 194,
+    "graphHashDrift": 0,
+    "bilingualKeys": 2527,
+    "deadClauseLinks": 0,
+    "orphanClauseKeys": 0,
+    "canonEnCjk": 0,
+    "coreCorpusViolations": 0,
+    "productionVulnerabilities": 0
+  },
+  "artifactVerification": "tasks/v1.3/artifact-check.json",
+  "licenseSync": {
+    "command": "node scripts/sync-license-files.mjs",
+    "exitCode": 0,
+    "packages": 8
+  },
+  "toolchainNote": "Typecheck/build/pack used pinned pnpm 9.15.5. The read-only production audit additionally ran on host pnpm 11.25.0/Node 24.24.0 to avoid pnpm 9 URL-parser deprecation on Node 24; both audits found zero vulnerabilities. No dependency resolution changed."
+}

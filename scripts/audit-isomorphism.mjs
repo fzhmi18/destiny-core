@@ -7,7 +7,11 @@ const { build } = require('esbuild');
 const root = resolve(import.meta.dirname, '..');
 mkdirSync(resolve(root, 'tasks/audit'), { recursive: true });
 await build({
-  entryPoints: [resolve(root, 'packages/destiny-core/src/primitives/checked.ts')],
+  stdin: {
+    contents: `export { required } from './packages/destiny-core/src/primitives/checked.ts';
+      export { jinkoujueAnalysis, positionStrength } from './packages/destiny-core/src/systems/jinkoujue/rules.ts';`,
+    resolveDir: root,
+  },
   outfile: resolve(root, 'tasks/audit/checked.mjs'),
   bundle: true,
   platform: 'neutral',
@@ -17,7 +21,8 @@ await build({
   stdin: {
     contents: `import * as core from './packages/destiny-core/dist/index.js';
   import { required } from './packages/destiny-core/src/primitives/checked.ts';
-  globalThis.DestinyWorkerCore = { ...core, required };`,
+  import { jinkoujueAnalysis, positionStrength } from './packages/destiny-core/src/systems/jinkoujue/rules.ts';
+  globalThis.DestinyWorkerCore = { ...core, required, jinkoujueAnalysis, positionStrength };`,
     resolveDir: root,
   },
   outfile: resolve(root, 'tasks/audit/browser-core.js'),

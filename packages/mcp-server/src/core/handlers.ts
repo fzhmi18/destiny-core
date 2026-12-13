@@ -1,4 +1,5 @@
 import { loadCases } from './cases.js';
+import { evaluateNative, nativeLimitations } from './native.js';
 import * as core from 'destiny-core';
 import { liurenPlugin } from '@destiny-core/plugin-liuren';
 import { qizhengPlugin } from '@destiny-core/plugin-qizheng';
@@ -47,7 +48,7 @@ export class ToolHandlers {
         tool,
         schemaVersion: '1.0',
         data: this.synthesis ? { graph: data, synthesis: this.synthesis } : data,
-        observabilityLimitations: graph?.observabilityLimitations ?? [],
+        observabilityLimitations: graph?.observabilityLimitations ?? nativeLimitations(data),
         warnings: [],
         ...(graph ? { graphHash: graph.graphHash, ruleProfile: graph.profileId } : {}),
       };
@@ -65,6 +66,8 @@ export class ToolHandlers {
   }
   private dispatch(tool: ToolName, input: unknown): unknown {
     switch (tool) {
+      case 'destiny_evaluate_native':
+        return evaluateNative(input);
       case 'destiny_calculate_natal':
         return this.natal(input);
       case 'destiny_calculate_divination':

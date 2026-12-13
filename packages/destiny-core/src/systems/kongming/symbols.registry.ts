@@ -1,0 +1,38 @@
+/** Independently transcribed coin faces, NCL-003877387, PDF pp.63-69, top to bottom.
+ * Inscribed coin=1; reverse=0. This is an edition lookup, not binary ordinal numbering.
+ * The first coin of lot 2 is inscribed; lot 31 has five reverse faces.
+ */
+export const KONGMING_SYMBOLS = [
+  ['11111', 'xing_zhen', 'shang_shang'],
+  ['10000', 'cong_ge', 'shang_ping'],
+  ['01000', 'qu_zhi', 'xia_ping'],
+  ['00100', 'run_xia', 'shang_zhong'],
+  ['00010', 'zai_zheng', 'xia_xia'],
+  ['00001', 'jia_se', 'ping_ping'],
+  ['11000', 'jin_qiu', 'shang_shang'],
+  ['10100', 'jin_bao', 'shang_ji'],
+  ['10001', 'huo_an', 'zhong_ji'],
+  ['10010', 'sui_xin', 'zhong_ji'],
+  ['01100', 'zai_san', 'da_ji'],
+  ['01010', 'shang_jin', 'shang_ping'],
+  ['01001', 'an_mei', 'xia_ji'],
+  ['00110', 'an_jing', 'xia_ji'],
+  ['00101', 'zu_zhe', 'xia_xiong'],
+  ['00011', 'bao_an', 'zhong_ji'],
+  ['11100', 'xi_zhi', 'zhong_ji'],
+  ['11010', 'bao_ming', 'zhong_ping'],
+  ['11001', 'you_yu', 'xia_xia'],
+  ['10110', 'feng_ren', 'zhong_ji'],
+  ['10101', 'de_lu', 'shang_ji'],
+  ['10011', 'ming_xian', 'zhong_ji'],
+  ['01110', 'you_fu', 'shang_shang'],
+  ['01101', 'ning_zhi', 'xia_xia'],
+  ['01011', 'xian_da', 'shang_ji'],
+  ['00111', 'fu_yuan', 'shang_ji'],
+  ['01111', 'tai_ping', 'shang_ji'],
+  ['11011', 'dian_xian', 'bu_ji'],
+  ['10111', 'kai_fa', 'zhong_ji'],
+  ['11110', 'ying_yang', 'da_ji'],
+  ['00000', 'wu_shu', 'xia_xia'],
+  ['11101', 'guang_ming', 'shang_shang'],
+] as const;

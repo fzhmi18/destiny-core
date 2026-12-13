@@ -1,3 +1,8 @@
+import { BONE_WEIGHT_ZH } from './registries/bone-weight.registry.js';
+export { loadExtendedCanonZhEntry } from './extended-loader.js';
+import { KONGMING_ZH } from './registries/kongming.registry.js';
+import { ZHUGE_ZH } from './registries/zhuge.registry.js';
+import { TEMPLE_LOTS_ZH } from './registries/temple-lots.registry.js';
 import { SPRINT_B_ZH } from './registries/sprint-b.registry.js';
 import { EXTENDED_DIVINATION_ZH } from './registries/extended-divination.registry.js';
 import { FENGSHUI_PAIRS_ZH } from './registries/fengshui-pairs.registry.js';
@@ -29,6 +34,16 @@ import {
 export { validateCanonProvenance, type CanonLicenseBasis, type CanonProvenance };
 
 export interface CanonEntryZh extends CanonProvenance {
+  readonly editionTextStatus?:
+    'external_edition_adapter_required' | 'collated_transcription' | 'witness_omission';
+  readonly observabilityLimitations?: readonly string[];
+  readonly readingFramework?: Readonly<Record<string, string>>;
+  readonly sourceEvidence?: {
+    readonly url: string;
+    readonly edition: string;
+    readonly locator: string;
+    readonly collationNote: string;
+  };
   readonly interpretationStatus?: 'structural_only' | 'source_verified' | 'pending_collation';
   readonly clauseKey: ClauseKey;
   readonly canonTitle: string;
@@ -110,6 +125,10 @@ const BUILTIN_BOUNDARY_CLAUSES_ZH: Readonly<Record<string, CanonEntryZh>> = {
 };
 
 export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
+  ...BONE_WEIGHT_ZH,
+  ...KONGMING_ZH,
+  ...ZHUGE_ZH,
+  ...TEMPLE_LOTS_ZH,
   ...attachProvenance(EXTENDED_DIVINATION_ZH, {
     sourceBook: 'destiny-core v1.3 原创结构规范',
     eraOrAuthor: 'destiny-core 项目作者',
@@ -123,8 +142,7 @@ export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
     editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
     licenseBasis: 'original_synthesis',
     canonTitle: '宿曜经',
-    modernSummaryZh:
-      '依月十五望宿顺逆计日；闰月复用同名月为项目明示约定。',
+    modernSummaryZh: '依月十五望宿顺逆计日；闰月复用同名月为项目明示约定。',
   },
   'mansion27:relation': {
     clauseKey: 'mansion27:relation',
@@ -133,8 +151,7 @@ export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
     editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
     licenseBasis: 'original_synthesis',
     canonTitle: '宿曜经',
-    modernSummaryZh:
-      '依三九法推双向角色，每九宿复现，保留双方角色与环形距离。',
+    modernSummaryZh: '依三九法推双向角色，每九宿复现，保留双方角色与环形距离。',
   },
   'fengshui:bazhai_personal': {
     clauseKey: 'fengshui:bazhai_personal',
@@ -143,8 +160,7 @@ export const BUILTIN_CANON_ZH_TABLE: Readonly<Record<string, CanonEntryZh>> = {
     editionNote: 'Original structural summary of public-domain rules; no modern commentary copied',
     licenseBasis: 'original_synthesis',
     canonTitle: '八宅明镜',
-    modernSummaryZh:
-      '依据命卦推八方游年；输入年以立春划分，与风水主引擎一致。',
+    modernSummaryZh: '依据命卦推八方游年；输入年以立春划分，与风水主引擎一致。',
   },
   ...attachProvenance(TAIYI_ZH, {
     sourceBook: '太乙金镜式经 / 太乙统宗宝鉴',

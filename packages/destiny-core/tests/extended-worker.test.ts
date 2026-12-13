@@ -16,6 +16,24 @@ type Api = typeof api;
 function results(core: Api) {
   const time = core.resolveCanonicalTimeContext(timeInput);
   return [
+    core.evaluateBoneWeight({ time, gender: 'female', leapMonthPolicy: 'split_at_15' }),
+    core.evaluateKongming({ time, seed: 'worker' }),
+    core.evaluateTempleLots({ time, templeId: 'ssgw', seed: 'worker' }),
+    core.evaluateZhuge({
+      time,
+      characters: '天地人',
+      adapter: {
+        id: 'synthetic-worker-fixture',
+        version: '1',
+        source: {
+          url: 'https://example.org/synthetic',
+          edition: 'test only',
+          license: 'original_synthesis',
+          collationNote: 'Synthetic test values, not a dictionary.',
+        },
+        lookup: (c) => ({ 天: 4, 地: 6, 人: 2 })[c],
+      },
+    }),
     core.drawTarot({ spread: 'celtic', seed: 'worker' }),
     core.drawTarot({ spread: 'single', manualCards: [{ id: 78, reversed: true }] }),
     core.drawLenormand({ spread: 'nine', samples: [0, 0.9, 0.2, 0.8, 0.1, 0.7, 0.3, 0.6, 0.4] }),

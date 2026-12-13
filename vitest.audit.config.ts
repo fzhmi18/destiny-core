@@ -2,7 +2,7 @@ import { defineConfig, mergeConfig } from 'vitest/config';
 import base from './vitest.config.js';
 import * as core from './packages/destiny-core/dist/index.js';
 
-const exports = [...Object.keys(core), 'required'];
+const exports = [...Object.keys(core), 'required', 'jinkoujueAnalysis', 'positionStrength'];
 export default mergeConfig(
   base,
   defineConfig({

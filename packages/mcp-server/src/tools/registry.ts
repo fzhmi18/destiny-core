@@ -12,6 +12,11 @@ const time = {
 };
 const natal = { time, gender: 'male', systems: ['bazi'] };
 export const examples: Record<ToolName, Record<string, unknown>> = {
+  destiny_evaluate_native: {
+    time,
+    system: 'temple_lots',
+    input: { templeId: 'ssgw', seed: 'example' },
+  },
   destiny_resolve_mansion27: { time },
   destiny_evaluate_mansion27_relation: { left: 0, right: 1 },
   destiny_bazhai_personal_directions: { birthYear: 1990, gender: 'male' },
@@ -43,6 +48,8 @@ export const examples: Record<ToolName, Record<string, unknown>> = {
   destiny_verify_ai_claims: { natal, text: 'node[bazi:b1:natal_chart].missing = true' },
 };
 const descriptions: Record<ToolName, string> = {
+  destiny_evaluate_native:
+    'Evaluate v1.3 native divination APIs with replay records; Zhuge requires an explicit traced dictionary.',
   destiny_resolve_mansion27: 'Resolve lunar birth mansion with source evidence.',
   destiny_evaluate_mansion27_relation: 'Evaluate reciprocal mansion roles on the 27-position ring.',
   destiny_bazhai_personal_directions:

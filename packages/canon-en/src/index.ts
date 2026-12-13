@@ -1,3 +1,8 @@
+import { BONE_WEIGHT_EN } from './registries/bone-weight.registry.js';
+export { loadExtendedCanonEnEntry } from './extended-loader.js';
+import { KONGMING_EN } from './registries/kongming.registry.js';
+import { ZHUGE_EN } from './registries/zhuge.registry.js';
+import { TEMPLE_LOTS_EN } from './registries/temple-lots.registry.js';
 import { SPRINT_B_EN } from './registries/sprint-b.registry.js';
 import { EXTENDED_DIVINATION_EN } from './registries/extended-divination.registry.js';
 import { FENGSHUI_PAIRS_EN } from './registries/fengshui-pairs.registry.js';
@@ -29,6 +34,16 @@ import {
 export { validateCanonProvenance, type CanonLicenseBasis, type CanonProvenance };
 
 export interface CanonEntryEn extends CanonProvenance {
+  readonly editionTextStatus?:
+    'external_edition_adapter_required' | 'collated_transcription' | 'witness_omission';
+  readonly observabilityLimitations?: readonly string[];
+  readonly readingFramework?: Readonly<Record<string, string>>;
+  readonly sourceEvidence?: {
+    readonly url: string;
+    readonly edition: string;
+    readonly locator: string;
+    readonly collationNote: string;
+  };
   readonly interpretationStatus?: 'structural_only' | 'source_verified' | 'pending_collation';
   readonly clauseKey: ClauseKey;
   readonly sourceWorkEn: string;
@@ -124,6 +139,10 @@ const BUILTIN_BOUNDARY_CLAUSES_EN: Readonly<Record<string, CanonEntryEn>> = {
 };
 
 export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
+  ...BONE_WEIGHT_EN,
+  ...KONGMING_EN,
+  ...ZHUGE_EN,
+  ...TEMPLE_LOTS_EN,
   ...attachProvenance(EXTENDED_DIVINATION_EN, {
     sourceBook: 'destiny-core v1.3 original structural specification',
     eraOrAuthor: 'destiny-core Project Authors',

@@ -153,7 +153,7 @@ it('completes Skill natal/canon/cases/claim correction loop through all transpor
   }
 }, 30000);
 it('discovers exact schemas and reports malformed inputs and unknown tools', () => {
-  expect(JSON.parse(run(skill, ['list-tools', '--json']).stdout)).toHaveLength(15);
+  expect(JSON.parse(run(skill, ['list-tools', '--json']).stdout)).toHaveLength(16);
   for (const tool of listTools()) {
     expect(JSON.parse(run(cli, ['schema', tool.name]).stdout).inputSchema).toEqual(
       tool.inputSchema,

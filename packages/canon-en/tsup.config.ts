@@ -4,6 +4,7 @@ export default defineConfig({
   entry: ['src/index.ts'],
   format: ['esm'],
   dts: true,
+  splitting: true,
   clean: true,
   treeshake: true,
   external: ['destiny-core', 'destiny-core/types'],
