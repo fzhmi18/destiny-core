@@ -1,8 +1,8 @@
 {
   "name": "destiny-core",
-  "version": "1.0.0",
-  "coreSourceSha256": "f3026d46e5138eb43741075950e229ce80068abfabfacdda7bd0dd5eb97d2e1a",
+  "version": "1.1.0",
+  "coreSourceSha256": "ef2acbe6e819d921a89774e5c3cbad174bcd867d235833ae7aec60c8a7fe1a12",
   "coreBuildConfigSha256": "951c80771c6a67eedebfd833ab5ae742e81450f730255cc2fb8cd60fd93f2ddb",
-  "lockfileSha256": "aab25992bddf4909cde8aee81db5bb27ec2add3bf270c894747f40c6164f011d",
-  "compiledJsSha256": "0e24368a9841378bbd35425535842323c4c06d8c114b8910c45c98555399e26d"
+  "lockfileSha256": "74d1b447a15a733b998f33a5f6753fc0e3f2026f0795a2e10286e27eb0b23dc5",
+  "compiledJsSha256": "cf92360c5fa9f474b2ae00d3034b500d4789dfff394761bbe2b5546b246cd822"
 }

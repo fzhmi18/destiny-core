@@ -86,3 +86,43 @@ coreVersion、graphHash、signatureHash、overlayBindings 及限制。计算结�
 
 代码采用 [MIT](LICENSE)；古典原文的公版来源与新撰摘要许可按各语料包说明。
 依赖须另按其许可证履行义务，仓库许可不会改变上游许可。
+
+## MCP Server integration
+
+Build with Node >=20.11 and pnpm 9.15.5:
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm build
+```
+
+Configure an MCP client (Codex, Claude Code or another stdio client) with an absolute checkout path:
+
+```json
+{
+  "mcpServers": {
+    "destiny-core": {
+      "command": "node",
+      "args": ["/absolute/path/destiny-core/packages/mcp-server/dist/bin.js"]
+    }
+  }
+}
+```
+
+On Windows use an absolute path such as `D:/AI/Github/mingli/destiny-core/packages/mcp-server/dist/bin.js`. The server exposes 12 tools and metadata resources for systems and rule profiles. Stdout is reserved for MCP. Graph hashes are cached per connection (64 entries); a new connection must calculate again or use the supported inline `natal` input.
+
+## Agent Skill installation and CLI
+
+The standard skill is [skills/destiny-core/SKILL.md](skills/destiny-core/SKILL.md). Link or copy `skills/destiny-core` into the agent's skills directory (for example `~/.codex/skills/destiny-core` or `~/.claude/skills/destiny-core`). When copied outside this checkout, set `DESTINY_CORE_CLI` to the absolute `packages/mcp-server/dist/cli.js` path. The checkout and its built dependencies must remain available. No MCP setup is required for terminal use.
+
+```sh
+node skills/destiny-core/scripts/run-destiny.mjs list-tools --json
+node skills/destiny-core/scripts/run-destiny.mjs schema destiny_calculate_natal
+node skills/destiny-core/scripts/run-destiny.mjs call destiny_calculate_natal --input-file natal.json
+```
+
+The package also exposes the `destiny-cli` executable. `call` accepts exactly one of `--input JSON`, `--input-file PATH`, or `--stdin`. Prefer UTF-8 input files on PowerShell to avoid shell quoting and encoding differences. Calls print the shared JSON envelope to stdout and return nonzero on errors. The wrapper forwards arguments without shell interpolation or external dependencies and works from any working directory.
+
+Use `session --stdin` for JSON Lines requests (`{"tool":"...","input":{...}}`) sharing one Handler/cache. Read each envelope before sending requests that reference its graphHash. This enables relationship, participant election and non-natal verification workflows without MCP. A one-shot call starts an empty cache; inline `natal` is supported only where the tool schema declares it.
+
+The Skill mandates calculation, on-demand canon/case retrieval, claim verification and correction before interpretation, explicit rule profiles, and faithful disclosure of all limitations and evidence conflicts. See its [workflow SOP](skills/destiny-core/references/workflow-sop.md).

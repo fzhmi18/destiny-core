@@ -85,11 +85,11 @@ const devSeeds = [join(root, 'package.json'), ...workspaceFiles].flatMap((file) 
 );
 const production = inspect('production', [], workspaceFiles);
 const development = inspect('development', devSeeds, []);
-const passed = workspaceFiles.length === 7 && production.passed && development.passed;
+const passed = workspaceFiles.length === 8 && production.passed && development.passed;
 const report = {
   policy: { production: productionLicenses, development: developmentLicenses },
   scope:
-    'Seven workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.',
+    'Eight workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.',
   workspaces: workspaceFiles.length,
   checked: production.checked + development.checked,
   passed,
@@ -107,6 +107,6 @@ for (const [scope, result] of Object.entries({ production, development })) {
     console.error(`  ${violation.id}: ${violation.license}`);
 }
 console.log(
-  `[LICENSE GATE ${passed ? 'PASSED' : 'FAILED'}] ${workspaceFiles.length}/7 workspaces; zero copyleft required in both scopes.`,
+  `[LICENSE GATE ${passed ? 'PASSED' : 'FAILED'}] ${workspaceFiles.length}/8 workspaces; zero copyleft required in both scopes.`,
 );
 if (!passed) process.exitCode = 1;

@@ -1,8 +1,8 @@
-export const productionLicenses = ['MIT', 'ISC', 'Apache-2.0'];
+// Standard permissive commercial licenses cover official MCP SDK 1.32.2 dependencies.
+// Copyleft remains prohibited by the explicit rejection below.
+export const productionLicenses = ['MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause'];
 export const developmentLicenses = [
   ...productionLicenses,
-  'BSD-2-Clause',
-  'BSD-3-Clause',
   '0BSD',
   'BlueOak-1.0.0',
   'Python-2.0',

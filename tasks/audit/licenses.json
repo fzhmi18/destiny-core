@@ -3,7 +3,9 @@
     "production": [
       "MIT",
       "ISC",
-      "Apache-2.0"
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause"
     ],
     "development": [
       "MIT",
@@ -17,41 +19,71 @@
       "CC0-1.0"
     ]
   },
-  "scope": "Seven workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.",
-  "workspaces": 7,
-  "checked": 259,
+  "scope": "Eight workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.",
+  "workspaces": 8,
+  "checked": 351,
   "passed": true,
   "production": {
-    "checked": 10,
+    "checked": 102,
     "passed": true,
     "packages": [
       {
-        "id": "@destiny-core/canon-en@1.0.0",
+        "id": "@destiny-core/canon-en@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/canon-zh@1.0.0",
+        "id": "@destiny-core/canon-zh@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/plugin-liuren@1.0.0",
+        "id": "@destiny-core/mcp-server@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/plugin-qizheng@1.0.0",
+        "id": "@destiny-core/plugin-liuren@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/plugin-taiyi@1.0.0",
+        "id": "@destiny-core/plugin-qizheng@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/rag-cases@1.0.0",
+        "id": "@destiny-core/plugin-taiyi@1.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "@destiny-core/rag-cases@1.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "@hono/node-server@2.1.11",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "@modelcontextprotocol/sdk@1.32.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "accepts@2.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "ajv-formats@3.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "ajv@8.20.0",
         "license": "MIT",
         "allowed": true
       },
@@ -61,7 +93,407 @@
         "allowed": true
       },
       {
-        "id": "destiny-core@1.0.0",
+        "id": "body-parser@2.4.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "bytes@3.1.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "call-bind-apply-helpers@1.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "call-bound@1.0.4",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "content-disposition@2.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "content-type@1.0.5",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "content-type@2.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "cookie-signature@1.2.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "cookie@0.7.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "cors@2.8.6",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "cross-spawn@7.1.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "debug@4.4.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "depd@2.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "destiny-core@1.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "dunder-proto@1.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "ee-first@1.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "encodeurl@2.0.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "es-define-property@1.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "es-errors@1.3.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "es-object-atoms@1.1.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "escape-html@1.0.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "etag@1.8.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "eventsource-parser@3.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "eventsource@3.0.7",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "express-rate-limit@8.7.6",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "express@5.3.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "fast-deep-equal@3.1.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "fast-uri@3.1.9",
+        "license": "BSD-3-Clause",
+        "allowed": true
+      },
+      {
+        "id": "finalhandler@2.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "forwarded@0.2.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "fresh@2.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "function-bind@1.1.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "get-intrinsic@1.3.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "get-proto@1.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "gopd@1.2.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "has-symbols@1.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "hasown@2.0.4",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "hono@4.13.26",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "http-errors@2.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "iconv-lite@0.7.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "inherits@2.0.4",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "ip-address@10.7.7",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "ipaddr.js@1.9.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "is-promise@4.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "isexe@2.0.0",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "jose@6.3.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "json-schema-traverse@1.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "json-schema-typed@8.0.2",
+        "license": "BSD-2-Clause",
+        "allowed": true
+      },
+      {
+        "id": "math-intrinsics@1.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "media-typer@1.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "merge-descriptors@2.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "mime-db@1.54.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "mime-types@3.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "ms@2.1.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "negotiator@1.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "object-assign@4.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "object-inspect@1.14.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "on-finished@2.4.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "once@1.4.0",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "parseurl@1.3.3",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "path-key@3.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "path-to-regexp@8.4.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "pkce-challenge@5.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "proxy-addr@2.0.8",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "qs@6.17.2",
+        "license": "BSD-3-Clause",
+        "allowed": true
+      },
+      {
+        "id": "range-parser@1.3.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "raw-body@3.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "require-from-string@2.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "router@2.3.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "safer-buffer@2.1.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "send@1.2.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "serve-static@2.2.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "setprototypeof@1.2.0",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "shebang-command@2.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "shebang-regex@3.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "side-channel-list@1.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "side-channel-map@1.0.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "side-channel-weakmap@1.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "side-channel@1.1.1",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "statuses@2.0.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "toidentifier@1.0.1",
         "license": "MIT",
         "allowed": true
       },
@@ -71,7 +503,37 @@
         "allowed": true
       },
       {
-        "id": "zod@4.6.6",
+        "id": "type-is@2.1.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "unpipe@1.0.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "vary@1.1.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "id": "which@2.0.2",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "wrappy@1.0.2",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "zod-to-json-schema@3.25.2",
+        "license": "ISC",
+        "allowed": true
+      },
+      {
+        "id": "zod@4.6.7",
         "license": "MIT",
         "allowed": true
       }
@@ -564,7 +1026,7 @@
         "allowed": true
       },
       {
-        "id": "destiny-core@1.0.0",
+        "id": "destiny-core@1.1.0",
         "license": "MIT",
         "allowed": true
       },
@@ -1324,7 +1786,7 @@
         "allowed": true
       },
       {
-        "id": "zod@4.6.6",
+        "id": "zod@4.6.7",
         "license": "MIT",
         "allowed": true
       }

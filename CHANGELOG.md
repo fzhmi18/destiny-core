@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.0] - 2026-12-13
+
+### Security
+
+- Upgrade MCP SDK to 1.32.2 and Zod to 4.6.7 to remediate GHSA-w48q-cv73-mx4w, GHSA-6prh-2h8m-c8cw and GHSA-mrhx-c7xc-m3w5; production audit reports no known vulnerabilities.
+
+### Added
+
+- `@destiny-core/mcp-server`: stdio MCP server exposing 12 tools and 2 resources, with a bounded LRU graph cache.
+- Unified `destiny-cli` for tool discovery, schemas, individual calls and persistent sessions, sharing deterministic MCP responses and graph hashes.
+- `skills/destiny-core/SKILL.md` and cross-platform forwarding script for natal calculation, canon lookup, case retrieval and AI claim verification/correction.
+
+### Changed
+
+- Allow BSD-2-Clause and BSD-3-Clause production dependencies for the official MCP SDK; continue rejecting copyleft licenses.
+
+- Align all eight workspace packages and internal peer requirements to 1.1.0; retain workspace dependency links for packing.
+
 ## [1.0.0] - 2026-12-13
 
 First stable release of the deterministic, isomorphic destiny-core library and
