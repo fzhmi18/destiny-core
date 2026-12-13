@@ -31,5 +31,13 @@
   "engines": {
     "node": ">=20.11.0"
   },
-  "homepage": "https://lchj.cc/"
+  "homepage": "https://lchj.cc/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fzhmi18/destiny-core.git",
+    "directory": "packages/canon-zh"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
