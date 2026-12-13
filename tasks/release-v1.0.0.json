@@ -1,0 +1,496 @@
+{
+  "network": "offline only",
+  "packages": [
+    {
+      "name": "@destiny-core/canon-en",
+      "version": "1.0.0",
+      "bytes": 43427,
+      "sha256": "956a41803f8ed01cf1561eac46ace4fa39c88a6617f8e9e10b3c75a4030ba378",
+      "fileCount": 5,
+      "files": [
+        "package/LICENSE",
+        "package/dist/index.js",
+        "package/package.json",
+        "package/README.md",
+        "package/dist/index.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    },
+    {
+      "name": "@destiny-core/canon-zh",
+      "version": "1.0.0",
+      "bytes": 54804,
+      "sha256": "1dd4387effa88ca57f2c25a44718569693eafa26af25885f4a78cd834c905434",
+      "fileCount": 5,
+      "files": [
+        "package/LICENSE",
+        "package/dist/index.js",
+        "package/package.json",
+        "package/README.md",
+        "package/dist/index.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    },
+    {
+      "name": "destiny-core",
+      "version": "1.0.0",
+      "bytes": 475026,
+      "sha256": "34668621f1da9b29de864a84128ae965cfa7992f5136641a5769339835f23891",
+      "fileCount": 182,
+      "files": [
+        "package/LICENSE",
+        "package/dist/chunk-26PFZGHD.js",
+        "package/dist/chunk-5MQUPVPL.js",
+        "package/dist/chunk-7EAKAY4Z.js",
+        "package/dist/chunk-7IGVSNMB.js",
+        "package/dist/chunk-B5QWUXQA.js",
+        "package/dist/chunk-CQYN74WR.js",
+        "package/dist/chunk-CSBKBNES.js",
+        "package/dist/chunk-DF5X4CQO.js",
+        "package/dist/chunk-DXPOWTU2.js",
+        "package/dist/chunk-EGBERUFY.js",
+        "package/dist/chunk-FR3F2FRR.js",
+        "package/dist/chunk-G3LWOVCS.js",
+        "package/dist/chunk-G7X2ABXP.js",
+        "package/dist/chunk-H7FVPTEH.js",
+        "package/dist/chunk-HH2NPGJG.js",
+        "package/dist/chunk-IBS2GODY.js",
+        "package/dist/chunk-JMBZLQZO.js",
+        "package/dist/chunk-JOIZWMKY.js",
+        "package/dist/chunk-LQJQ5DCQ.js",
+        "package/dist/chunk-LW54AWGJ.js",
+        "package/dist/chunk-M34NE3GK.js",
+        "package/dist/chunk-N7YY3WXB.js",
+        "package/dist/chunk-OHNNNRJQ.js",
+        "package/dist/chunk-PFZEPDOX.js",
+        "package/dist/chunk-Q7J33AUI.js",
+        "package/dist/chunk-QHATAYNY.js",
+        "package/dist/chunk-QVY2YGES.js",
+        "package/dist/chunk-SIY4SDVS.js",
+        "package/dist/chunk-SLA66TZG.js",
+        "package/dist/chunk-TDSFA6SJ.js",
+        "package/dist/chunk-TRTL7Q6O.js",
+        "package/dist/chunk-UGLUBCZ3.js",
+        "package/dist/chunk-WHKQO3XY.js",
+        "package/dist/chunk-X6FELNDL.js",
+        "package/dist/chunk-XAKA4HYY.js",
+        "package/dist/chunk-YASPEOAO.js",
+        "package/dist/chunk-YDVUWVQX.js",
+        "package/dist/internal/hash.js",
+        "package/dist/graph/index.js",
+        "package/dist/graph/invariants/index.js",
+        "package/dist/index.js",
+        "package/dist/kernel/index.js",
+        "package/dist/plugin/index.js",
+        "package/dist/primitives/index.js",
+        "package/dist/projectors/auspicious/index.js",
+        "package/dist/projectors/index.js",
+        "package/dist/projectors/kline/index.js",
+        "package/dist/projectors/naming/index.js",
+        "package/dist/projectors/synastry/index.js",
+        "package/dist/projectors/workbench/index.js",
+        "package/dist/synthesis/index.js",
+        "package/dist/systems/almanac/index.js",
+        "package/dist/systems/astrology/index.js",
+        "package/dist/systems/bazi/index.js",
+        "package/dist/systems/cards/index.js",
+        "package/dist/systems/fengshui/index.js",
+        "package/dist/systems/liuyao/index.js",
+        "package/dist/systems/meihua/index.js",
+        "package/dist/systems/qimen/index.js",
+        "package/dist/systems/ziwei/index.js",
+        "package/dist/types/index.js",
+        "package/dist/verifier/index.js",
+        "package/dist/internal/overlay.js",
+        "package/dist/internal/serializer.js",
+        "package/dist/build-provenance.json",
+        "package/package.json",
+        "package/dist/chunk-26PFZGHD.js.map",
+        "package/dist/chunk-5MQUPVPL.js.map",
+        "package/dist/chunk-7EAKAY4Z.js.map",
+        "package/dist/chunk-7IGVSNMB.js.map",
+        "package/dist/chunk-B5QWUXQA.js.map",
+        "package/dist/chunk-CQYN74WR.js.map",
+        "package/dist/chunk-CSBKBNES.js.map",
+        "package/dist/chunk-DF5X4CQO.js.map",
+        "package/dist/chunk-DXPOWTU2.js.map",
+        "package/dist/chunk-EGBERUFY.js.map",
+        "package/dist/chunk-FR3F2FRR.js.map",
+        "package/dist/chunk-G3LWOVCS.js.map",
+        "package/dist/chunk-G7X2ABXP.js.map",
+        "package/dist/chunk-H7FVPTEH.js.map",
+        "package/dist/chunk-HH2NPGJG.js.map",
+        "package/dist/chunk-IBS2GODY.js.map",
+        "package/dist/chunk-JMBZLQZO.js.map",
+        "package/dist/chunk-JOIZWMKY.js.map",
+        "package/dist/chunk-LQJQ5DCQ.js.map",
+        "package/dist/chunk-LW54AWGJ.js.map",
+        "package/dist/chunk-M34NE3GK.js.map",
+        "package/dist/chunk-N7YY3WXB.js.map",
+        "package/dist/chunk-OHNNNRJQ.js.map",
+        "package/dist/chunk-PFZEPDOX.js.map",
+        "package/dist/chunk-Q7J33AUI.js.map",
+        "package/dist/chunk-QHATAYNY.js.map",
+        "package/dist/chunk-QVY2YGES.js.map",
+        "package/dist/chunk-SIY4SDVS.js.map",
+        "package/dist/chunk-SLA66TZG.js.map",
+        "package/dist/chunk-TDSFA6SJ.js.map",
+        "package/dist/chunk-TRTL7Q6O.js.map",
+        "package/dist/chunk-UGLUBCZ3.js.map",
+        "package/dist/chunk-WHKQO3XY.js.map",
+        "package/dist/chunk-X6FELNDL.js.map",
+        "package/dist/chunk-XAKA4HYY.js.map",
+        "package/dist/chunk-YASPEOAO.js.map",
+        "package/dist/chunk-YDVUWVQX.js.map",
+        "package/dist/internal/hash.js.map",
+        "package/dist/graph/index.js.map",
+        "package/dist/graph/invariants/index.js.map",
+        "package/dist/index.js.map",
+        "package/dist/kernel/index.js.map",
+        "package/dist/plugin/index.js.map",
+        "package/dist/primitives/index.js.map",
+        "package/dist/projectors/auspicious/index.js.map",
+        "package/dist/projectors/index.js.map",
+        "package/dist/projectors/kline/index.js.map",
+        "package/dist/projectors/naming/index.js.map",
+        "package/dist/projectors/synastry/index.js.map",
+        "package/dist/projectors/workbench/index.js.map",
+        "package/dist/synthesis/index.js.map",
+        "package/dist/systems/almanac/index.js.map",
+        "package/dist/systems/astrology/index.js.map",
+        "package/dist/systems/bazi/index.js.map",
+        "package/dist/systems/cards/index.js.map",
+        "package/dist/systems/fengshui/index.js.map",
+        "package/dist/systems/liuyao/index.js.map",
+        "package/dist/systems/meihua/index.js.map",
+        "package/dist/systems/qimen/index.js.map",
+        "package/dist/systems/ziwei/index.js.map",
+        "package/dist/types/index.js.map",
+        "package/dist/verifier/index.js.map",
+        "package/dist/internal/overlay.js.map",
+        "package/dist/internal/serializer.js.map",
+        "package/README.md",
+        "package/dist/aspects-CvEcFQko.d.ts",
+        "package/dist/canonical-time.types-v3gycfAp.d.ts",
+        "package/dist/casting-GOOZxIuX.d.ts",
+        "package/dist/common-qhZs6sMt.d.ts",
+        "package/dist/dag-executor-CdqY5VJF.d.ts",
+        "package/dist/dynamic-types-QUHyc1k7.d.ts",
+        "package/dist/engine-BR14N-Lz.d.ts",
+        "package/dist/engine-C9NQCGgt.d.ts",
+        "package/dist/engine-DuHTnRJY.d.ts",
+        "package/dist/engine-vQl7u3vp.d.ts",
+        "package/dist/errors-B1N3-Ixi.d.ts",
+        "package/dist/evidence-CzdO8UwY.d.ts",
+        "package/dist/internal/hash.d.ts",
+        "package/dist/hexagrams-topology-Dh3mwRrl.d.ts",
+        "package/dist/graph/index.d.ts",
+        "package/dist/graph/invariants/index.d.ts",
+        "package/dist/index.d.ts",
+        "package/dist/kernel/index.d.ts",
+        "package/dist/plugin/index.d.ts",
+        "package/dist/primitives/index.d.ts",
+        "package/dist/projectors/auspicious/index.d.ts",
+        "package/dist/projectors/index.d.ts",
+        "package/dist/projectors/kline/index.d.ts",
+        "package/dist/projectors/naming/index.d.ts",
+        "package/dist/projectors/synastry/index.d.ts",
+        "package/dist/projectors/workbench/index.d.ts",
+        "package/dist/synthesis/index.d.ts",
+        "package/dist/systems/almanac/index.d.ts",
+        "package/dist/systems/astrology/index.d.ts",
+        "package/dist/systems/bazi/index.d.ts",
+        "package/dist/systems/cards/index.d.ts",
+        "package/dist/systems/fengshui/index.d.ts",
+        "package/dist/systems/liuyao/index.d.ts",
+        "package/dist/systems/meihua/index.d.ts",
+        "package/dist/systems/qimen/index.d.ts",
+        "package/dist/systems/ziwei/index.d.ts",
+        "package/dist/types/index.d.ts",
+        "package/dist/verifier/index.d.ts",
+        "package/dist/observability-C-pw_jUx.d.ts",
+        "package/dist/internal/overlay.d.ts",
+        "package/dist/profile-BkZ2SvGo.d.ts",
+        "package/dist/profile-lljXkbdf.d.ts",
+        "package/dist/relation-state-machine-Cu3rMxuf.d.ts",
+        "package/dist/rule-overlay-CT6FpMHm.d.ts",
+        "package/dist/rule-profile-Bsq0729_.d.ts",
+        "package/dist/rules-DWgGUuL-.d.ts",
+        "package/dist/seeded-rng-g7DY6FJe.d.ts",
+        "package/dist/internal/serializer.d.ts",
+        "package/dist/temporal-alignment-B0Oc1He_.d.ts",
+        "package/dist/wuxing-ganzhi-Zzl8qXsg.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    },
+    {
+      "name": "@destiny-core/plugin-liuren",
+      "version": "1.0.0",
+      "bytes": 26957,
+      "sha256": "9496442940711929fe25ee5a3b4e1808cd17421d6be808132d79d065db78e6b0",
+      "fileCount": 6,
+      "files": [
+        "package/LICENSE",
+        "package/dist/index.js",
+        "package/package.json",
+        "package/README.md",
+        "package/SOURCES.md",
+        "package/dist/index.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    },
+    {
+      "name": "@destiny-core/plugin-qizheng",
+      "version": "1.0.0",
+      "bytes": 38689,
+      "sha256": "9ac2b80675d456a3aa95e2de0a9b741bb910f2b88be0c18bfcd15fcd01c51a42",
+      "fileCount": 6,
+      "files": [
+        "package/LICENSE",
+        "package/dist/index.js",
+        "package/package.json",
+        "package/README.md",
+        "package/SOURCES.md",
+        "package/dist/index.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    },
+    {
+      "name": "@destiny-core/plugin-taiyi",
+      "version": "1.0.0",
+      "bytes": 34844,
+      "sha256": "fae0d26ca8cbcde1e1f9ec2c88dbe1e561f670200b44999680c7da08eb7ceeae",
+      "fileCount": 6,
+      "files": [
+        "package/LICENSE",
+        "package/dist/index.js",
+        "package/package.json",
+        "package/README.md",
+        "package/SOURCES.md",
+        "package/dist/index.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    },
+    {
+      "name": "@destiny-core/rag-cases",
+      "version": "1.0.0",
+      "bytes": 115670,
+      "sha256": "6bb8adb9201b57e566082ca72c25beb35c45cbf3003c8ffe0fdf750a8ac5c302",
+      "fileCount": 20,
+      "files": [
+        "package/LICENSE",
+        "package/dist/index.js",
+        "package/data/engine-lock.json",
+        "package/data/liuren-classics.json",
+        "package/data/liuren-collation-pending.json",
+        "package/data/liuren-manifest.json",
+        "package/data/manifest.json",
+        "package/package.json",
+        "package/data/qizheng-printed-example.json",
+        "package/data/seeds.json",
+        "package/data/taiyi-facsimile-collation.json",
+        "package/data/taiyi-jinjing-yang72.json",
+        "package/data/taiyi-jinjing-yin24.json",
+        "package/data/taiyi-tongzong-examples.json",
+        "package/data/cases.jsonl",
+        "package/data/liuren-cases.jsonl",
+        "package/data/taiyi-printed-cases.jsonl",
+        "package/README.md",
+        "package/data/import.sql",
+        "package/dist/index.d.ts"
+      ],
+      "distComplete": true,
+      "exportsComplete": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "pack-canon-en",
+      "exitCode": 0
+    },
+    {
+      "name": "pack-canon-zh",
+      "exitCode": 0
+    },
+    {
+      "name": "pack-destiny-core",
+      "exitCode": 0
+    },
+    {
+      "name": "pack-plugin-liuren",
+      "exitCode": 0
+    },
+    {
+      "name": "pack-plugin-qizheng",
+      "exitCode": 0
+    },
+    {
+      "name": "pack-plugin-taiyi",
+      "exitCode": 0
+    },
+    {
+      "name": "pack-rag-cases",
+      "exitCode": 0
+    },
+    {
+      "name": "install-minimal",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-minimal",
+      "exitCode": 0
+    },
+    {
+      "name": "install-full",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-full",
+      "exitCode": 0
+    },
+    {
+      "name": "types-NodeNext",
+      "exitCode": 0
+    },
+    {
+      "name": "types-Bundler",
+      "exitCode": 0
+    }
+  ],
+  "minimal": {
+    "runtimePassed": true,
+    "peerPackagesAbsent": true,
+    "structuredMissingPeerErrors": 3,
+    "paths": [
+      "bazi",
+      "kernel",
+      "liuyao",
+      "qimen",
+      "kline"
+    ],
+    "dependencySource": "local tarballs repacked from installed locked dependencies, no workspace links"
+  },
+  "full": {
+    "publicEntrypoints": 34,
+    "specifiers": [
+      "@destiny-core/canon-en",
+      "@destiny-core/canon-zh",
+      "destiny-core",
+      "destiny-core/types",
+      "destiny-core/kernel",
+      "destiny-core/primitives",
+      "destiny-core/graph",
+      "destiny-core/graph/invariants",
+      "destiny-core/plugin",
+      "destiny-core/systems/bazi",
+      "destiny-core/systems/ziwei",
+      "destiny-core/systems/astrology",
+      "destiny-core/systems/liuyao",
+      "destiny-core/systems/qimen",
+      "destiny-core/systems/meihua",
+      "destiny-core/systems/cards",
+      "destiny-core/systems/almanac",
+      "destiny-core/systems/fengshui",
+      "destiny-core/synthesis",
+      "destiny-core/projectors",
+      "destiny-core/projectors/workbench",
+      "destiny-core/projectors/kline",
+      "destiny-core/projectors/synastry",
+      "destiny-core/projectors/naming",
+      "destiny-core/verifier",
+      "destiny-core/projectors/auspicious",
+      "destiny-core/bazi",
+      "destiny-core/liuyao",
+      "destiny-core/qimen",
+      "destiny-core/kline",
+      "@destiny-core/plugin-liuren",
+      "@destiny-core/plugin-qizheng",
+      "@destiny-core/plugin-taiyi",
+      "@destiny-core/rag-cases"
+    ],
+    "runtimePassed": true,
+    "NodeNext": 0,
+    "Bundler": 0,
+    "skipLibCheck": false,
+    "strict": true,
+    "exactOptionalPropertyTypes": false
+  },
+  "passed": true,
+  "temporaryDirectoryRemoved": true,
+  "repositoryTarballs": 0,
+  "gates": [
+    {
+      "command": "corepack pnpm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "corepack pnpm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "corepack pnpm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/audit-lint.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-licenses.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-zero-cjk.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-zero-corpus.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-clause-links.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/audit-cases.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/audit-isomorphism.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "corepack pnpm exec vitest run --maxWorkers=2",
+      "exitCode": 0
+    }
+  ],
+  "tests": {
+    "files": 76,
+    "passed": 1706,
+    "failed": 0
+  },
+  "isomorphism": {
+    "comparisons": 556,
+    "mismatches": 0,
+    "runtime": "compiled Node ESM and simulated Worker"
+  },
+  "logCleanup": {
+    "generatedLogsUntracked": 199,
+    "keptOnDisk": true,
+    "ignoredBy": "*.log"
+  },
+  "sourceUnchanged": true,
+  "optionalPeerTypeNote": "External strict:true checks use the default exactOptionalPropertyTypes=false; iztro 2.6.5 has an incompatible declaration with that extra option enabled. Core strict/noUncheckedIndexedAccess/exactOptionalPropertyTypes remain unchanged.",
+  "offlineDependencyNote": "Required dependencies and full-install optional peers were repacked from the existing locked local installation and installed as temp-local tarballs with pnpm overrides. Neither consumer resolves workspace packages or requires registry access.",
+  "localFreeze": {
+    "targetTag": "v1.0.0",
+    "remoteOperations": false,
+    "published": false
+  }
+}

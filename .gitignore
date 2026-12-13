@@ -6,3 +6,10 @@ coverage/
 tasks/audit/browser-core.js
 tasks/audit/checked.mjs
 tasks/audit/case-rebuild-*/
+
+# Local build, package and audit byproducts
+*.tgz
+*.log
+.pnpm-store/
+.cache/
+.turbo/

@@ -1,6 +1,0 @@
-
-> destiny-core-monorepo@0.1.0 format:check D:\AI\Github\mingli\destiny-core
-> prettier --check "packages/**/*.{ts,json}" "scripts/**/*.mjs" "*.{mjs,ts,json}"
-
-Checking formatting...
-All matched files use Prettier code style!

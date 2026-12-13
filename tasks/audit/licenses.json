@@ -26,27 +26,27 @@
     "passed": true,
     "packages": [
       {
-        "id": "@destiny-core/canon-en@0.1.0",
+        "id": "@destiny-core/canon-en@1.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/canon-zh@0.1.0",
+        "id": "@destiny-core/canon-zh@1.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/plugin-liuren@0.2.0",
+        "id": "@destiny-core/plugin-liuren@1.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/plugin-qizheng@0.2.0",
+        "id": "@destiny-core/plugin-qizheng@1.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/plugin-taiyi@0.3.0",
+        "id": "@destiny-core/plugin-taiyi@1.0.0",
         "license": "MIT",
         "allowed": true
       },

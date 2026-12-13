@@ -1,14 +1,34 @@
 # Changelog
 
-## 1.0.0 — unpublished candidate, 2026-12-11
+## [1.0.0] - 2026-12-13
 
-- Add versioned public-domain case records, engine/build/source pins, reproducible JSONL and pgvector import template.
-- Validate and serialize declarative private overlays; reject conflicting writes; bind all overlay content and versions into graph identity.
-- Add explicit theme coefficients and private clause definitions, with a working example.
-- Split pure hashing and overlays into separate build chunks for selective imports.
-- Add full compiled Node / simulated Worker regression, all-subpath bundle sizes, strict license inventory and lint reports.
-- Document actual DestinyKLine interfaces, five-locale routing, evidence retention and reversible feature migration.
+First stable release of the deterministic, isomorphic destiny-core library and
+six companion packages. All seven packages use version 1.0.0 and the MIT license.
 
-Release is blocked by dependencies outside the requested MIT / ISC / Apache-2.0 policy.
-The first corpus is a starter selection, with most Liuyao outcomes not yet transcribed.
-Existing Phase 3 limitations remain in [the Phase 3 report](tasks/phase3-acceptance.md).
+### Added
+
+- Twelve systems: Bazi, Ziwei, Western astrology, Liuyao, Qimen, Meihua, cards,
+  almanac, Fengshui, and the independent Liuren, Qizheng and Taiyi plugins.
+- Six-layer workflow: canonical time, deterministic rules, evidence graph,
+  cross-system synthesis, application projections and fail-closed claim verification.
+- Structured observability limitations, stable validation error codes, declarative
+  RuleOverlay projections and lazy bilingual canon lookup.
+- Short package paths: `destiny-core/bazi`, `destiny-core/liuyao`,
+  `destiny-core/qimen` and `destiny-core/kline`; existing public paths remain available.
+
+### Quality and compatibility
+
+- Strict TypeScript, including unchecked-index and exact-optional-property checks;
+  layered ESLint gates with zero errors, warnings or line-limit escape hatches.
+- Freeze audit: 1,706 tests; 98.14% line and 91.22% branch coverage;
+  eight mutation categories / ten subitems killed with byte-exact restoration.
+- Four host timezone snapshots identical; 556 graph comparisons match between
+  Node ESM and the simulated Worker audit environment.
+- Twelve-engine clause-link audit: zero dead links and symmetric bilingual keys.
+  English canon contains zero CJK; core contains no large prose corpus.
+- Optional Ziwei, astrology and Fengshui peers load only when available; missing
+  peers produce structured feature errors. Required production licenses are
+  limited to MIT, ISC and Apache-2.0.
+
+This is a local release freeze. Package publication and remote Git operations are
+separate actions. See `docs/V1_FREEZE_HARDENING.md` for the scoped audit evidence.

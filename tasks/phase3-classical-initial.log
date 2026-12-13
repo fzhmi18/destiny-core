@@ -1,9 +1,0 @@
-
- RUN  v3.2.7 D:/AI/Github/mingli/destiny-core
-
- ✓ packages/destiny-core/tests/phase3-classical-reference.test.ts (186 tests) 34ms
-
- Test Files  1 passed (1)
-      Tests  186 passed (186)
-   Start at  09:30:37
-   Duration  982ms (transform 134ms, setup 0ms, collect 485ms, tests 34ms, environment 0ms, prepare 192ms)

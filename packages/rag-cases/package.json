@@ -25,9 +25,12 @@
     "zod": "^3.24.1"
   },
   "peerDependencies": {
-    "destiny-core": "1.0.0"
+    "destiny-core": "^1.0.0"
   },
   "devDependencies": {
     "destiny-core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20.11.0"
   }
 }
