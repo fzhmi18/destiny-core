@@ -8,5 +8,6 @@ export * from './hash-sha256.js';
 export * from './pillar-math.js';
 export * from './reverse-bazi.js';
 export * from './seeded-rng.js';
+export * from './replay-rng.js';
 export * from './temporal-alignment.js';
 export * from './zi-hour-policy.js';
