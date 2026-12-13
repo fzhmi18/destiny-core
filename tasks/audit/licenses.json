@@ -1,5 +1,53 @@
 {
+  "firstParty": [
+    {
+      "id": "destiny-core-monorepo",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/canon-en",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/canon-zh",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "destiny-core",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/mcp-server",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/plugin-liuren",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/plugin-qizheng",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/plugin-taiyi",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    },
+    {
+      "id": "@destiny-core/rag-cases",
+      "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
+      "allowed": true
+    }
+  ],
   "policy": {
+    "workspace": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
     "production": [
       "MIT",
       "ISC",
@@ -21,518 +69,638 @@
   },
   "scope": "Eight workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.",
   "workspaces": 8,
-  "checked": 351,
+  "checked": 353,
   "passed": true,
   "production": {
-    "checked": 102,
+    "checked": 105,
     "passed": true,
     "packages": [
       {
-        "id": "@destiny-core/canon-en@1.1.0",
+        "packagePath": "node_modules/.pnpm/@babel+runtime@7.29.17/node_modules/@babel/runtime/package.json",
+        "id": "@babel/runtime@7.29.17",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "@destiny-core/canon-zh@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
-        "id": "@destiny-core/mcp-server@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
-        "id": "@destiny-core/plugin-liuren@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
-        "id": "@destiny-core/plugin-qizheng@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
-        "id": "@destiny-core/plugin-taiyi@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
-        "id": "@destiny-core/rag-cases@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
+        "packagePath": "node_modules/.pnpm/@hono+node-server@2.1.11_hono@4.13.26/node_modules/@hono/node-server/package.json",
         "id": "@hono/node-server@2.1.11",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.2_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/package.json",
         "id": "@modelcontextprotocol/sdk@1.32.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@soul-atelier+calendar@0.7.2/node_modules/@soul-atelier/calendar/package.json",
+        "id": "@soul-atelier/calendar@0.7.2",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/@soul-atelier+core@0.7.0/node_modules/@soul-atelier/core/package.json",
+        "id": "@soul-atelier/core@0.7.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/@soul-atelier+xuankong@0.4.0/node_modules/@soul-atelier/xuankong/package.json",
+        "id": "@soul-atelier/xuankong@0.4.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/accepts@2.0.0/node_modules/accepts/package.json",
         "id": "accepts@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ajv-formats@3.0.1/node_modules/ajv-formats/package.json",
         "id": "ajv-formats@3.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ajv@8.20.0/node_modules/ajv/package.json",
         "id": "ajv@8.20.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/astronomy-engine@2.1.19/node_modules/astronomy-engine/package.json",
         "id": "astronomy-engine@2.1.19",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/body-parser@2.4.0/node_modules/body-parser/package.json",
         "id": "body-parser@2.4.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/bytes@3.1.2/node_modules/bytes/package.json",
         "id": "bytes@3.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/caelus@0.26.0/node_modules/caelus/package.json",
+        "id": "caelus@0.26.0",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/package.json",
         "id": "call-bind-apply-helpers@1.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/call-bound@1.0.4/node_modules/call-bound/package.json",
         "id": "call-bound@1.0.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/content-disposition@2.0.1/node_modules/content-disposition/package.json",
         "id": "content-disposition@2.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/content-type@1.0.5/node_modules/content-type/package.json",
         "id": "content-type@1.0.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/content-type@2.1.0/node_modules/content-type/package.json",
         "id": "content-type@2.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/cookie-signature@1.2.2/node_modules/cookie-signature/package.json",
         "id": "cookie-signature@1.2.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/cookie@0.7.2/node_modules/cookie/package.json",
         "id": "cookie@0.7.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/cors@2.8.6/node_modules/cors/package.json",
         "id": "cors@2.8.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/cross-spawn@7.1.2/node_modules/cross-spawn/package.json",
         "id": "cross-spawn@7.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/dayjs@1.11.23/node_modules/dayjs/package.json",
+        "id": "dayjs@1.11.23",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/debug@4.4.3/node_modules/debug/package.json",
         "id": "debug@4.4.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/depd@2.0.0/node_modules/depd/package.json",
         "id": "depd@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "destiny-core@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
+        "packagePath": "node_modules/.pnpm/dunder-proto@1.0.1/node_modules/dunder-proto/package.json",
         "id": "dunder-proto@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ee-first@1.1.1/node_modules/ee-first/package.json",
         "id": "ee-first@1.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/encodeurl@2.0.3/node_modules/encodeurl/package.json",
         "id": "encodeurl@2.0.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/es-define-property@1.0.1/node_modules/es-define-property/package.json",
         "id": "es-define-property@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/package.json",
         "id": "es-errors@1.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/es-object-atoms@1.1.2/node_modules/es-object-atoms/package.json",
         "id": "es-object-atoms@1.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/escape-html@1.0.3/node_modules/escape-html/package.json",
         "id": "escape-html@1.0.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/etag@1.8.1/node_modules/etag/package.json",
         "id": "etag@1.8.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/package.json",
         "id": "eventsource-parser@3.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eventsource@3.0.7/node_modules/eventsource/package.json",
         "id": "eventsource@3.0.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/express-rate-limit@8.7.6_express@5.3.0/node_modules/express-rate-limit/package.json",
         "id": "express-rate-limit@8.7.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/express@5.3.0/node_modules/express/package.json",
         "id": "express@5.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fast-deep-equal@3.1.3/node_modules/fast-deep-equal/package.json",
         "id": "fast-deep-equal@3.1.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fast-uri@3.1.9/node_modules/fast-uri/package.json",
         "id": "fast-uri@3.1.9",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/finalhandler@2.1.1/node_modules/finalhandler/package.json",
         "id": "finalhandler@2.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/forwarded@0.2.0/node_modules/forwarded/package.json",
         "id": "forwarded@0.2.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fresh@2.0.0/node_modules/fresh/package.json",
         "id": "fresh@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/function-bind@1.1.2/node_modules/function-bind/package.json",
         "id": "function-bind@1.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/get-intrinsic@1.3.0/node_modules/get-intrinsic/package.json",
         "id": "get-intrinsic@1.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/package.json",
         "id": "get-proto@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/gopd@1.2.0/node_modules/gopd/package.json",
         "id": "gopd@1.2.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/has-symbols@1.1.0/node_modules/has-symbols/package.json",
         "id": "has-symbols@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/hasown@2.0.4/node_modules/hasown/package.json",
         "id": "hasown@2.0.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/hono@4.13.26/node_modules/hono/package.json",
         "id": "hono@4.13.26",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/http-errors@2.0.1/node_modules/http-errors/package.json",
         "id": "http-errors@2.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/i18next@23.16.8/node_modules/i18next/package.json",
+        "id": "i18next@23.16.8",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/iconv-lite@0.7.3/node_modules/iconv-lite/package.json",
         "id": "iconv-lite@0.7.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/inherits@2.0.4/node_modules/inherits/package.json",
         "id": "inherits@2.0.4",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ip-address@10.7.7/node_modules/ip-address/package.json",
         "id": "ip-address@10.7.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ipaddr.js@1.9.1/node_modules/ipaddr.js/package.json",
         "id": "ipaddr.js@1.9.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/is-promise@4.0.0/node_modules/is-promise/package.json",
         "id": "is-promise@4.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/isexe@2.0.0/node_modules/isexe/package.json",
         "id": "isexe@2.0.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/iztro@2.6.5/node_modules/iztro/package.json",
+        "id": "iztro@2.6.5",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/jose@6.3.1/node_modules/jose/package.json",
         "id": "jose@6.3.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/json-schema-traverse@1.0.0/node_modules/json-schema-traverse/package.json",
         "id": "json-schema-traverse@1.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/json-schema-typed@8.0.2/node_modules/json-schema-typed/package.json",
         "id": "json-schema-typed@8.0.2",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lunar-lite@0.2.9/node_modules/lunar-lite/package.json",
+        "id": "lunar-lite@0.2.9",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/lunar-typescript@1.8.8/node_modules/lunar-typescript/package.json",
+        "id": "lunar-typescript@1.8.8",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/package.json",
         "id": "math-intrinsics@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/media-typer@1.1.1/node_modules/media-typer/package.json",
         "id": "media-typer@1.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/merge-descriptors@2.0.0/node_modules/merge-descriptors/package.json",
         "id": "merge-descriptors@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/mime-db@1.54.0/node_modules/mime-db/package.json",
         "id": "mime-db@1.54.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/mime-types@3.0.2/node_modules/mime-types/package.json",
         "id": "mime-types@3.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ms@2.1.3/node_modules/ms/package.json",
         "id": "ms@2.1.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/negotiator@1.1.0/node_modules/negotiator/package.json",
         "id": "negotiator@1.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/object-assign@4.1.1/node_modules/object-assign/package.json",
         "id": "object-assign@4.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/object-inspect@1.14.0/node_modules/object-inspect/package.json",
         "id": "object-inspect@1.14.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/on-finished@2.4.2/node_modules/on-finished/package.json",
         "id": "on-finished@2.4.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/once@1.4.0/node_modules/once/package.json",
         "id": "once@1.4.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/parseurl@1.3.3/node_modules/parseurl/package.json",
         "id": "parseurl@1.3.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/path-key@3.1.1/node_modules/path-key/package.json",
         "id": "path-key@3.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/path-to-regexp@8.4.2/node_modules/path-to-regexp/package.json",
         "id": "path-to-regexp@8.4.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/pkce-challenge@5.0.2/node_modules/pkce-challenge/package.json",
         "id": "pkce-challenge@5.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/proxy-addr@2.0.8/node_modules/proxy-addr/package.json",
         "id": "proxy-addr@2.0.8",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/qs@6.17.2/node_modules/qs/package.json",
         "id": "qs@6.17.2",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/range-parser@1.3.0/node_modules/range-parser/package.json",
         "id": "range-parser@1.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/raw-body@3.0.2/node_modules/raw-body/package.json",
         "id": "raw-body@3.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/require-from-string@2.0.2/node_modules/require-from-string/package.json",
         "id": "require-from-string@2.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/router@2.3.0/node_modules/router/package.json",
         "id": "router@2.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/safer-buffer@2.1.2/node_modules/safer-buffer/package.json",
         "id": "safer-buffer@2.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/send@1.2.1/node_modules/send/package.json",
         "id": "send@1.2.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/serve-static@2.2.1/node_modules/serve-static/package.json",
         "id": "serve-static@2.2.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/setprototypeof@1.2.0/node_modules/setprototypeof/package.json",
         "id": "setprototypeof@1.2.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/shebang-command@2.0.0/node_modules/shebang-command/package.json",
         "id": "shebang-command@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/shebang-regex@3.0.0/node_modules/shebang-regex/package.json",
         "id": "shebang-regex@3.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/side-channel-list@1.0.1/node_modules/side-channel-list/package.json",
         "id": "side-channel-list@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/side-channel-map@1.0.1/node_modules/side-channel-map/package.json",
         "id": "side-channel-map@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/side-channel-weakmap@1.0.2/node_modules/side-channel-weakmap/package.json",
         "id": "side-channel-weakmap@1.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/side-channel@1.1.1/node_modules/side-channel/package.json",
         "id": "side-channel@1.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/statuses@2.0.2/node_modules/statuses/package.json",
         "id": "statuses@2.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/toidentifier@1.0.1/node_modules/toidentifier/package.json",
         "id": "toidentifier@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tyme4ts@1.4.4/node_modules/tyme4ts/package.json",
+        "id": "tyme4ts@1.4.4",
+        "license": "MIT",
+        "allowed": true
+      },
+      {
+        "packagePath": "node_modules/.pnpm/tyme4ts@1.5.6/node_modules/tyme4ts/package.json",
         "id": "tyme4ts@1.5.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/type-is@2.1.0/node_modules/type-is/package.json",
         "id": "type-is@2.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/unpipe@1.0.0/node_modules/unpipe/package.json",
         "id": "unpipe@1.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/vary@1.1.2/node_modules/vary/package.json",
         "id": "vary@1.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/which@2.0.2/node_modules/which/package.json",
         "id": "which@2.0.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/wrappy@1.0.2/node_modules/wrappy/package.json",
         "id": "wrappy@1.0.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/zod-to-json-schema@3.25.2_zod@4.6.7/node_modules/zod-to-json-schema/package.json",
         "id": "zod-to-json-schema@3.25.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/zod@4.6.7/node_modules/zod/package.json",
         "id": "zod@4.6.7",
         "license": "MIT",
         "allowed": true
@@ -542,1250 +710,1493 @@
     "absentOptional": []
   },
   "development": {
-    "checked": 249,
+    "checked": 248,
     "passed": true,
     "packages": [
       {
+        "packagePath": "node_modules/.pnpm/@ampproject+remapping@2.3.0/node_modules/@ampproject/remapping/package.json",
         "id": "@ampproject/remapping@2.3.0",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@babel+helper-string-parser@7.29.17/node_modules/@babel/helper-string-parser/package.json",
         "id": "@babel/helper-string-parser@7.29.17",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@babel+helper-validator-identifier@7.29.17/node_modules/@babel/helper-validator-identifier/package.json",
         "id": "@babel/helper-validator-identifier@7.29.17",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@babel+parser@7.29.18/node_modules/@babel/parser/package.json",
         "id": "@babel/parser@7.29.18",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@babel+runtime@7.29.17/node_modules/@babel/runtime/package.json",
         "id": "@babel/runtime@7.29.17",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@babel+types@7.29.18/node_modules/@babel/types/package.json",
         "id": "@babel/types@7.29.18",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@bcoe+v8-coverage@1.0.2/node_modules/@bcoe/v8-coverage/package.json",
         "id": "@bcoe/v8-coverage@1.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@esbuild+win32-x64@0.27.7/node_modules/@esbuild/win32-x64/package.json",
         "id": "@esbuild/win32-x64@0.27.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@esbuild+win32-x64@0.28.2/node_modules/@esbuild/win32-x64/package.json",
         "id": "@esbuild/win32-x64@0.28.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint-community+eslint-utils@4.10.1_eslint@9.39.5/node_modules/@eslint-community/eslint-utils/package.json",
         "id": "@eslint-community/eslint-utils@4.10.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint-community+regexpp@4.12.4/node_modules/@eslint-community/regexpp/package.json",
         "id": "@eslint-community/regexpp@4.12.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+config-array@0.21.2/node_modules/@eslint/config-array/package.json",
         "id": "@eslint/config-array@0.21.2",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+config-helpers@0.4.2/node_modules/@eslint/config-helpers/package.json",
         "id": "@eslint/config-helpers@0.4.2",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+core@0.17.0/node_modules/@eslint/core/package.json",
         "id": "@eslint/core@0.17.0",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+eslintrc@3.3.7/node_modules/@eslint/eslintrc/package.json",
         "id": "@eslint/eslintrc@3.3.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+js@9.39.5/node_modules/@eslint/js/package.json",
         "id": "@eslint/js@9.39.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+object-schema@2.1.7/node_modules/@eslint/object-schema/package.json",
         "id": "@eslint/object-schema@2.1.7",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@eslint+plugin-kit@0.4.1/node_modules/@eslint/plugin-kit/package.json",
         "id": "@eslint/plugin-kit@0.4.1",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/package.json",
         "id": "@humanfs/core@0.19.2",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@humanfs+node@0.16.8/node_modules/@humanfs/node/package.json",
         "id": "@humanfs/node@0.16.8",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@humanfs+types@0.15.0/node_modules/@humanfs/types/package.json",
         "id": "@humanfs/types@0.15.0",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@humanwhocodes+module-importer@1.0.1/node_modules/@humanwhocodes/module-importer/package.json",
         "id": "@humanwhocodes/module-importer@1.0.1",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@humanwhocodes+retry@0.4.3/node_modules/@humanwhocodes/retry/package.json",
         "id": "@humanwhocodes/retry@0.4.3",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@isaacs+cliui@8.0.2/node_modules/@isaacs/cliui/package.json",
         "id": "@isaacs/cliui@8.0.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/package.json",
         "id": "@isaacs/nonrecursive-glob-match@1.1.0",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@istanbuljs+schema@0.1.6/node_modules/@istanbuljs/schema/package.json",
         "id": "@istanbuljs/schema@0.1.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@jridgewell+gen-mapping@0.3.13/node_modules/@jridgewell/gen-mapping/package.json",
         "id": "@jridgewell/gen-mapping@0.3.13",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@jridgewell+resolve-uri@3.1.3/node_modules/@jridgewell/resolve-uri/package.json",
         "id": "@jridgewell/resolve-uri@3.1.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@jridgewell+sourcemap-codec@1.6.0/node_modules/@jridgewell/sourcemap-codec/package.json",
         "id": "@jridgewell/sourcemap-codec@1.6.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@jridgewell+trace-mapping@0.3.31/node_modules/@jridgewell/trace-mapping/package.json",
         "id": "@jridgewell/trace-mapping@0.3.31",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@pkgjs+parseargs@0.11.0/node_modules/@pkgjs/parseargs/package.json",
         "id": "@pkgjs/parseargs@0.11.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@rollup+rollup-win32-x64-gnu@4.70.1/node_modules/@rollup/rollup-win32-x64-gnu/package.json",
         "id": "@rollup/rollup-win32-x64-gnu@4.70.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@rollup+rollup-win32-x64-msvc@4.70.1/node_modules/@rollup/rollup-win32-x64-msvc/package.json",
         "id": "@rollup/rollup-win32-x64-msvc@4.70.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@soul-atelier+calendar@0.7.2/node_modules/@soul-atelier/calendar/package.json",
         "id": "@soul-atelier/calendar@0.7.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@soul-atelier+core@0.7.0/node_modules/@soul-atelier/core/package.json",
         "id": "@soul-atelier/core@0.7.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@soul-atelier+xuankong@0.4.0/node_modules/@soul-atelier/xuankong/package.json",
         "id": "@soul-atelier/xuankong@0.4.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@types+chai@5.2.3/node_modules/@types/chai/package.json",
         "id": "@types/chai@5.2.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@types+deep-eql@4.0.2/node_modules/@types/deep-eql/package.json",
         "id": "@types/deep-eql@4.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@types+estree@1.0.11/node_modules/@types/estree/package.json",
         "id": "@types/estree@1.0.11",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@types+json-schema@7.0.15/node_modules/@types/json-schema/package.json",
         "id": "@types/json-schema@7.0.15",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@types+node@22.20.7/node_modules/@types/node/package.json",
         "id": "@types/node@22.20.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+eslint-plugin@8.75.0_@typescript-eslint+parser@8.75.0_eslint@9.39.5_typesc_gm2a467hr75pdutnvqtcw5vyiq/node_modules/@typescript-eslint/eslint-plugin/package.json",
         "id": "@typescript-eslint/eslint-plugin@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+parser@8.75.0_eslint@9.39.5_typescript@5.9.3/node_modules/@typescript-eslint/parser/package.json",
         "id": "@typescript-eslint/parser@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+project-service@8.75.0_typescript@5.9.3/node_modules/@typescript-eslint/project-service/package.json",
         "id": "@typescript-eslint/project-service@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+scope-manager@8.75.0/node_modules/@typescript-eslint/scope-manager/package.json",
         "id": "@typescript-eslint/scope-manager@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+tsconfig-utils@8.75.0_typescript@5.9.3/node_modules/@typescript-eslint/tsconfig-utils/package.json",
         "id": "@typescript-eslint/tsconfig-utils@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+type-utils@8.75.0_eslint@9.39.5_typescript@5.9.3/node_modules/@typescript-eslint/type-utils/package.json",
         "id": "@typescript-eslint/type-utils@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+types@8.75.0/node_modules/@typescript-eslint/types/package.json",
         "id": "@typescript-eslint/types@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+typescript-estree@8.75.0_typescript@5.9.3/node_modules/@typescript-eslint/typescript-estree/package.json",
         "id": "@typescript-eslint/typescript-estree@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+utils@8.75.0_eslint@9.39.5_typescript@5.9.3/node_modules/@typescript-eslint/utils/package.json",
         "id": "@typescript-eslint/utils@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@typescript-eslint+visitor-keys@8.75.0/node_modules/@typescript-eslint/visitor-keys/package.json",
         "id": "@typescript-eslint/visitor-keys@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+coverage-v8@3.2.7_vitest@3.2.7_@types+node@22.20.7_/node_modules/@vitest/coverage-v8/package.json",
         "id": "@vitest/coverage-v8@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/package.json",
         "id": "@vitest/expect@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+mocker@3.2.7_vite@7.3.8_@types+node@22.20.7_/node_modules/@vitest/mocker/package.json",
         "id": "@vitest/mocker@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+pretty-format@3.2.7/node_modules/@vitest/pretty-format/package.json",
         "id": "@vitest/pretty-format@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/package.json",
         "id": "@vitest/runner@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+snapshot@3.2.7/node_modules/@vitest/snapshot/package.json",
         "id": "@vitest/snapshot@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+spy@3.2.7/node_modules/@vitest/spy/package.json",
         "id": "@vitest/spy@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+utils@3.2.7/node_modules/@vitest/utils/package.json",
         "id": "@vitest/utils@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/@vitest+web-worker@3.2.7_vitest@3.2.7_@types+node@22.20.7_/node_modules/@vitest/web-worker/package.json",
         "id": "@vitest/web-worker@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/acorn-jsx@5.3.2_acorn@8.19.0/node_modules/acorn-jsx/package.json",
         "id": "acorn-jsx@5.3.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/acorn@8.19.0/node_modules/acorn/package.json",
         "id": "acorn@8.19.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ajv@6.15.0/node_modules/ajv/package.json",
         "id": "ajv@6.15.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ansi-regex@5.0.1/node_modules/ansi-regex/package.json",
         "id": "ansi-regex@5.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ansi-regex@6.6.0/node_modules/ansi-regex/package.json",
         "id": "ansi-regex@6.6.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ansi-styles@4.3.0/node_modules/ansi-styles/package.json",
         "id": "ansi-styles@4.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ansi-styles@6.2.3/node_modules/ansi-styles/package.json",
         "id": "ansi-styles@6.2.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/any-promise@1.3.0/node_modules/any-promise/package.json",
         "id": "any-promise@1.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/argparse@2.0.1/node_modules/argparse/package.json",
         "id": "argparse@2.0.1",
         "license": "Python-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/assertion-error@2.0.1/node_modules/assertion-error/package.json",
         "id": "assertion-error@2.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ast-v8-to-istanbul@0.3.12/node_modules/ast-v8-to-istanbul/package.json",
         "id": "ast-v8-to-istanbul@0.3.12",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/astronomy-engine@2.1.19/node_modules/astronomy-engine/package.json",
         "id": "astronomy-engine@2.1.19",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/balanced-match@1.0.2/node_modules/balanced-match/package.json",
         "id": "balanced-match@1.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/package.json",
         "id": "balanced-match@4.0.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/brace-expansion@1.1.22/node_modules/brace-expansion/package.json",
         "id": "brace-expansion@1.1.22",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/brace-expansion@2.1.8/node_modules/brace-expansion/package.json",
         "id": "brace-expansion@2.1.8",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/brace-expansion@5.1.4/node_modules/brace-expansion/package.json",
         "id": "brace-expansion@5.1.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/bundle-require@5.1.0_esbuild@0.27.7/node_modules/bundle-require/package.json",
         "id": "bundle-require@5.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/cac@6.7.14/node_modules/cac/package.json",
         "id": "cac@6.7.14",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/caelus@0.26.0/node_modules/caelus/package.json",
         "id": "caelus@0.26.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/callsites@3.1.0/node_modules/callsites/package.json",
         "id": "callsites@3.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/chai@5.3.3/node_modules/chai/package.json",
         "id": "chai@5.3.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/chalk@4.1.2/node_modules/chalk/package.json",
         "id": "chalk@4.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/check-error@2.1.3/node_modules/check-error/package.json",
         "id": "check-error@2.1.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/chokidar@4.0.3/node_modules/chokidar/package.json",
         "id": "chokidar@4.0.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/color-convert@2.0.1/node_modules/color-convert/package.json",
         "id": "color-convert@2.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/color-name@1.1.4/node_modules/color-name/package.json",
         "id": "color-name@1.1.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/commander@4.1.1/node_modules/commander/package.json",
         "id": "commander@4.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/concat-map@0.0.1/node_modules/concat-map/package.json",
         "id": "concat-map@0.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/confbox@0.1.8/node_modules/confbox/package.json",
         "id": "confbox@0.1.8",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/consola@3.4.2/node_modules/consola/package.json",
         "id": "consola@3.4.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/cross-spawn@7.1.2/node_modules/cross-spawn/package.json",
         "id": "cross-spawn@7.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/dayjs@1.11.23/node_modules/dayjs/package.json",
         "id": "dayjs@1.11.23",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/debug@4.4.3/node_modules/debug/package.json",
         "id": "debug@4.4.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/deep-eql@5.0.2/node_modules/deep-eql/package.json",
         "id": "deep-eql@5.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/deep-is@0.1.4/node_modules/deep-is/package.json",
         "id": "deep-is@0.1.4",
         "license": "MIT",
         "allowed": true
       },
       {
-        "id": "destiny-core@1.1.0",
-        "license": "MIT",
-        "allowed": true
-      },
-      {
+        "packagePath": "node_modules/.pnpm/eastasianwidth@0.2.0/node_modules/eastasianwidth/package.json",
         "id": "eastasianwidth@0.2.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/emoji-regex@8.0.0/node_modules/emoji-regex/package.json",
         "id": "emoji-regex@8.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/emoji-regex@9.2.2/node_modules/emoji-regex/package.json",
         "id": "emoji-regex@9.2.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/es-module-lexer@1.7.0/node_modules/es-module-lexer/package.json",
         "id": "es-module-lexer@1.7.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/esbuild@0.27.7/node_modules/esbuild/package.json",
         "id": "esbuild@0.27.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/package.json",
         "id": "esbuild@0.28.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/escape-string-regexp@4.0.0/node_modules/escape-string-regexp/package.json",
         "id": "escape-string-regexp@4.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eslint-scope@8.4.0/node_modules/eslint-scope/package.json",
         "id": "eslint-scope@8.4.0",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eslint-visitor-keys@3.4.3/node_modules/eslint-visitor-keys/package.json",
         "id": "eslint-visitor-keys@3.4.3",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eslint-visitor-keys@4.2.1/node_modules/eslint-visitor-keys/package.json",
         "id": "eslint-visitor-keys@4.2.1",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eslint-visitor-keys@5.0.1/node_modules/eslint-visitor-keys/package.json",
         "id": "eslint-visitor-keys@5.0.1",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/eslint@9.39.5/node_modules/eslint/package.json",
         "id": "eslint@9.39.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/espree@10.4.0/node_modules/espree/package.json",
         "id": "espree@10.4.0",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/esquery@1.7.0/node_modules/esquery/package.json",
         "id": "esquery@1.7.0",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/esrecurse@4.3.0/node_modules/esrecurse/package.json",
         "id": "esrecurse@4.3.0",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/estraverse@5.3.0/node_modules/estraverse/package.json",
         "id": "estraverse@5.3.0",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/estree-walker@3.0.3/node_modules/estree-walker/package.json",
         "id": "estree-walker@3.0.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/esutils@2.0.3/node_modules/esutils/package.json",
         "id": "esutils@2.0.3",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/expect-type@1.4.0/node_modules/expect-type/package.json",
         "id": "expect-type@1.4.0",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fast-deep-equal@3.1.3/node_modules/fast-deep-equal/package.json",
         "id": "fast-deep-equal@3.1.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fast-json-stable-stringify@2.1.0/node_modules/fast-json-stable-stringify/package.json",
         "id": "fast-json-stable-stringify@2.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fast-levenshtein@2.0.6/node_modules/fast-levenshtein/package.json",
         "id": "fast-levenshtein@2.0.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fdir@6.5.0_picomatch@4.0.7/node_modules/fdir/package.json",
         "id": "fdir@6.5.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/file-entry-cache@8.0.0/node_modules/file-entry-cache/package.json",
         "id": "file-entry-cache@8.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/find-up@5.0.0/node_modules/find-up/package.json",
         "id": "find-up@5.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/fix-dts-default-cjs-exports@1.0.1/node_modules/fix-dts-default-cjs-exports/package.json",
         "id": "fix-dts-default-cjs-exports@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/flat-cache@4.0.1/node_modules/flat-cache/package.json",
         "id": "flat-cache@4.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/flatted@3.6.1/node_modules/flatted/package.json",
         "id": "flatted@3.6.1",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/foreground-child@3.3.1/node_modules/foreground-child/package.json",
         "id": "foreground-child@3.3.1",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/glob-parent@6.0.2/node_modules/glob-parent/package.json",
         "id": "glob-parent@6.0.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/glob@10.5.0/node_modules/glob/package.json",
         "id": "glob@10.5.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/globals@14.0.0/node_modules/globals/package.json",
         "id": "globals@14.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/has-flag@4.0.0/node_modules/has-flag/package.json",
         "id": "has-flag@4.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/html-escaper@2.0.2/node_modules/html-escaper/package.json",
         "id": "html-escaper@2.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/i18next@23.16.8/node_modules/i18next/package.json",
         "id": "i18next@23.16.8",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ignore@5.3.2/node_modules/ignore/package.json",
         "id": "ignore@5.3.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ignore@7.0.17/node_modules/ignore/package.json",
         "id": "ignore@7.0.17",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/import-fresh@3.3.1/node_modules/import-fresh/package.json",
         "id": "import-fresh@3.3.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/imurmurhash@0.1.4/node_modules/imurmurhash/package.json",
         "id": "imurmurhash@0.1.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/is-extglob@2.1.1/node_modules/is-extglob/package.json",
         "id": "is-extglob@2.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/is-fullwidth-code-point@3.0.0/node_modules/is-fullwidth-code-point/package.json",
         "id": "is-fullwidth-code-point@3.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/is-glob@4.0.3/node_modules/is-glob/package.json",
         "id": "is-glob@4.0.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/isexe@2.0.0/node_modules/isexe/package.json",
         "id": "isexe@2.0.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/istanbul-lib-coverage@3.2.2/node_modules/istanbul-lib-coverage/package.json",
         "id": "istanbul-lib-coverage@3.2.2",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/istanbul-lib-report@3.0.1/node_modules/istanbul-lib-report/package.json",
         "id": "istanbul-lib-report@3.0.1",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/istanbul-lib-source-maps@5.0.6/node_modules/istanbul-lib-source-maps/package.json",
         "id": "istanbul-lib-source-maps@5.0.6",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/istanbul-reports@3.2.0/node_modules/istanbul-reports/package.json",
         "id": "istanbul-reports@3.2.0",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/iztro@2.6.5/node_modules/iztro/package.json",
         "id": "iztro@2.6.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/jackspeak@3.4.3/node_modules/jackspeak/package.json",
         "id": "jackspeak@3.4.3",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/joycon@3.1.1/node_modules/joycon/package.json",
         "id": "joycon@3.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/js-tokens@10.0.2/node_modules/js-tokens/package.json",
         "id": "js-tokens@10.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/js-tokens@9.0.1/node_modules/js-tokens/package.json",
         "id": "js-tokens@9.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/js-yaml@4.3.3/node_modules/js-yaml/package.json",
         "id": "js-yaml@4.3.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/json-buffer@3.0.1/node_modules/json-buffer/package.json",
         "id": "json-buffer@3.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/json-schema-traverse@0.4.1/node_modules/json-schema-traverse/package.json",
         "id": "json-schema-traverse@0.4.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/json-stable-stringify-without-jsonify@1.0.1/node_modules/json-stable-stringify-without-jsonify/package.json",
         "id": "json-stable-stringify-without-jsonify@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/keyv@4.5.4/node_modules/keyv/package.json",
         "id": "keyv@4.5.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/levn@0.4.1/node_modules/levn/package.json",
         "id": "levn@0.4.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lilconfig@3.1.5/node_modules/lilconfig/package.json",
         "id": "lilconfig@3.1.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lines-and-columns@1.2.4/node_modules/lines-and-columns/package.json",
         "id": "lines-and-columns@1.2.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/load-tsconfig@0.2.5/node_modules/load-tsconfig/package.json",
         "id": "load-tsconfig@0.2.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/locate-path@6.0.0/node_modules/locate-path/package.json",
         "id": "locate-path@6.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lodash.merge@4.6.2/node_modules/lodash.merge/package.json",
         "id": "lodash.merge@4.6.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/loupe@3.2.1/node_modules/loupe/package.json",
         "id": "loupe@3.2.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lru-cache@10.4.3/node_modules/lru-cache/package.json",
         "id": "lru-cache@10.4.3",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lunar-lite@0.2.9/node_modules/lunar-lite/package.json",
         "id": "lunar-lite@0.2.9",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/lunar-typescript@1.8.8/node_modules/lunar-typescript/package.json",
         "id": "lunar-typescript@1.8.8",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/magic-string@0.30.21/node_modules/magic-string/package.json",
         "id": "magic-string@0.30.21",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/magicast@0.3.5/node_modules/magicast/package.json",
         "id": "magicast@0.3.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/make-dir@4.0.0/node_modules/make-dir/package.json",
         "id": "make-dir@4.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/package.json",
         "id": "minimatch@10.2.6",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/minimatch@11.0.12/node_modules/minimatch/package.json",
         "id": "minimatch@11.0.12",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/minimatch@3.1.5/node_modules/minimatch/package.json",
         "id": "minimatch@3.1.5",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/minimatch@9.0.9/node_modules/minimatch/package.json",
         "id": "minimatch@9.0.9",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/minipass@7.1.3/node_modules/minipass/package.json",
         "id": "minipass@7.1.3",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/mlly@1.8.2/node_modules/mlly/package.json",
         "id": "mlly@1.8.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ms@2.1.3/node_modules/ms/package.json",
         "id": "ms@2.1.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/mz@2.7.0/node_modules/mz/package.json",
         "id": "mz@2.7.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/nanoid@3.3.20/node_modules/nanoid/package.json",
         "id": "nanoid@3.3.20",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/natural-compare@1.4.0/node_modules/natural-compare/package.json",
         "id": "natural-compare@1.4.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/object-assign@4.1.1/node_modules/object-assign/package.json",
         "id": "object-assign@4.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/optionator@0.9.4/node_modules/optionator/package.json",
         "id": "optionator@0.9.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/p-limit@3.1.0/node_modules/p-limit/package.json",
         "id": "p-limit@3.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/p-locate@5.0.0/node_modules/p-locate/package.json",
         "id": "p-locate@5.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/package-json-from-dist@1.0.1/node_modules/package-json-from-dist/package.json",
         "id": "package-json-from-dist@1.0.1",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/parent-module@1.0.1/node_modules/parent-module/package.json",
         "id": "parent-module@1.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/path-exists@4.0.0/node_modules/path-exists/package.json",
         "id": "path-exists@4.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/path-key@3.1.1/node_modules/path-key/package.json",
         "id": "path-key@3.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/path-scurry@1.11.1/node_modules/path-scurry/package.json",
         "id": "path-scurry@1.11.1",
         "license": "BlueOak-1.0.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/pathe@2.0.3/node_modules/pathe/package.json",
         "id": "pathe@2.0.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/pathval@2.0.1/node_modules/pathval/package.json",
         "id": "pathval@2.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/picocolors@1.1.1/node_modules/picocolors/package.json",
         "id": "picocolors@1.1.1",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/picomatch@4.0.7/node_modules/picomatch/package.json",
         "id": "picomatch@4.0.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/pirates@4.0.7/node_modules/pirates/package.json",
         "id": "pirates@4.0.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/pkg-types@1.3.1/node_modules/pkg-types/package.json",
         "id": "pkg-types@1.3.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/postcss-load-config@6.0.1_postcss@8.5.34/node_modules/postcss-load-config/package.json",
         "id": "postcss-load-config@6.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/postcss@8.5.34/node_modules/postcss/package.json",
         "id": "postcss@8.5.34",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/prelude-ls@1.2.1/node_modules/prelude-ls/package.json",
         "id": "prelude-ls@1.2.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/prettier@3.10.2/node_modules/prettier/package.json",
         "id": "prettier@3.10.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/punycode@2.3.1/node_modules/punycode/package.json",
         "id": "punycode@2.3.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/readdirp@4.1.2/node_modules/readdirp/package.json",
         "id": "readdirp@4.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/resolve-from@4.0.0/node_modules/resolve-from/package.json",
         "id": "resolve-from@4.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/resolve-from@5.0.0/node_modules/resolve-from/package.json",
         "id": "resolve-from@5.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/rollup@4.70.1/node_modules/rollup/package.json",
         "id": "rollup@4.70.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/semver@7.8.6/node_modules/semver/package.json",
         "id": "semver@7.8.6",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/shebang-command@2.0.0/node_modules/shebang-command/package.json",
         "id": "shebang-command@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/shebang-regex@3.0.0/node_modules/shebang-regex/package.json",
         "id": "shebang-regex@3.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/siginfo@2.0.0/node_modules/siginfo/package.json",
         "id": "siginfo@2.0.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/signal-exit@4.1.0/node_modules/signal-exit/package.json",
         "id": "signal-exit@4.1.0",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/source-map-js@1.3.0/node_modules/source-map-js/package.json",
         "id": "source-map-js@1.3.0",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/source-map@0.7.6/node_modules/source-map/package.json",
         "id": "source-map@0.7.6",
         "license": "BSD-3-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/stackback@0.0.2/node_modules/stackback/package.json",
         "id": "stackback@0.0.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/std-env@3.10.0/node_modules/std-env/package.json",
         "id": "std-env@3.10.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/string-width@4.2.3/node_modules/string-width/package.json",
         "id": "string-width@4.2.3",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/string-width@5.1.2/node_modules/string-width/package.json",
         "id": "string-width@5.1.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/strip-ansi@6.0.1/node_modules/strip-ansi/package.json",
         "id": "strip-ansi@6.0.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/strip-ansi@7.2.0/node_modules/strip-ansi/package.json",
         "id": "strip-ansi@7.2.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/strip-json-comments@3.1.1/node_modules/strip-json-comments/package.json",
         "id": "strip-json-comments@3.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/strip-literal@3.1.0/node_modules/strip-literal/package.json",
         "id": "strip-literal@3.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/sucrase@3.35.1/node_modules/sucrase/package.json",
         "id": "sucrase@3.35.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color/package.json",
         "id": "supports-color@7.2.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/test-exclude@7.0.2/node_modules/test-exclude/package.json",
         "id": "test-exclude@7.0.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/thenify-all@1.6.0/node_modules/thenify-all/package.json",
         "id": "thenify-all@1.6.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/thenify@3.3.1/node_modules/thenify/package.json",
         "id": "thenify@3.3.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tinybench@2.9.0/node_modules/tinybench/package.json",
         "id": "tinybench@2.9.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tinyexec@0.3.2/node_modules/tinyexec/package.json",
         "id": "tinyexec@0.3.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tinyglobby@0.2.17/node_modules/tinyglobby/package.json",
         "id": "tinyglobby@0.2.17",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tinypool@1.1.1/node_modules/tinypool/package.json",
         "id": "tinypool@1.1.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tinyrainbow@2.0.0/node_modules/tinyrainbow/package.json",
         "id": "tinyrainbow@2.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tinyspy@4.0.6/node_modules/tinyspy/package.json",
         "id": "tinyspy@4.0.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tree-kill@1.2.2/node_modules/tree-kill/package.json",
         "id": "tree-kill@1.2.2",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ts-api-utils@2.5.0_typescript@5.9.3/node_modules/ts-api-utils/package.json",
         "id": "ts-api-utils@2.5.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ts-interface-checker@0.1.13/node_modules/ts-interface-checker/package.json",
         "id": "ts-interface-checker@0.1.13",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tsup@8.5.1_postcss@8.5.34_typescript@5.9.3/node_modules/tsup/package.json",
         "id": "tsup@8.5.1",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tyme4ts@1.4.4/node_modules/tyme4ts/package.json",
         "id": "tyme4ts@1.4.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/tyme4ts@1.5.6/node_modules/tyme4ts/package.json",
         "id": "tyme4ts@1.5.6",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/type-check@0.4.0/node_modules/type-check/package.json",
         "id": "type-check@0.4.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/typescript-eslint@8.75.0_eslint@9.39.5_typescript@5.9.3/node_modules/typescript-eslint/package.json",
         "id": "typescript-eslint@8.75.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/package.json",
         "id": "typescript@5.9.3",
         "license": "Apache-2.0",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/ufo@1.6.4/node_modules/ufo/package.json",
         "id": "ufo@1.6.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/undici-types@6.21.0/node_modules/undici-types/package.json",
         "id": "undici-types@6.21.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/uri-js@4.4.1/node_modules/uri-js/package.json",
         "id": "uri-js@4.4.1",
         "license": "BSD-2-Clause",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/vite-node@3.2.4_@types+node@22.20.7/node_modules/vite-node/package.json",
         "id": "vite-node@3.2.4",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/vite@7.3.8_@types+node@22.20.7/node_modules/vite/package.json",
         "id": "vite@7.3.8",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/vitest@3.2.7_@types+node@22.20.7/node_modules/vitest/package.json",
         "id": "vitest@3.2.7",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/which@2.0.2/node_modules/which/package.json",
         "id": "which@2.0.2",
         "license": "ISC",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/why-is-node-running@2.3.0/node_modules/why-is-node-running/package.json",
         "id": "why-is-node-running@2.3.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/word-wrap@1.2.5/node_modules/word-wrap/package.json",
         "id": "word-wrap@1.2.5",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/wrap-ansi@7.0.0/node_modules/wrap-ansi/package.json",
         "id": "wrap-ansi@7.0.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/wrap-ansi@8.1.0/node_modules/wrap-ansi/package.json",
         "id": "wrap-ansi@8.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/yocto-queue@0.1.0/node_modules/yocto-queue/package.json",
         "id": "yocto-queue@0.1.0",
         "license": "MIT",
         "allowed": true
       },
       {
+        "packagePath": "node_modules/.pnpm/zod@4.6.7/node_modules/zod/package.json",
         "id": "zod@4.6.7",
         "license": "MIT",
         "allowed": true

@@ -2,14 +2,16 @@
   "name": "@destiny-core/plugin-qizheng",
   "version": "1.1.0",
   "description": "Master-grade Qi Zheng Si Yu MetaphysicsSystemPlugin: Seven Governors, Four Remainders, 28 Mansions, and Dongwei Daxian.",
-  "license": "MIT",
+  "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist",
     "README.md",
     "LICENSE",
-    "SOURCES.md"
+    "SOURCES.md",
+    "LICENSE-COMMERCIAL.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -33,5 +35,6 @@
   },
   "engines": {
     "node": ">=20.11.0"
-  }
+  },
+  "homepage": "https://lchj.cc/"
 }

@@ -2,7 +2,7 @@
   "name": "destiny-core-monorepo",
   "private": true,
   "version": "1.1.0",
-  "license": "MIT",
+  "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
   "packageManager": "pnpm@9.15.5",
   "workspaces": [
@@ -37,7 +37,8 @@
     "audit:release": "node scripts/release-audit.mjs",
     "check:clause-links": "node scripts/check-clause-links.mjs",
     "check:timezones": "node scripts/check-timezones.mjs",
-    "audit:freeze-mutations": "node scripts/check-freeze-mutations.mjs"
+    "audit:freeze-mutations": "node scripts/check-freeze-mutations.mjs",
+    "sync:licenses": "node scripts/sync-license-files.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",
@@ -50,5 +51,6 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.22.0",
     "vitest": "^3.0.4"
-  }
+  },
+  "homepage": "https://lchj.cc/"
 }

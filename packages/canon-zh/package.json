@@ -2,13 +2,15 @@
   "name": "@destiny-core/canon-zh",
   "version": "1.1.0",
   "description": "Lazy-loaded public-domain Chinese classical canon clauses and master annotations keyed by clauseKey.",
-  "license": "MIT",
+  "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "LICENSE-COMMERCIAL.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -28,5 +30,6 @@
   },
   "engines": {
     "node": ">=20.11.0"
-  }
+  },
+  "homepage": "https://lchj.cc/"
 }

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 // @ts-expect-error Build tooling is deliberately JavaScript, outside the runtime API.
-import { isLicenseAllowed } from '../../../scripts/license-policy.mjs';
+import { isLicenseAllowed, isWorkspaceLicenseAllowed } from '../../../scripts/license-policy.mjs';
 it('requires all AND obligations and rejects copyleft even in disjunctions', () => {
   for (const s of [
     'MIT',
@@ -40,4 +40,11 @@ it('separates development permissive licenses while rejecting copyleft in both s
     expect(isLicenseAllowed(license)).toBe(false);
     expect(isLicenseAllowed(license, 'development')).toBe(false);
   }
+});
+
+it('requires exact first-party dual licensing without admitting external copyleft', () => {
+  expect(isWorkspaceLicenseAllowed('AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial')).toBe(true);
+  for (const license of ['MIT', 'AGPL-3.0-only', 'LicenseRef-DestinyCore-Commercial'])
+    expect(isWorkspaceLicenseAllowed(license)).toBe(false);
+  expect(isLicenseAllowed('AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial')).toBe(false);
 });

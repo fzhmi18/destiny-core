@@ -1,6 +1,6 @@
 # @destiny-core/plugin-qizheng
 
-Phase 5B, MIT, ESM, Node/Web Worker compatible. Version 0.2.0.
+Phase 5B, dual licensed, ESM, Node/Web Worker compatible. Version 0.2.0.
 
 This release implements the deterministic astronomy, explicit configuration and four-node plugin pipeline. Sprint B adds executable named mansion, Ziqi, dignity and limit baselines; historical edition limits remain explicit. `pending_collation` is part of the public result, not an implicit replacement with modern or guessed values. See [Sprint B sources and conventions](../../docs/SPRINT_B_SOURCES.md) and [SOURCES.md](SOURCES.md) and the [acceptance report](../../tasks/phase5b-acceptance.md).
 
@@ -111,4 +111,4 @@ Regression includes 80 frozen independent astronomical reference instants, seven
 
 `qizhengPluginStub` remains as an alias of the real plugin. The `qizheng:stub:phase0` token is removed. Old `mansionCoordinateSystem` and `ziqiEpochSchool` keys are rejected: choose the explicit new profile rather than silently translating incompatible assumptions. `QizhengOptionsSchema` and `QizhengOptions` are deprecated aliases for the new schema/type.
 
-License: MIT. No dependency, Node builtin, runtime network fetch or private Qizheng implementation was added.
+License: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial. No dependency, Node builtin, runtime network fetch or private Qizheng implementation was added.

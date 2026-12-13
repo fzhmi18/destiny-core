@@ -1,9 +1,18 @@
 # destiny-core
 
+[![License: AGPL v3 / Commercial](https://img.shields.io/badge/License-AGPLv3%20%2F%20Commercial-blue.svg)](LICENSE)
+
+## 官方案例与在线体验（Live Showcase）
+
+- [官网案例](https://lchj.cc/)：官方品牌与生态展示。
+- [在线排盘体验](https://dkline.lchj.cc/)：基于本核心库思想构建的在线排盘与命运 K 线商业实践入口。
+
+双协议：开源免费使用须遵守 AGPL-3.0-only；闭源商业 SaaS、OEM 与企业豁免授权见 [商业授权](LICENSE-COMMERCIAL.md) 或访问官网。自营产品声明及权利边界见商业授权说明。
+
 面向 Node.js、Web Worker 与 Edge 的确定性术数计算内核。ESM、TypeScript 声明、按子路径导入；
 数值引擎与原典语料分离，图节点保留信心等级、证据及不可观测限制。
 
-当前主库版本为 `1.0.0`，**完整发布门禁已通过，生产依赖审计无已知漏洞**。
+当前主库版本为 `1.1.0`，**完整发布门禁已通过，生产依赖审计无已知漏洞**。
 `main` 与 [`v1.0.0` 标签](https://github.com/fzhmi18/destiny-core/tree/v1.0.0)
 已推送至 GitHub 私有仓库，并核对远端哈希一致；尚未执行 npm 发布。
 依赖许可证执行生产与开发双口径门禁，历史审计见 [Phase 4 验收报告](tasks/phase4-acceptance.md)。
@@ -72,9 +81,9 @@ node scripts/release-audit.mjs
 ```
 
 完整 release audit 使用已安装工具，无网络下载；输出到 `tasks/audit/`，任何失败返回非零。
-许可证生产闭包覆盖全部 7 包的 `dependencies` 和 `optionalDependencies`，仅允许 MIT / ISC / Apache-2.0；
+许可证门禁分别检查自家 8 包双协议与外部生产闭包的 `dependencies` 和 `optionalDependencies`，外部生产依赖仅允许 MIT / ISC / Apache-2.0 / BSD-2-Clause / BSD-3-Clause；
 开发依赖闭包另允许 BSD-2-Clause / BSD-3-Clause / 0BSD / BlueOak-1.0.0 / Python-2.0 / CC0-1.0。
-两种口径均拒绝任何 GPL / AGPL / LGPL / SSPL；未安装的平台可选包在清单中单列。
+两种外部依赖口径均拒绝任何 GPL / AGPL / LGPL / SSPL；未安装的平台可选包在清单中单列。
 ESLint 保持分层规则，`lint` 拒绝任何告警，`audit:lint` 另硬锁零行数逃生舱。
 `audit-isomorphism` 将全量套件分别绑定到编译后 Node ESM 与 browser IIFE 的隔离 VM 全局，
 Worker 环境不提供 process/require/Buffer。它是模拟 Worker 验证，不声称已跑真实浏览器。
@@ -84,7 +93,7 @@ Lite/Full、流派、时间政策和 overlay 都会影响结果身份；持久�
 coreVersion、graphHash、signatureHash、overlayBindings 及限制。计算结果不构成医学或投资建议，
 传统历史“应验”也不等同于独立事实或科学预测证据。
 
-代码采用 [MIT](LICENSE)；古典原文的公版来源与新撰摘要许可按各语料包说明。
+第一方代码采用 [AGPL-3.0-only](LICENSE) 或 [商业授权](LICENSE-COMMERCIAL.md)；古典原文的公版来源与新撰摘要许可按各语料包说明。
 依赖须另按其许可证履行义务，仓库许可不会改变上游许可。
 
 ## MCP Server integration

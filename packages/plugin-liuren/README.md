@@ -57,4 +57,4 @@ The deprecated `liurenPluginStub` name aliases the real plugin. The Phase 0 plac
 
 See the [Phase 5A report](../../tasks/phase5a-acceptance.md). Source interpretation disagreements and repository license-audit failures are reported separately from passing algorithm tests.
 
-License: MIT.
+License: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial.

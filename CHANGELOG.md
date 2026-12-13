@@ -14,6 +14,8 @@
 
 ### Changed
 
+- Adopt AGPL-3.0-only / commercial dual licensing for first-party packages; retain permissive-only external dependency gates and prior MIT release rights. Add CLA, commercial terms, third-party notices and official showcase links https://lchj.cc/ and https://dkline.lchj.cc/.
+
 - Allow BSD-2-Clause and BSD-3-Clause production dependencies for the official MCP SDK; continue rejecting copyleft licenses.
 
 - Align all eight workspace packages and internal peer requirements to 1.1.0; retain workspace dependency links for packing.

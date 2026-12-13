@@ -1,7 +1,7 @@
 {
   "name": "@destiny-core/mcp-server",
   "version": "1.1.0",
-  "license": "MIT",
+  "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
   "bin": {
     "destiny-mcp": "dist/bin.js",
@@ -16,7 +16,9 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "LICENSE-COMMERCIAL.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "tsup src/index.ts src/bin.ts src/cli.ts --format esm --dts --clean",
@@ -35,5 +37,6 @@
   },
   "engines": {
     "node": ">=20.11.0"
-  }
+  },
+  "homepage": "https://lchj.cc/"
 }

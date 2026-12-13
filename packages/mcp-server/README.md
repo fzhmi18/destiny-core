@@ -1,5 +1,9 @@
 # @destiny-core/mcp-server
 
+Official showcase: https://lchj.cc/ — live chart and destiny K-line experience: https://dkline.lchj.cc/.
+
+Dual license: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial. Free use requires compliance with AGPL; closed-source SaaS and enterprise exemptions require a commercial agreement. See [commercial licensing](LICENSE-COMMERCIAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
 Independent stdio MCP adapter for the frozen destiny-core 1.0.0 packages. No algorithm changes.
 
 Build from the repository root with `corepack pnpm install && corepack pnpm build`.
@@ -49,7 +53,7 @@ Use the returned `graphHash` for projections and verification. References expire
 
 Kline defaults to annual summaries without monthly trajectories. Detail requires `summaryOnly:false` and at most 10 `focusYears`. Candidate elections accept at most 64 times and 16 participants. These limits bound individual requests. Medical elections require an explicit clinician-approved medical window; traditional calculations never replace clinical decisions.
 
-The official MIT SDK is pinned to 1.0.4 because its minimal stdio dependency graph satisfies the repository's existing MIT/ISC/Apache production license policy. All stdout is reserved for protocol frames; startup failures go to stderr.
+The official MIT SDK 1.32.2 uses permissively licensed dependencies admitted by the MIT/ISC/Apache-2.0/BSD production policy. All stdout is reserved for protocol frames; startup failures go to stderr.
 
 ## Current implementation limits (not a complete acceptance release)
 

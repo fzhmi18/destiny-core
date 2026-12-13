@@ -1,6 +1,6 @@
 # @destiny-core/plugin-taiyi
 
-Independent MIT Taiyi calculation plugin, version 0.3.0. TY1–TY4 are executable.
+Independent dual-licensed Taiyi calculation plugin, version 0.3.0. TY1–TY4 are executable.
 This release provides a verified foundation, **not the complete requested master-grade classical corpus**.
 
 ```ts
@@ -122,7 +122,7 @@ See [SOURCES](SOURCES.md) and the [acceptance report](../../tasks/phase5c-accept
 Legacy `accumulationScale` must agree with `calcMode`; `enableRendaoNatal: true` requires
 `life_chart`. Unknown keys and obsolete `epochConstantSchool` options are rejected.
 
-License: MIT.
+License: AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial.
 
 ## Sprint B additions
 

@@ -1,3 +1,5 @@
+export const workspaceLicense = 'AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial';
+export const isWorkspaceLicenseAllowed = (license) => license === workspaceLicense;
 // Standard permissive commercial licenses cover official MCP SDK 1.32.2 dependencies.
 // Copyleft remains prohibited by the explicit rejection below.
 export const productionLicenses = ['MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause'];

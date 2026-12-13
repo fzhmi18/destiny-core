@@ -2,14 +2,16 @@
   "name": "@destiny-core/plugin-taiyi",
   "version": "1.1.0",
   "description": "Master-grade Taiyi Shenshu MetaphysicsSystemPlugin: Multi-school Epoch Accumulator, 16 Deities, Three Counts, and Strategic FSM.",
-  "license": "MIT",
+  "license": "AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist",
     "README.md",
     "SOURCES.md",
-    "LICENSE"
+    "LICENSE",
+    "LICENSE-COMMERCIAL.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -32,5 +34,6 @@
   },
   "engines": {
     "node": ">=20.11.0"
-  }
+  },
+  "homepage": "https://lchj.cc/"
 }

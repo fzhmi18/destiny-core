@@ -71,6 +71,6 @@ dimension metadata and a separate vector column if semantic embeddings are gener
 Retain `graphHash`, `signatureHash`, source locator and all limitations in retrieved evidence.
 Deduplicate source cases when constructing model context; never count repeated retrieval as corroboration.
 
-Original classical works are public domain; code and newly authored summaries are MIT.
+Original classical works are public domain; code and newly authored summaries use AGPL-3.0-only OR LicenseRef-DestinyCore-Commercial.
 The digital editions are locating aids, not claims that modern site material is public domain.
 See each row's provenance and the [acceptance report](../../tasks/phase4-acceptance.md).

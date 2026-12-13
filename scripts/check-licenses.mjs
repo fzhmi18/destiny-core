@@ -6,8 +6,8 @@ import {
   writeFileSync,
   mkdirSync,
 } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { isLicenseAllowed, productionLicenses, developmentLicenses } from './license-policy.mjs';
+import { dirname, join, resolve, relative } from 'node:path';
+import { isLicenseAllowed, isWorkspaceLicenseAllowed, workspaceLicense, productionLicenses, developmentLicenses } from './license-policy.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -15,6 +15,7 @@ const workspaceFiles = readdirSync(join(root, 'packages'))
   .map((name) => join(root, 'packages', name, 'package.json'))
   .filter(existsSync);
 
+const ownFiles = new Set(workspaceFiles.map((file) => realpathSync(file)));
 function locate(from, name) {
   let current = from;
   while (true) {
@@ -49,7 +50,12 @@ function inspect(scope, seeds, roots) {
     visited.add(file);
     const pkg = read(file),
       license = licenseOf(pkg);
+    if (ownFiles.has(file)) {
+      enqueueRuntime(queue, file, pkg);
+      return;
+    }
     const entry = {
+      packagePath: relative(root, file).replaceAll('\\', '/'),
       id: `${pkg.name}@${pkg.version}`,
       license,
       allowed: isLicenseAllowed(license, scope),
@@ -83,11 +89,21 @@ const devSeeds = [join(root, 'package.json'), ...workspaceFiles].flatMap((file) 
     optional: false,
   })),
 );
-const production = inspect('production', [], workspaceFiles);
+const firstParty = [join(root, 'package.json'), ...workspaceFiles].map((file) => {
+  const pkg = read(file);
+  return { id: pkg.name, license: pkg.license, allowed: isWorkspaceLicenseAllowed(pkg.license) };
+});
+const optionalPeers = workspaceFiles.flatMap((file) =>
+  Object.keys(read(file).peerDependenciesMeta ?? {}).map((name) => ({
+    from: dirname(file), name, optional: true,
+  })),
+);
+const production = inspect('production', optionalPeers, workspaceFiles);
 const development = inspect('development', devSeeds, []);
-const passed = workspaceFiles.length === 8 && production.passed && development.passed;
+const passed = workspaceFiles.length === 8 && firstParty.every((pkg) => pkg.allowed) && production.passed && development.passed;
 const report = {
-  policy: { production: productionLicenses, development: developmentLicenses },
+  firstParty,
+  policy: { workspace: workspaceLicense, production: productionLicenses, development: developmentLicenses },
   scope:
     'Eight workspace dependencies + optionalDependencies production closure; root/workspace devDependencies runtime closure. Optional platform packages absent on this host are listed explicitly.',
   workspaces: workspaceFiles.length,
@@ -99,6 +115,7 @@ const report = {
 };
 mkdirSync(join(root, 'tasks/audit'), { recursive: true });
 writeFileSync(join(root, 'tasks/audit/licenses.json'), JSON.stringify(report, null, 2) + '\n');
+console.log(`[LICENSE FIRST-PARTY] ${workspaceFiles.length}/8 workspaces + root; passed=${firstParty.every((pkg) => pkg.allowed)}`);
 for (const [scope, result] of Object.entries({ production, development })) {
   console.log(
     `[LICENSE ${scope.toUpperCase()}] ${result.checked} packages; ${result.violations.length} violations; ${result.absentOptional.length} optional packages absent; passed=${result.passed}`,
@@ -107,6 +124,6 @@ for (const [scope, result] of Object.entries({ production, development })) {
     console.error(`  ${violation.id}: ${violation.license}`);
 }
 console.log(
-  `[LICENSE GATE ${passed ? 'PASSED' : 'FAILED'}] ${workspaceFiles.length}/8 workspaces; zero copyleft required in both scopes.`,
+  `[LICENSE GATE ${passed ? 'PASSED' : 'FAILED'}] ${workspaceFiles.length}/8 workspaces; zero external copyleft required in both scopes.`,
 );
 if (!passed) process.exitCode = 1;
