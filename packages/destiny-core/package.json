@@ -13,6 +13,22 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
+    "./systems/xiaoliuren": {
+      "types": "./dist/systems/xiaoliuren/index.d.ts",
+      "import": "./dist/systems/xiaoliuren/index.js"
+    },
+    "./systems/jinkoujue": {
+      "types": "./dist/systems/jinkoujue/index.d.ts",
+      "import": "./dist/systems/jinkoujue/index.js"
+    },
+    "./systems/huangji-jingshi": {
+      "types": "./dist/systems/huangji-jingshi/index.d.ts",
+      "import": "./dist/systems/huangji-jingshi/index.js"
+    },
+    "./systems/wuyun-liuqi": {
+      "types": "./dist/systems/wuyun-liuqi/index.d.ts",
+      "import": "./dist/systems/wuyun-liuqi/index.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"

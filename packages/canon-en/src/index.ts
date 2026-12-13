@@ -1,4 +1,5 @@
 import { SPRINT_B_EN } from './registries/sprint-b.registry.js';
+import { EXTENDED_DIVINATION_EN } from './registries/extended-divination.registry.js';
 import { FENGSHUI_PAIRS_EN } from './registries/fengshui-pairs.registry.js';
 import { QIMEN_STEMS_EN } from './registries/qimen-stems.registry.js';
 import type { ClauseKey } from 'destiny-core/types';
@@ -123,6 +124,12 @@ const BUILTIN_BOUNDARY_CLAUSES_EN: Readonly<Record<string, CanonEntryEn>> = {
 };
 
 export const BUILTIN_CANON_EN_TABLE: Readonly<Record<string, CanonEntryEn>> = {
+  ...attachProvenance(EXTENDED_DIVINATION_EN, {
+    sourceBook: 'destiny-core v1.3 original structural specification',
+    eraOrAuthor: 'destiny-core Project Authors',
+    editionNote: 'Independent structural synthesis, version 1.',
+    licenseBasis: 'original_synthesis',
+  }),
   'mansion27:birth': {
     clauseKey: 'mansion27:birth',
     sourceBook: 'Sukuyokyo',
